@@ -1,0 +1,13 @@
+{
+  "projects": {},
+  "targets": {
+    "project-d6d19669-99ec-43b2-a8e": {
+      "hosting": {
+        "evoca": [
+          "evocaapp"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

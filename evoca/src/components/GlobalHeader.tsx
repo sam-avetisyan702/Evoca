@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import useGetDB from "../hooks/useGetDB";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, Transition } from "@headlessui/react";
@@ -8,6 +8,15 @@ const GlobalHeader: React.FC = () => {
   const { data: topnav } = useGetDB("topnav");
   const { data: bottomnav } = useGetDB("bottomnav");
   const location = useLocation();
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 45);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const dropdownOptions = [
     { title: "ՓՄՁ վարկավորում", link: "/sme-loans" },
@@ -25,36 +34,42 @@ const GlobalHeader: React.FC = () => {
   ];
 
   return (
-    <header className="w-full bg-white sticky top-0 z-[100] shadow-sm">
-      <div className="flex justify-between items-center px-4 md:px-[30px] border-b border-gray-100 h-[45px]">
-        <div className="flex items-center gap-4 h-full overflow-hidden max-760px:hidden">
-          {topnav &&
-            Object.values(topnav).map((item: any, index: number) => {
-              const isActive =
-                location.pathname === item.link ||
-                (location.pathname === "/" && index === 0);
-              return (
-                <Link
-                  key={index}
-                  to={item.link}
-                  className={`font-bold transition-all h-full flex items-center border-t-2 whitespace-nowrap text-[12px] md:text-[13px]
-                  ${index > 4 ? "max-[1200px]:hidden" : ""}
-                  ${index > 2 ? "max-[1000px]:hidden" : ""}
-                  max-[760px]:hidden ${
-                    isActive
-                      ? "border-[#8b5cf6] text-[#8b5cf6]"
-                      : "border-transparent text-black hover:text-[#8b5cf6]"
-                  }`}
-                >
-                  {item.title}
-                </Link>
-              );
-            })}
-        </div>
+    <>
+      <div
+        className={`transition-all duration-300 ${isScrolled ? "h-[60px] md:h-[70px]" : "h-[105px] md:h-[135px]"}`}
+      />
 
-        <div className="flex items-center gap-4 md:gap-6">
-          <div className="flex items-center gap-6">
-            <Menu as="div" className="relative max-[1080px]:hidden">
+      <header className="w-full bg-white fixed top-0 left-0 z-[100] shadow-sm transition-all duration-300">
+        <div
+          className={`flex justify-between items-center px-4 md:px-[30px] border-b border-gray-100 transition-all duration-300 ease-in-out overflow-hidden ${
+            isScrolled
+              ? "h-0 opacity-0 invisible"
+              : "h-[45px] opacity-100 visible"
+          }`}
+        >
+          <div className="hidden md:flex items-center gap-4 h-full">
+            {topnav &&
+              Object.values(topnav).map((item: any, index: number) => {
+                const isActive =
+                  location.pathname === item.link ||
+                  (location.pathname === "/" && index === 0);
+                return (
+                  <Link
+                    key={index}
+                    to={item.link}
+                    className={`font-bold transition-all h-full flex items-center border-b-2 text-[12px] md:text-[13px] whitespace-nowrap
+                    ${index > 4 ? "hidden xl:flex" : ""}
+                    ${index > 2 ? "hidden min-[1165px]:flex" : ""}
+                    ${isActive ? "border-[#8b5cf6] text-[#8b5cf6]" : "border-transparent text-black hover:text-[#8b5cf6]"}`}
+                  >
+                    {item.title}
+                  </Link>
+                );
+              })}
+          </div>
+
+          <div className="flex items-center justify-end w-full md:w-auto gap-4 md:gap-6">
+            <Menu as="div" className="relative hidden min-[1165px]:block">
               <Menu.Button className="flex items-center gap-1 text-[#8b5cf6] text-[14px] font-bold outline-none group">
                 Առցանց հայտեր
                 <svg
@@ -77,7 +92,7 @@ const GlobalHeader: React.FC = () => {
                 enterFrom="opacity-0 scale-95"
                 enterTo="opacity-100 scale-100"
               >
-                <Menu.Items className="absolute right-0 mt-2 w-48 bg-white shadow-xl rounded-b-lg overflow-hidden">
+                <Menu.Items className="absolute right-0 mt-2 w-48 bg-white shadow-xl rounded-b-lg overflow-hidden border border-gray-100">
                   {dropdownOptions.map((opt, i) => (
                     <Menu.Item key={i}>
                       {({ active }) => (
@@ -95,10 +110,10 @@ const GlobalHeader: React.FC = () => {
             </Menu>
 
             <Menu as="div" className="relative">
-              <Menu.Button className="flex items-center gap-1 text-[#8b5cf6] text-[14px] font-bold outline-none group">
+              <Menu.Button className="flex items-center gap-1 text-[#8b5cf6] text-[13px] md:text-[14px] font-bold outline-none">
                 Հետադարձ կապ
                 <svg
-                  className="w-3 h-3 transition-transform group-ui-open:rotate-180"
+                  className="w-3 h-3"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -117,7 +132,7 @@ const GlobalHeader: React.FC = () => {
                 enterFrom="opacity-0 scale-95"
                 enterTo="opacity-100 scale-100"
               >
-                <Menu.Items className="absolute right-0 mt-2 w-48 bg-white shadow-xl rounded-b-lg border border-gray-50 overflow-hidden">
+                <Menu.Items className="absolute right-0 mt-2 w-48 bg-white shadow-xl rounded-lg border border-gray-100 overflow-hidden">
                   {contactOptions.map((opt, i) => (
                     <Menu.Item key={i}>
                       {({ active }) => (
@@ -133,49 +148,31 @@ const GlobalHeader: React.FC = () => {
                 </Menu.Items>
               </Transition>
             </Menu>
-          </div>
 
-          <div className="flex items-center gap-3 md:gap-4 text-gray-700">
-            <i className="fa-solid fa-location-dot cursor-pointer hover:text-[#8b5cf6] text-[15px]"></i>
-            <i className="fa-solid fa-circle-question cursor-pointer hover:text-[#8b5cf6] text-[15px]"></i>
-            <i className="fa-solid fa-globe cursor-pointer hover:text-[#8b5cf6] text-[15px]"></i>
-            <i className="fa-solid fa-magnifying-glass cursor-pointer hover:text-[#8b5cf6] text-[15px]"></i>
-            <i className="fa-solid fa-bars cursor-pointer hover:text-[#8b5cf6] text-[20px]"></i>
+            <div className="flex items-center gap-3 md:gap-4 text-gray-700">
+              <i className="fa-solid fa-globe cursor-pointer hover:text-[#8b5cf6] text-[14px] md:text-[16px]"></i>
+              <i className="fa-solid fa-magnifying-glass cursor-pointer hover:text-[#8b5cf6] text-[14px] md:text-[16px]"></i>
+              <i className="fa-solid fa-bars cursor-pointer hover:text-[#8b5cf6] text-[18px] md:text-[22px]"></i>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div className="flex items-center px-4 md:px-[30px] h-[70px] md:h-[90px]">
-        <div className="flex items-center justify-between w-full gap-4">
-          <div className="flex items-center gap-[clamp(10px,2vw,40px)] flex-1 overflow-hidden">
-            <Link to="/" className="shrink-0">
-              <img
-                src="/logo.png"
-                alt="Logo"
-                className="h-[30px] md:h-[35px] lg:h-[42px] w-auto"
-              />
-            </Link>
+        <div
+          className={`flex items-center px-4 md:px-[30px] transition-all duration-300 ${isScrolled ? "h-[60px] md:h-[70px]" : "h-[60px] md:h-[90px]"}`}
+        >
+          <div className="flex items-center justify-between w-full">
+            <div className="flex items-center gap-4 lg:gap-10">
+              <Link to="/" className="shrink-0">
+                <img
+                  src="/logo.png"
+                  alt="Logo"
+                  className={`transition-all duration-300 w-auto ${isScrolled ? "h-[22px] md:h-[28px]" : "h-[26px] md:h-[38px]"}`}
+                />
+              </Link>
 
-            <nav className="flex items-center gap-[clamp(5px,1.2vw,20px)] flex-1  overflow-hidden">
-              {bottomnav &&
-                Object.values(bottomnav).map((item: any, index: number) => {
-                  const navItems = Object.values(bottomnav);
-                  const totalItems = navItems.length;
-
-                  const responsiveClasses = [
-                    "max-[1075px]:hidden",
-                    "max-[910px]:hidden",
-                    "max-[810px]:hidden",
-                    "max-[760px]:hidden",
-                    "max-[760px]:hidden",
-                    "max-[760px]:hidden",
-                    "max-[760px]:hidden",
-                  ];
-
-                  const hideClass =
-                    responsiveClasses[totalItems - 1 - index] || "";
-
-                  return (
+              <nav className="hidden md:flex items-center gap-4 lg:gap-6">
+                {bottomnav &&
+                  Object.values(bottomnav).map((item: any, index: number) => (
                     <Link
                       key={index}
                       to={item.link}
@@ -183,26 +180,30 @@ const GlobalHeader: React.FC = () => {
                         location.pathname === item.link
                           ? "text-[#8b5cf6]"
                           : "text-[#1a1a1a]"
-                      } ${hideClass}`}
+                      } ${index > 4 ? "hidden min-[1165px]:block" : ""}`}
                     >
                       {item.title}
                     </Link>
-                  );
-                })}
-            </nav>
-          </div>
+                  ))}
+              </nav>
+            </div>
 
-          <div className="shrink-0">
-            <Link
-              to="/online-banking"
-              className="bg-[#6b21ff] text-white px-4 md:px-7 py-2 md:py-2.5 rounded-full font-bold text-[12px] md:text-[15px] hover:bg-[#5a1cdb] transition-all shadow-md active:scale-95 whitespace-nowrap"
-            >
-              EvocaONLINE
-            </Link>
+            <div className="flex items-center">
+              <Link
+                to="/online-banking"
+                className={`bg-[#6b21ff] text-white rounded-full font-bold transition-all shadow-md active:scale-95 whitespace-nowrap flex items-center justify-center ${
+                  isScrolled
+                    ? "px-4 py-1.5 text-[11px] md:text-[13px]"
+                    : "px-5 md:px-8 py-2 md:py-3 text-[12px] md:text-[15px]"
+                }`}
+              >
+                EvocaONLINE
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 };
 

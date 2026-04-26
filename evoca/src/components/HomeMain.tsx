@@ -90,7 +90,6 @@ export const RegistrationSection: React.FC = () => {
                 className="w-32 h-32 md:w-40 md:h-40"
               />
             </div>
-            {/* Կոճակը տեղափոխվեց ներքև */}
             <div className="w-full flex justify-center md:justify-start">
               <button className="bg-[#7d2ae8] text-white font-bold px-12 py-3 rounded-full hover:bg-[#6a24c5] transition-all shadow-lg active:scale-95">
                 Իմանալ ավելին

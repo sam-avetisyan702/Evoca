@@ -2,193 +2,304 @@ import React, { useState, useEffect } from "react";
 import useGetDB from "../hooks/useGetDB";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay, EffectFade } from "swiper/modules";
+import { motion, AnimatePresence } from "framer-motion";
 
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/effect-fade";
 
-const personImages = [
-  "https://www.evoca.am/img/temp/biometric/face1.png",
-  "https://www.evoca.am/img/temp/biometric/face2.png",
-  "https://www.evoca.am/img/temp/biometric/face3.png",
-];
+export const CaesarCombinedSection: React.FC = () => {
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
 
-export const RegistrationSection: React.FC = () => {
-  const [currentImg, setCurrentImg] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImg((prev) => (prev + 1) % personImages.length);
-    }, 2500);
-    return () => clearInterval(interval);
-  }, []);
+  const menuItems = [
+    {
+      id: "digital",
+      tag: "Թվային քարտեր",
+      title: "Evoca Digital քարտ",
+      text: "Evoca Digital քարտն արդեն հասանելի է EvocaTOUCH հավելվածով: Ակտիվացրու այն հիմա և ընտրիր քո...",
+    },
+    {
+      id: "gift",
+      tag: "Նվեր քարտեր",
+      title: "Evoca Gift Card",
+      text: "Գնիր Evoca Gift Card, և լավագույն նվերը կլինի քոնը: Քարտը հարմար է բոլոր առիթների համար:",
+    },
+    {
+      id: "touch",
+      tag: "Նոր հավելված",
+      title: "EvocaTOUCH 2",
+      text: "Նոր հավելվածը հասանելի է App Store-ում և Google Play-ում: Կառավարիր քո ֆինանսները հեշտությամբ:",
+    },
+    {
+      id: "payment",
+      tag: "Օնլայն վճարումներ",
+      title: "Արագ online վճարումներ",
+      text: "Կատարեք ձեր կոմունալ և այլ վճարումները վայրկյանների ընթացքում մեր հարմարավետ համակարգով:",
+    },
+  ];
 
   return (
-    <section className="w-full bg-white py-16 md:py-24 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <div className="relative flex justify-center items-center h-[400px] md:h-[500px]">
-          <div className="absolute w-[300px] h-[300px] md:w-[400px] md:h-[400px] bg-[#7d2ae8] clip-triangle z-0"></div>
+    <section className="w-full min-h-screen bg-[#7d2ae8] relative flex items-center justify-center py-20 overflow-hidden">
+      {/* Background Decor Elements */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <div className="absolute top-[-10%] left-[-10%] w-[60%] h-[120%] bg-[#6a19d4] rounded-full blur-[120px] opacity-60" />
 
-          <div className="absolute w-[320px] h-[320px] md:w-[420px] md:h-[420px] animate-faceContainerRotate opacity-20 z-0">
-            <svg viewBox="0 0 100 100" className="w-full h-full">
-              <polygon
-                points="50,5 95,80 5,80"
-                fill="none"
-                stroke="#7d2ae8"
-                strokeWidth="0.5"
-                strokeDasharray="4 4"
-              />
-            </svg>
-          </div>
+        {/* Floating Cubes and ZigZags */}
+        <motion.div
+          animate={{ y: [0, -30, 0], rotate: 360 }}
+          transition={{ duration: 8, repeat: Infinity }}
+          className="absolute top-[10%] left-[15%] w-16 h-16 border-2 border-pink-400 opacity-30 rotate-12"
+        />
+        <motion.div
+          animate={{ scale: [1, 1.2, 1] }}
+          transition={{ duration: 4, repeat: Infinity }}
+          className="absolute top-[20%] right-[10%] w-8 h-8 bg-yellow-400 rounded-sm opacity-40"
+        />
 
-          {personImages.map((img, index) => (
-            <div
-              key={index}
-              className={`absolute inset-0 flex items-center justify-center transition-opacity duration-1000 z-10 ${
-                index === currentImg ? "opacity-100" : "opacity-0"
-              }`}
+        {/* Animated ZigZag Path */}
+        <svg
+          className="absolute top-[40%] left-[5%] opacity-30"
+          width="100"
+          height="50"
+          viewBox="0 0 100 50"
+        >
+          <motion.path
+            d="M0 25 L20 10 L40 40 L60 10 L80 40 L100 25"
+            fill="none"
+            stroke="#ec4899"
+            strokeWidth="4"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 3, repeat: Infinity }}
+          />
+        </svg>
+
+        {/* Dotted Circles */}
+        <div className="absolute top-[10%] left-[20%] w-[500px] h-[500px] border border-white/10 rounded-full border-dashed animate-[spin_40s_linear_infinite]" />
+      </div>
+
+      <div className="relative z-10 w-full max-w-[1400px] px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-[1.2fr_1.8fr] gap-12 items-center">
+        <div className="relative flex justify-center lg:justify-start pt-10">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1 }}
+            className="relative z-20"
+          >
+            <img
+              src="/cezr.webp"
+              alt="Statue"
+              className="w-full max-w-[450px] md:max-w-[550px] lg:max-w-[650px] h-auto object-contain drop-shadow-[0_50px_50px_rgba(0,0,0,0.5)]"
+            />
+            {/* Overlay ZigZag on Statue */}
+            <motion.div
+              animate={{ x: [-5, 5, -5], y: [0, 10, 0] }}
+              transition={{ duration: 5, repeat: Infinity }}
+              className="absolute bottom-[20%] left-[-20px] z-30"
             >
-              <div className="relative w-[80%] h-[80%] flex items-center justify-center">
-                <img
-                  src={img}
-                  alt="Person"
-                  className="max-w-full h-auto object-contain"
+              <svg width="60" height="30" viewBox="0 0 60 30">
+                <path
+                  d="M0 15 L15 5 L30 25 L45 5 L60 15"
+                  fill="none"
+                  stroke="#ff00ff"
+                  strokeWidth="5"
                 />
-                <div className="absolute inset-0 animate-gridPulse flex items-center justify-center">
-                  <svg viewBox="0 0 100 100" className="w-[85%] h-[85%]">
-                    <path
-                      d="M30,30 L50,20 L70,30 L80,50 L70,70 L50,80 L30,70 L20,50 Z"
-                      fill="none"
-                      stroke="#7d2ae8"
-                      strokeWidth="0.4"
-                      opacity="0.6"
-                    />
-                    {[30, 50, 70, 80, 20].map((pos, i) => (
-                      <circle key={i} cx={pos} cy={pos} r="1" fill="#7d2ae8" />
-                    ))}
-                  </svg>
-                </div>
-              </div>
-            </div>
-          ))}
+              </svg>
+            </motion.div>
+          </motion.div>
         </div>
 
-        <div className="flex flex-col space-y-6 text-center md:text-left items-center md:items-start">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#1a1a1a] leading-tight">
-            Դարձիր Evocabank-ի հաճախորդ բիոմետրիկ նույնականացմամբ
-          </h2>
-          <p className="text-lg text-slate-600 max-w-xl">
-            Սկանավորիր QR կոդը, ներբեռնիր EvocaTOUCH հարմարավետ հավելվածը,
-            ստեղծիր քո հաշիվը և ստացիր քարտ։
-          </p>
+        <div className="flex flex-col space-y-12">
+          <motion.h1
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="text-white text-[clamp(2.5rem,5.5vw,4.8rem)] font-black leading-[1.1] text-center lg:text-left"
+          >
+            Լավագույնը <br /> Evocabank-ից
+          </motion.h1>
 
-          <div className="flex flex-col items-center md:items-start gap-8 pt-4 w-full">
-            <div className="p-4 bg-white border border-gray-100 shadow-2xl rounded-3xl">
-              <img
-                src="https://www.evoca.am/img/biometric-section-QR-Code.png"
-                alt="QR Code"
-                className="w-32 h-32 md:w-40 md:h-40"
-              />
-            </div>
-            <div className="w-full flex justify-center md:justify-start">
-              <button className="bg-[#7d2ae8] text-white font-bold px-12 py-3 rounded-full hover:bg-[#6a24c5] transition-all shadow-lg active:scale-95">
-                Իմանալ ավելին
-              </button>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {menuItems.map((item) => (
+              <div
+                key={item.id}
+                className="group relative bg-white rounded-[32px] p-8 min-h-[220px] transition-all duration-500 shadow-xl hover:-translate-y-2"
+              >
+                <span className="inline-block px-4 py-1.5 bg-[#f1f5f9] text-[#7d2ae8] text-xs font-bold rounded-lg mb-4">
+                  {item.tag}
+                </span>
+                <h3 className="text-2xl font-black text-[#1a1a1a] mb-3 group-hover:text-[#7d2ae8]">
+                  {item.title}
+                </h3>
+                <p className="text-[#64748b] text-[15px]">{item.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
+    </section>
+  );
+};
 
-      <style>{`
-        .clip-triangle {
-          clip-path: polygon(50% 100%, 0 0, 100% 0);
-          border-radius: 20px;
-        }
-      `}</style>
+export const RegistrationSection: React.FC = () => {
+  const [currentImg, setCurrentImg] = useState(0);
+  const { data: facesData } = useGetDB("faces");
+  const faceImages = facesData
+    ? Object.values(facesData).map((f: any) => f.img)
+    : [];
+
+  useEffect(() => {
+    if (faceImages.length > 0) {
+      const interval = setInterval(() => {
+        setCurrentImg((prev) => (prev + 1) % faceImages.length);
+      }, 3000);
+      return () => clearInterval(interval);
+    }
+  }, [faceImages.length]);
+
+  return (
+    <section className="w-full bg-white py-24 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        <div className="relative flex justify-center items-center h-[500px]">
+          {/* Animated Background Shape */}
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+            className="absolute w-[400px] h-[400px] bg-[#7d2ae8] rounded-[80px] opacity-100 shadow-2xl"
+          />
+
+          <div className="relative z-10 w-full h-full flex items-center justify-center">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentImg}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 1.1 }}
+                transition={{ duration: 1 }}
+                className="absolute flex items-center justify-center"
+              >
+                <img
+                  src={`https://www.evoca.am/img/temp/biometric/${faceImages[currentImg]}`}
+                  className="w-[300px] md:w-[350px] h-auto object-contain z-20"
+                  alt="Face"
+                />
+
+                {/* Scanning Animation Overlay */}
+                <div className="absolute inset-0 z-30 flex items-center justify-center">
+                  <svg
+                    viewBox="0 0 100 100"
+                    className="w-[80%] h-[80%] text-white/80"
+                  >
+                    <motion.path
+                      d="M20,30 L50,15 L80,30 L80,70 L50,85 L20,70 Z"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="0.5"
+                      initial={{ pathLength: 0, opacity: 0 }}
+                      animate={{ pathLength: 1, opacity: 1 }}
+                      transition={{ duration: 1.5, repeat: Infinity }}
+                    />
+                    <motion.line
+                      x1="10"
+                      y1="50"
+                      x2="90"
+                      y2="50"
+                      stroke="white"
+                      strokeWidth="0.3"
+                      animate={{ y1: [20, 80, 20], y2: [20, 80, 20] }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                    />
+                    {[20, 50, 80].map((x, i) =>
+                      [15, 50, 85].map((y, j) => (
+                        <motion.circle
+                          key={`${i}-${j}`}
+                          cx={x}
+                          cy={y}
+                          r="1"
+                          fill="white"
+                          animate={{ opacity: [0, 1, 0] }}
+                          transition={{
+                            duration: 2,
+                            delay: (i + j) * 0.2,
+                            repeat: Infinity,
+                          }}
+                        />
+                      )),
+                    )}
+                  </svg>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+
+        <div className="space-y-8 text-center md:text-left">
+          <h2 className="text-4xl md:text-6xl font-black text-[#1a1a1a]">
+            Դարձիր Evocabank-ի հաճախորդ բիոմետրիկ նույնականացմամբ
+          </h2>
+          <p className="text-slate-500 text-lg">
+            Սկանավորի՛ր QR կոդը, ներբեռնի՛ր EvocaTOUCH հարմարավետ հավելվածը և
+            ստացի՛ր քո քարտը:
+          </p>
+          <div className="flex flex-col md:flex-row items-center gap-10">
+            <img
+              src="https://www.evoca.am/img/biometric-section-QR-Code.png"
+              className="w-40 h-40 shadow-2xl rounded-3xl"
+            />
+            <button className="px-12 py-5 bg-[#7d2ae8] text-white rounded-full font-black text-xl hover:scale-105 transition-all">
+              Իմանալ ավելին
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
   );
 };
 
 const HomeMain: React.FC = () => {
   const { data: content } = useGetDB("content");
-
   return (
-    <>
-      <main className="w-full h-[550px] md:h-[650px] lg:h-[750px] overflow-hidden relative">
+    <div className="w-full">
+      <main className="w-full h-[800px] relative overflow-hidden rounded-bl-[150px]">
         <Swiper
           modules={[Pagination, Autoplay, EffectFade]}
           effect="fade"
-          speed={1200}
-          autoplay={{ delay: 6000, disableOnInteraction: false }}
+          autoplay={{ delay: 5000 }}
           pagination={{ clickable: true }}
           className="h-full w-full"
         >
           {content &&
-            Object.values(content).map((slide: any, index: number) => {
-              const isDarkText =
-                slide.background_color === "#ffffff" ||
-                slide.background_color === "#fff" ||
-                slide.background_color === "#e4dfff" ||
-                slide.background_color === "#ffdcfb";
-
-              return (
-                <SwiperSlide key={index}>
-                  <div
-                    className="w-full h-full flex flex-col md:flex-row items-center justify-between px-6 md:px-[8%] lg:px-[12%] relative gap-6"
-                    style={{ backgroundColor: slide.background_color }}
-                  >
-                    <div
-                      className={`z-20 w-full md:flex-1 text-center md:text-left transition-all duration-700 ${isDarkText ? "text-[#1a1a1a]" : "text-white"}`}
-                    >
-                      <h1 className="text-[clamp(1.8rem,5vw,4.5rem)] font-black mb-4 md:mb-6 leading-[1.1] animate-contentFadeUp">
-                        {slide.title}
-                      </h1>
-                      <p className="text-[clamp(0.9rem,2vw,1.4rem)] mb-6 md:mb-10 opacity-90 font-medium max-w-[550px] mx-auto md:mx-0 leading-relaxed animate-contentFadeUp animation-delay-200">
-                        {slide.description}
-                      </p>
-                      <button
-                        className={`px-8 md:px-12 py-3 md:py-4 rounded-full font-bold text-[clamp(0.85rem,1.5vw,1.1rem)] transition-all hover:scale-105 active:scale-95 animate-contentFadeUp animation-delay-400 shadow-lg ${isDarkText ? "bg-[#6b21ff] text-white" : "bg-white text-black"}`}
-                      >
-                        {slide.button_text}
-                      </button>
-                    </div>
-
-                    <div className="z-10 w-full md:w-1/2 h-[45%] md:h-full flex justify-center md:justify-end items-end relative overflow-hidden">
-                      <img
-                        src={slide.image_url}
-                        alt={slide.title}
-                        className="h-full md:h-[85%] w-auto object-contain select-none animate-imageSlideIn"
-                      />
-                    </div>
+            Object.values(content).map((slide: any, index: number) => (
+              <SwiperSlide key={index}>
+                <div
+                  className="w-full h-full flex items-center px-[10%]"
+                  style={{ backgroundColor: slide.background_color }}
+                >
+                  <div className="w-3/5 space-y-8 text-white z-10">
+                    <h1 className="text-7xl font-black leading-tight">
+                      {slide.title}
+                    </h1>
+                    <p className="text-2xl opacity-90">{slide.description}</p>
+                    <button className="px-12 py-5 bg-white text-[#7d2ae8] rounded-full font-black text-xl">
+                      {slide.button_text}
+                    </button>
                   </div>
-                </SwiperSlide>
-              );
-            })}
+                  <img
+                    src={slide.image_url}
+                    className="w-2/5 h-[90%] object-contain"
+                    alt="Hero"
+                  />
+                </div>
+              </SwiperSlide>
+            ))}
         </Swiper>
-
-        <style>{`
-          .swiper-pagination { text-align: left !important; padding-left: 8% !important; bottom: 40px !important; z-index: 60 !important; }
-          @media (max-width: 768px) { .swiper-pagination { text-align: center !important; padding-left: 0 !important; bottom: 25px !important; } }
-          .swiper-pagination-bullet { width: 10px; height: 10px; background: #8b5cf6 !important; opacity: 0.3; margin: 0 6px !important; transition: all 0.4s ease; border-radius: 50%; }
-          .swiper-pagination-bullet-active { opacity: 1; width: 35px; border-radius: 10px; }
-          
-          @keyframes contentFadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
-          @keyframes imageSlideIn { from { opacity: 0; transform: scale(0.95) translateX(30px); } to { opacity: 1; transform: scale(1) translateX(0); } }
-          @keyframes faceContainerRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-          @keyframes gridPulse { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 0.8; transform: scale(1.05); } }
-          
-          .animate-contentFadeUp { animation: contentFadeUp 0.8s cubic-bezier(0.2, 1, 0.3, 1) forwards; }
-          .animate-imageSlideIn { animation: imageSlideIn 1.2s cubic-bezier(0.2, 1, 0.3, 1) forwards; }
-          .animate-faceContainerRotate { animation: faceContainerRotate 25s linear infinite; }
-          .animate-gridPulse { animation: gridPulse 3s ease-in-out infinite; }
-          .animation-delay-200 { animation-delay: 0.2s; }
-          .animation-delay-400 { animation-delay: 0.4s; }
-          .swiper-slide:not(.swiper-slide-active) * { opacity: 0; }
-        `}</style>
       </main>
-
       <RegistrationSection />
-    </>
+      <CaesarCombinedSection />
+      <style>{`
+        .swiper-pagination-bullet { background: white !important; width: 12px; height: 12px; }
+        .swiper-pagination-bullet-active { width: 40px; border-radius: 6px; }
+      `}</style>
+    </div>
   );
 };
 

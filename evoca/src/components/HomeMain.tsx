@@ -36,20 +36,89 @@ export const CaesarCombinedSection: React.FC = () => {
     },
   ];
 
+  const details = [...Array(30)];
+
   return (
     <section className="w-full min-h-screen bg-[#5d16d1] relative flex items-center justify-center py-12 md:py-20 overflow-hidden">
       <div className="absolute inset-0 z-0 pointer-events-none">
+        <div className="absolute inset-0 grid grid-cols-8 grid-rows-8 opacity-20">
+          {[...Array(64)].map((_, i) => (
+            <div
+              key={i}
+              className="border-[0.5px] border-white/30 flex items-center justify-center"
+            >
+              <div className="w-[2px] h-[2px] bg-white rounded-full"></div>
+            </div>
+          ))}
+        </div>
+
+        {details.map((_, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, scale: 0 }}
+            animate={{
+              opacity: [0.1, 0.4, 0.1],
+              x: [0, Math.random() * 200 - 100],
+              y: [0, Math.random() * 200 - 100],
+              scale: [1, 1.5, 1],
+              rotate: [0, 180],
+            }}
+            transition={{ duration: 5 + Math.random() * 10, repeat: Infinity }}
+            className="absolute text-white/40 font-bold"
+            style={{
+              top: `${Math.random() * 100}%`,
+              left: `${Math.random() * 100}%`,
+            }}
+          >
+            {i % 4 === 0 ? (
+              <div className="w-12 h-1 bg-white/30 rotate-45" />
+            ) : i % 4 === 1 ? (
+              <div className="w-6 h-6 border-2 border-pink-400/40 rounded-sm" />
+            ) : i % 4 === 2 ? (
+              <svg
+                width="40"
+                height="20"
+                viewBox="0 0 40 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path d="M0 10 L10 0 L20 10 L30 0 L40 10" />
+              </svg>
+            ) : (
+              <div className="text-xl">×</div>
+            )}
+          </motion.div>
+        ))}
+
+        <div className="absolute top-0 left-0 w-full h-full flex flex-col justify-between py-10 opacity-30">
+          {[...Array(6)].map((_, i) => (
+            <div
+              key={i}
+              className="w-full flex justify-around overflow-hidden whitespace-nowrap"
+            >
+              {[...Array(10)].map((_, j) => (
+                <span
+                  key={j}
+                  className="text-white/10 text-8xl font-black select-none"
+                >
+                  EVOCA
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+
         <motion.div
-          animate={{ y: [0, -30, 0], rotate: 360 }}
-          transition={{ duration: 8, repeat: Infinity }}
-          className="absolute top-[5%] left-[10%] w-12 h-12 md:w-16 md:h-16 border-2 border-pink-400 opacity-20 rotate-12"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
+          className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] border-[2px] border-dashed border-white/20 rounded-full"
         />
         <motion.div
-          animate={{ scale: [1, 1.2, 1] }}
-          transition={{ duration: 4, repeat: Infinity }}
-          className="absolute top-[15%] right-[5%] w-6 h-6 md:w-8 md:h-8 bg-yellow-400 rounded-sm opacity-30"
+          animate={{ rotate: -360 }}
+          transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+          className="absolute bottom-[-10%] right-[-5%] w-[450px] h-[450px] border-[2px] border-white/10 rounded-full"
         />
-        <div className="absolute top-[5%] left-[10%] w-[300px] md:w-[500px] h-[300px] md:h-[500px] border border-white/10 rounded-full border-dashed animate-[spin_40s_linear_infinite]" />
       </div>
 
       <div className="relative z-10 w-full max-w-[1400px] px-4 md:px-12 grid grid-cols-1 lg:grid-cols-[1.1fr_1.9fr] gap-8 md:gap-12 items-center">
@@ -62,7 +131,7 @@ export const CaesarCombinedSection: React.FC = () => {
             <img
               src="/cezr.webp"
               alt="Statue"
-              className="w-full h-auto object-contain opacity-50 lg:opacity-100 scale-100 lg:scale-125 origin-left-bottom filter grayscale brightness-90 contrast-125 mix-blend-soft-light lg:mix-blend-normal"
+              className="w-full h-auto object-contain opacity-40 lg:opacity-100 scale-100 lg:scale-125 origin-left-bottom filter grayscale brightness-75 contrast-150 mix-blend-overlay lg:mix-blend-normal"
             />
           </motion.div>
         </div>
@@ -71,7 +140,7 @@ export const CaesarCombinedSection: React.FC = () => {
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-white text-[2.8rem] md:text-[4.5rem] font-black leading-tight text-center lg:text-left drop-shadow-md"
+            className="text-white text-[2.8rem] md:text-[4.5rem] font-black leading-tight text-center lg:text-left drop-shadow-2xl"
           >
             Լավագույնը <br className="hidden lg:block" /> Evocabank-ից
           </motion.h1>
@@ -80,9 +149,10 @@ export const CaesarCombinedSection: React.FC = () => {
             {menuItems.map((item) => (
               <div
                 key={item.id}
-                className="group relative bg-white/95 backdrop-blur-sm rounded-[45px] p-10 min-h-[280px] transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-[0_30px_60px_rgba(0,0,0,0.2)] hover:-translate-y-2 flex flex-col justify-between"
+                className="group relative bg-white/95 backdrop-blur-md rounded-[45px] p-10 min-h-[280px] transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.2)] hover:shadow-[0_40px_80px_rgba(0,0,0,0.3)] hover:-translate-y-2 flex flex-col justify-between overflow-hidden"
               >
-                <div>
+                <div className="absolute -right-4 -top-4 w-24 h-24 bg-[#5d16d1]/10 rounded-full blur-2xl group-hover:bg-[#5d16d1]/20 transition-all" />
+                <div className="relative z-10">
                   <span className="inline-block px-5 py-1.5 bg-purple-50 text-[#5d16d1] text-[11px] font-extrabold rounded-full mb-5 uppercase tracking-wider">
                     {item.tag}
                   </span>
@@ -93,7 +163,7 @@ export const CaesarCombinedSection: React.FC = () => {
                     {item.text}
                   </p>
                 </div>
-                <div className="flex justify-end mt-4">
+                <div className="flex justify-end mt-4 relative z-10">
                   <div className="w-12 h-12 bg-white border-2 border-gray-100 rounded-full flex items-center justify-center cursor-pointer group-hover:bg-[#5d16d1] group-hover:border-[#5d16d1] transition-all duration-300">
                     <svg
                       width="24"
@@ -130,7 +200,7 @@ export const CaesarCombinedSection: React.FC = () => {
             >
               {menuItems.map((item) => (
                 <SwiperSlide key={item.id}>
-                  <div className="bg-white/95 backdrop-blur-sm rounded-[40px] p-8 min-h-[260px] shadow-xl flex flex-col justify-between h-full">
+                  <div className="bg-white/95 backdrop-blur-md rounded-[40px] p-8 min-h-[260px] shadow-xl flex flex-col justify-between h-full">
                     <div>
                       <span className="inline-block px-4 py-1 bg-purple-50 text-[#5d16d1] text-[10px] font-bold rounded-full mb-4 uppercase">
                         {item.tag}

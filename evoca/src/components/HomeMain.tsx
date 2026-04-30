@@ -12,43 +12,291 @@ import {
 
 import "swiper/css";
 import "swiper/css/pagination";
+import "swiper/css/navigation";
 import "swiper/css/effect-fade";
 
-// --- Քարտի Հզոր 3D Շարժման Կոմպոնենտ ---
+const CalculatorSection: React.FC = () => {
+  const [activeTab, setActiveTab] = useState<"loan" | "deposit">("loan");
+  const [loanAmount, setLoanAmount] = useState<number>(0);
+  const [loanMonths, setLoanMonths] = useState<number>(1);
+  const [loanPercent, setLoanPercent] = useState<number>(1);
+  const [depAmount, setDepAmount] = useState<number>(0);
+  const [depPercent, setDepPercent] = useState<number>(1);
+  const [depDays, setDepDays] = useState<number>(91);
+
+  const calculateDeposit = () => {
+    const dailyRate = depPercent / 100 / 365;
+    const dailyProfit = depAmount * dailyRate;
+    const totalProfit = (depAmount * depPercent * depDays) / 36500;
+    const netProfit = totalProfit * 0.9;
+    return {
+      daily: dailyProfit.toFixed(2),
+      total: totalProfit.toFixed(2),
+      net: netProfit.toFixed(2),
+    };
+  };
+
+  return (
+    <section className="w-full py-20 px-6 bg-[#fcfcfc]">
+      <div className="max-w-[1100px] mx-auto">
+        <h2 className="text-[48px] font-black mb-12 text-[#333]">Հաշվիչներ</h2>
+        <div className="bg-white rounded-[40px] shadow-[0_20px_50px_rgba(0,0,0,0.05)] overflow-hidden">
+          <div className="flex p-4 gap-4 border-b border-gray-50">
+            <button
+              onClick={() => setActiveTab("loan")}
+              className={`px-12 py-3 rounded-2xl font-bold transition-all ${activeTab === "loan" ? "bg-gray-50 text-[#5d16d1]" : "text-gray-400"}`}
+            >
+              Վարկ
+            </button>
+            <button
+              onClick={() => setActiveTab("deposit")}
+              className={`px-12 py-3 rounded-2xl font-bold transition-all ${activeTab === "deposit" ? "bg-gray-50 text-[#5d16d1]" : "text-gray-400"}`}
+            >
+              Ավանդ
+            </button>
+          </div>
+          <div className="p-10 lg:p-16">
+            {activeTab === "loan" ? (
+              <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-16">
+                <div className="space-y-12">
+                  <div className="relative">
+                    <div className="flex justify-between items-center mb-4 border-b border-gray-100 pb-4">
+                      <span className="text-gray-800 font-bold text-lg">
+                        Վարկի գումար
+                      </span>
+                      <input
+                        type="text"
+                        value={loanAmount.toLocaleString()}
+                        readOnly
+                        className="text-right text-2xl font-black outline-none w-full text-[#333]"
+                      />
+                    </div>
+                    <input
+                      type="range"
+                      min="0"
+                      max="50000000"
+                      step="100000"
+                      value={loanAmount}
+                      onChange={(e) => setLoanAmount(Number(e.target.value))}
+                      className="w-full h-1 accent-[#5d16d1] appearance-none bg-gray-100 rounded-full cursor-pointer"
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div>
+                      <div className="flex justify-between items-center mb-4 border-b border-gray-100 pb-4">
+                        <span className="text-gray-800 font-bold">Ժամկետ</span>
+                        <span className="text-xl font-black">
+                          {loanMonths} ամիս
+                        </span>
+                      </div>
+                      <input
+                        type="range"
+                        min="1"
+                        max="1200"
+                        value={loanMonths}
+                        onChange={(e) => setLoanMonths(Number(e.target.value))}
+                        className="w-full h-1 accent-[#5d16d1] appearance-none bg-gray-100 rounded-full cursor-pointer"
+                      />
+                    </div>
+                    <div>
+                      <div className="flex justify-between items-center mb-4 border-b border-gray-100 pb-4">
+                        <span className="text-gray-800 font-bold">
+                          Տոկոսադրույք
+                        </span>
+                        <span className="text-xl font-black">
+                          {loanPercent} %
+                        </span>
+                      </div>
+                      <input
+                        type="range"
+                        min="1"
+                        max="36"
+                        value={loanPercent}
+                        onChange={(e) => setLoanPercent(Number(e.target.value))}
+                        className="w-full h-1 accent-[#5d16d1] appearance-none bg-gray-100 rounded-full cursor-pointer"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div className="flex flex-col justify-end items-center lg:items-end">
+                  <p className="text-[12px] text-gray-400 mb-8 text-center lg:text-right">
+                    Բոլոր հաշվարկները կրում են մոտավոր բնույթ:
+                  </p>
+                  <button className="w-full max-w-[280px] py-5 bg-[#5d16d1] text-white rounded-3xl font-black text-xl shadow-xl">
+                    Հաշվել
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1.8fr] gap-16">
+                <div className="space-y-12">
+                  <div className="relative">
+                    <div className="flex justify-between items-center mb-4 border-b border-gray-100 pb-4">
+                      <span className="text-gray-800 font-bold">
+                        Ներդրվող գումար
+                      </span>
+                      <span className="text-2xl font-black">
+                        {depAmount.toLocaleString()}
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min="0"
+                      max="50000000"
+                      step="100000"
+                      value={depAmount}
+                      onChange={(e) => setDepAmount(Number(e.target.value))}
+                      className="w-full h-1 accent-[#5d16d1] appearance-none bg-gray-100 rounded-full cursor-pointer"
+                    />
+                  </div>
+                  <div className="relative">
+                    <div className="flex justify-between items-center mb-4 border-b border-gray-100 pb-4">
+                      <span className="text-gray-800 font-bold">
+                        Տոկոսադրույք
+                      </span>
+                      <span className="text-2xl font-black">
+                        {depPercent} %
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min="1"
+                      max="36"
+                      value={depPercent}
+                      onChange={(e) => setDepPercent(Number(e.target.value))}
+                      className="w-full h-1 accent-[#5d16d1] appearance-none bg-gray-100 rounded-full cursor-pointer"
+                    />
+                  </div>
+                </div>
+                <div className="space-y-6 pt-4">
+                  <div className="flex justify-between items-start gap-10 border-b border-gray-50 pb-6">
+                    <span className="text-gray-500 text-sm font-bold">
+                      Օրական տոկոսագումար
+                    </span>
+                    <span className="text-2xl font-black">
+                      {Number(calculateDeposit().daily).toLocaleString()}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-start gap-10 border-b border-gray-50 pb-6">
+                    <span className="text-gray-500 text-sm font-bold">
+                      Ընդհանուր եկամուտ
+                    </span>
+                    <span className="text-2xl font-black">
+                      {Number(calculateDeposit().total).toLocaleString()}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const MobileBankingSection: React.FC = () => {
+  return (
+    <section className="w-full bg-[#5d16d1] py-24 px-6 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center relative z-10">
+        <div className="relative flex justify-center items-center">
+          <div className="relative z-10 w-full max-w-[600px]">
+            <img
+              src="https://www.evoca.am/img/main-laptop.png"
+              alt="Laptop"
+              className="w-full h-auto"
+            />
+            <div className="absolute top-[8%] left-[12%] w-[76%] h-[72%] overflow-hidden bg-black rounded-sm">
+              <iframe
+                width="100%"
+                height="100%"
+                src="https://www.youtube.com/embed/KwAgMHEx8ys?autoplay=1&mute=1&loop=1&playlist=KwAgMHEx8ys&controls=0"
+                frameBorder="0"
+                allow="autoplay; encrypted-media"
+                className="object-cover scale-110"
+              ></iframe>
+            </div>
+          </div>
+          <div className="absolute -right-4 bottom-0 z-20 w-[140px] md:w-[220px]">
+            <img
+              src="https://www.evoca.am/img/main-phone.png"
+              alt="Phone"
+              className="w-full h-auto drop-shadow-2xl"
+            />
+          </div>
+        </div>
+        <div className="text-white space-y-8">
+          <h2 className="text-5xl lg:text-7xl font-black leading-tight text-center lg:text-left">
+            Օնլայն և մոբայլ բանկինգ
+          </h2>
+          <p className="text-lg opacity-90 leading-relaxed font-medium max-w-xl mx-auto lg:mx-0 text-center lg:text-left">
+            Evocabank-ը արագ, պարզ և նորարար ծառայություններ մատուցող բանկ է,
+            որն առանձնանում է տեղեկատվական նորագույն տեխնոլոգիաների ակտիվ
+            կիրառմամբ:
+          </p>
+          <div className="flex justify-center lg:justify-start">
+            <button className="px-12 py-5 bg-white text-[#5d16d1] rounded-full font-black text-xl hover:scale-105 transition-all">
+              Դառնալ հաճախորդ
+            </button>
+          </div>
+          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-8 pt-6">
+            <div className="bg-white p-2 rounded-2xl">
+              <img
+                src="https://www.evoca.am/img/biometric-section-QR-Code.png"
+                className="w-24 h-24"
+                alt="QR"
+              />
+            </div>
+            <div className="space-y-4">
+              <p className="text-sm font-bold opacity-70 uppercase text-center sm:text-left">
+                Ներբեռնել հավելվածը
+              </p>
+              <div className="flex gap-4">
+                <a href="#">
+                  <img
+                    src="https://www.evoca.am/img/app-store.svg"
+                    className="h-10"
+                    alt="App Store"
+                  />
+                </a>
+                <a href="#">
+                  <img
+                    src="https://www.evoca.am/img/google-play.svg"
+                    className="h-10"
+                    alt="Google Play"
+                  />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 const PowerfulInteractiveCard: React.FC<{ src: string; alt: string }> = ({
   src,
   alt,
 }) => {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-
   const mouseXSpring = useSpring(x);
   const mouseYSpring = useSpring(y);
-
   const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["20deg", "-20deg"]);
   const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-20deg", "20deg"]);
-
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-    const xPct = mouseX / width - 0.5;
-    const yPct = mouseY / height - 0.5;
-    x.set(xPct);
-    y.set(yPct);
+    x.set((e.clientX - rect.left) / rect.width - 0.5);
+    y.set((e.clientY - rect.top) / rect.height - 0.5);
   };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
   return (
     <motion.div
       onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onMouseLeave={() => {
+        x.set(0);
+        y.set(0);
+      }}
       style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
       className="relative w-full max-w-[550px] cursor-grab active:cursor-grabbing"
     >
@@ -58,7 +306,6 @@ const PowerfulInteractiveCard: React.FC<{ src: string; alt: string }> = ({
         style={{ transform: "translateZ(100px)" }}
         className="w-full h-auto drop-shadow-[0_50px_50px_rgba(0,0,0,0.3)] select-none"
       />
-      {/* Փայլի էֆեկտ քարտի վրա */}
       <motion.div
         style={{
           transform: "translateZ(120px)",
@@ -70,275 +317,296 @@ const PowerfulInteractiveCard: React.FC<{ src: string; alt: string }> = ({
   );
 };
 
-// --- Քարտերի Ընտրության Բաժին ---
 export const CardSelectionSection: React.FC = () => {
   const { data: cardsData } = useGetDB("cards");
   const [activeId, setActiveId] = useState<number>(1);
-
+  const scrollRef = useRef<HTMLDivElement>(null);
   const cards = cardsData ? Object.values(cardsData) : [];
   const activeCard: any = cards.find((c: any) => c.id === activeId) || cards[0];
 
   return (
     <section className="w-full py-24 px-6 bg-white overflow-hidden">
-      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-[0.8fr_1.5fr_1fr] gap-12 items-center">
-        {/* Ձախ մաս - Փոքր քարտերի ցուցակ */}
-        <div className="flex md:flex-col flex-row gap-6 overflow-auto scrollbar-hide max-h-[600px] p-4 order-2 lg:order-1 justify-center lg:justify-start">
-          {cards.map((card: any) => (
-            <motion.div
-              key={card.id}
-              whileHover={{ scale: 1.1, x: 15 }}
-              onClick={() => setActiveId(card.id)}
-              className={`cursor-pointer min-w-[120px] md:w-40 p-1 rounded-2xl transition-all duration-300 border-4 ${
-                activeId === card.id
-                  ? "border-[#5d16d1] shadow-2xl scale-110"
-                  : "border-transparent opacity-40 grayscale hover:grayscale-0 hover:opacity-100"
-              }`}
+      <div className="max-w-[1440px] mx-auto">
+        <div className="hidden min-[1025px]:grid grid-cols-[0.8fr_1.5fr_1fr] gap-12 items-center">
+          <div className="flex flex-col items-center group">
+            <div
+              ref={scrollRef}
+              className="flex flex-col gap-6 overflow-y-auto scrollbar-hide max-h-[500px] p-4 items-center"
             >
-              <img
-                src={`/${card.img}`}
-                alt={card.text}
-                className="w-full h-auto rounded-lg"
-              />
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Մեջտեղի մաս - Մեծ քարտի 3D շարժում */}
-        <div className="flex justify-center items-center perspective-2000 order-1 lg:order-2">
-          <AnimatePresence mode="wait">
-            {activeCard && (
+              {cards.map((card: any) => (
+                <div
+                  key={card.id}
+                  onClick={() => setActiveId(card.id)}
+                  className={`cursor-pointer w-40 p-1 rounded-2xl border-4 transition-all ${activeId === card.id ? "border-[#5d16d1] scale-105" : "border-transparent opacity-40 grayscale"}`}
+                >
+                  <img
+                    src={
+                      card.img.startsWith("http") ? card.img : `/${card.img}`
+                    }
+                    alt={card.text}
+                    className="w-full h-auto rounded-lg"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="flex justify-center items-center perspective-2000">
+            <AnimatePresence mode="wait">
               <motion.div
-                key={activeCard.id}
+                key={activeCard?.id}
                 initial={{ opacity: 0, scale: 0.5, rotateY: 90 }}
                 animate={{ opacity: 1, scale: 1, rotateY: 0 }}
                 exit={{ opacity: 0, scale: 0.5, rotateY: -90 }}
-                transition={{ duration: 0.6, type: "spring" }}
+                transition={{ duration: 0.6 }}
               >
                 <PowerfulInteractiveCard
-                  src={`/${activeCard.img}`}
-                  alt={activeCard.text}
+                  src={
+                    activeCard?.img.startsWith("http")
+                      ? activeCard.img
+                      : `/${activeCard?.img}`
+                  }
+                  alt={activeCard?.text}
                 />
               </motion.div>
-            )}
-          </AnimatePresence>
+            </AnimatePresence>
+          </div>
+          <div className="flex flex-col items-start space-y-10">
+            <h2 className="text-6xl font-black text-[#1a1a1a]">
+              {activeCard?.text}
+            </h2>
+            <button className="px-14 py-6 bg-[#5d16d1] text-white rounded-[22px] font-black text-xl shadow-2xl">
+              Պատվիրել օնլայն
+            </button>
+          </div>
         </div>
-
-        {/* Աջ մաս - Տեքստ և Կոճակ */}
-        <div className="flex flex-col items-center lg:items-start space-y-10 order-3 text-center lg:text-left">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeCard?.id}
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -30 }}
-            >
-              <h2 className="text-5xl md:text-7xl font-black text-[#1a1a1a] leading-tight">
-                {activeCard?.text}
-              </h2>
-            </motion.div>
-          </AnimatePresence>
-          <motion.button
-            whileHover={{ scale: 1.05, backgroundColor: "#4a0eb1" }}
-            whileTap={{ scale: 0.95 }}
-            className="px-14 py-6 bg-[#5d16d1] text-white rounded-[22px] font-black text-xl shadow-2xl transition-all"
+        <div className="block min-[1024px]:hidden">
+          <Swiper
+            spaceBetween={20}
+            slidesPerView={1}
+            pagination={{ clickable: true }}
+            className="pb-12"
           >
-            Պատվիրել օնլայն
-          </motion.button>
+            {cards.map((card: any) => (
+              <SwiperSlide key={card.id}>
+                <div className="flex flex-col items-center text-center space-y-6">
+                  <h2 className="text-3xl font-black">{card.text}</h2>
+                  <img
+                    src={
+                      card.img.startsWith("http") ? card.img : `/${card.img}`
+                    }
+                    className="w-[85%] h-auto rounded-2xl shadow-2xl"
+                  />
+                  <button className="px-10 py-4 bg-[#5d16d1] text-white rounded-full font-black">
+                    Պատվիրել օնլայն
+                  </button>
+                </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
         </div>
       </div>
     </section>
   );
 };
 
-// --- Քո մնացած բաժինները ---
+const CaesarDetail = ({ src, top, left, size, delay, duration }: any) => (
+  <motion.img
+    src={src}
+    className={`absolute ${size} z-0 pointer-events-none opacity-40 lg:opacity-60`}
+    style={{ top, left }}
+    animate={{
+      y: [0, -25, 0],
+      rotate: [0, 15, -15, 0],
+      scale: [1, 1.1, 1],
+    }}
+    transition={{
+      duration: duration || 6,
+      repeat: Infinity,
+      delay: delay || 0,
+      ease: "easeInOut",
+    }}
+  />
+);
+
+const FloatingModel = ({ type, top, left, delay, color }: any) => {
+  const renderModel = () => {
+    switch (type) {
+      case "pyramid":
+        return (
+          <div className="relative w-12 h-12 perspective-1000 rotate-12">
+            <div className={`w-0 h-0 border-l-[25px] border-l-transparent border-r-[25px] border-r-transparent border-b-[45px] ${color} opacity-80 shadow-xl`} />
+          </div>
+        );
+      case "sphere":
+        return (
+          <div className={`w-10 h-10 rounded-full ${color} shadow-[inset_-5px_-5px_15px_rgba(0,0,0,0.3)] blur-[1px]`} />
+        );
+      case "torus":
+        return (
+          <div className={`w-12 h-12 rounded-full border-[10px] border-double ${color} opacity-70`} />
+        );
+      case "zigzag":
+        return (
+          <div className="flex space-x-[-5px]">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className={`w-6 h-2 ${color} rotate-45 transform`} />
+            ))}
+          </div>
+        );
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <motion.div
+      className="absolute z-0 pointer-events-none"
+      style={{ top, left }}
+      animate={{
+        y: [0, -30, 0],
+        rotate: [0, 360],
+        scale: [1, 1.2, 1],
+      }}
+      transition={{
+        duration: 8,
+        repeat: Infinity,
+        delay,
+        ease: "linear",
+      }}
+    >
+      {renderModel()}
+    </motion.div>
+  );
+};
 
 export const CaesarCombinedSection: React.FC = () => {
   const menuItems = [
-    {
-      id: "digital",
-      tag: "թվային քարտ",
-      title: "Evoca Digital քարտ",
-      text: "Evoca Digital քարտին կարող ես պատվիրել EvocaTOUCH հավելվածով...",
-    },
-    {
-      id: "gift",
-      tag: "նվեր քարտ",
-      title: "Evoca Gift Card",
-      text: "Գնիր Evoca Gift Card, և լավագույն նվերը պատրաստ է...",
-    },
-    {
-      id: "touch",
-      tag: "նոր հավելված",
-      title: "EvocaTOUCH 2",
-      text: "EvocaTOUCH 2-ը պարզապես բանկային հավելված չէ...",
-    },
-    {
-      id: "payment",
-      tag: "օնլայն վճարումներ",
-      title: "Արագ օնլայն վճարումներ",
-      text: "Կատարիր քո վճարումները վայրկյանների ընթացքում...",
-    },
+    { id: "digital", tag: "թվային քարտ", title: "Evoca Digital քարտ", text: "Evoca Digital քարտին կարող ես պատվիրել EvocaTOUCH հավելվածով..." },
+    { id: "gift", tag: "նվեր քարտ", title: "Evoca Gift Card", text: "Գնիր Evoca Gift Card, և լավագույն նվերը պատրաստ է..." },
+    { id: "touch", tag: "նոր հավելված", title: "EvocaTOUCH 2", text: "EvocaTOUCH 2-ը պարզապես բանկային հավելված չէ..." },
+    { id: "payment", tag: "օնլայն վճարումներ", title: "Արագ օնլայն վճարումներ", text: "Կատարիր քո վճարումները վայրկյանների ընթացքում..." },
   ];
 
-  const details = [...Array(30)];
-
   return (
-    <section className="w-full min-h-screen bg-[#5d16d1] relative flex items-center justify-center py-12 md:py-20 overflow-hidden">
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <div className="absolute inset-0 grid grid-cols-8 grid-rows-8 opacity-20">
-          {[...Array(64)].map((_, i) => (
-            <div
-              key={i}
-              className="border-[0.5px] border-white/30 flex items-center justify-center"
-            >
-              <div className="w-[2px] h-[2px] bg-white rounded-full"></div>
-            </div>
-          ))}
-        </div>
-        {details.map((_, i) => (
-          <motion.div
-            key={i}
-            animate={{
-              opacity: [0.1, 0.4, 0.1],
-              x: [0, Math.random() * 200 - 100],
-              y: [0, Math.random() * 200 - 100],
-              scale: [1, 1.5, 1],
-              rotate: [0, 180],
-            }}
-            transition={{ duration: 5 + Math.random() * 10, repeat: Infinity }}
-            className="absolute text-white/40 font-bold"
-            style={{
-              top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`,
-            }}
-          >
-            {i % 4 === 0 ? (
-              <div className="w-12 h-1 bg-white/30 rotate-45" />
-            ) : i % 4 === 1 ? (
-              <div className="w-6 h-6 border-2 border-pink-400/40 rounded-sm" />
-            ) : i % 4 === 2 ? (
-              <svg
-                width="40"
-                height="20"
-                viewBox="0 0 40 20"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="M0 10 L10 0 L20 10 L30 0 L40 10" />
-              </svg>
-            ) : (
-              <div className="text-xl">×</div>
-            )}
-          </motion.div>
-        ))}
+    <section className="w-full min-h-screen bg-[#5d16d1] relative flex items-center justify-center py-20 overflow-hidden">
+      
+      <FloatingModel type="pyramid" top="15%" left="10%" delay={0} color="border-b-purple-300" />
+      <FloatingModel type="sphere" top="20%" left="80%" delay={2} color="bg-yellow-400" />
+      <FloatingModel type="torus" top="60%" left="5%" delay={1} color="border-pink-400" />
+      <FloatingModel type="zigzag" top="75%" left="85%" delay={3} color="bg-magenta-500" />
+      <FloatingModel type="pyramid" top="40%" left="45%" delay={4} color="border-b-blue-300" />
+      <FloatingModel type="sphere" top="80%" left="30%" delay={1.5} color="bg-purple-400" />
+
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+        <motion.img
+          initial={{ opacity: 0, x: -150 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 1.2 }}
+          src="/cezr.webp"
+          className="
+            absolute bottom-0 left-[-50px]
+            w-[400px] md:w-[600px] lg:w-[950px] 
+            h-auto object-contain
+            mix-blend-luminosity brightness-50 contrast-125
+            lg:brightness-75 lg:contrast-100
+            filter grayscale(100%)
+          "
+        />
+        <div className="absolute inset-0 bg-[#5d16d1]/40 mix-blend-multiply hidden lg:block" />
       </div>
 
-      <div className="relative z-10 w-full max-w-[1400px] px-4 md:px-12 grid grid-cols-1 lg:grid-cols-[1.1fr_1.9fr] gap-12 items-center">
-        <div className="absolute lg:relative bottom-[-20px] left-[-40px] w-[85%] lg:w-full z-0 lg:z-10 pointer-events-none">
-          <motion.img
-            initial={{ opacity: 0, x: -100 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1.2 }}
-            src="/cezr.webp"
-            className="w-full h-auto object-contain scale-100 lg:scale-125 origin-left-bottom"
-          />
-        </div>
-        <div className="flex flex-col space-y-12 relative z-20">
-          <h1 className="text-white text-[2.8rem] md:text-[4.5rem] font-black leading-tight text-center lg:text-left drop-shadow-2xl">
-            Լավագույնը <br className="hidden lg:block" /> Evocabank-ից
-          </h1>
-          <div className="grid grid-cols-2 gap-6 hidden min-[801px]:grid">
-            {menuItems.map((item) => (
-              <div
-                key={item.id}
-                className="group relative bg-white/95 backdrop-blur-md rounded-[45px] p-10 min-h-[280px] shadow-xl hover:-translate-y-2 transition-all flex flex-col justify-between overflow-hidden"
-              >
-                <div className="relative z-10">
-                  <span className="inline-block px-5 py-1.5 bg-purple-50 text-[#5d16d1] text-[11px] font-extrabold rounded-full mb-5 uppercase">
-                    {item.tag}
-                  </span>
-                  <h3 className="text-2xl font-black mb-4 group-hover:text-[#5d16d1] transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-gray-500 text-[15px] leading-relaxed line-clamp-3">
-                    {item.text}
-                  </p>
-                </div>
-                <div className="flex justify-end mt-4">
-                  <div className="w-12 h-12 border-2 rounded-full flex items-center justify-center group-hover:bg-[#5d16d1] group-hover:text-white transition-all">
-                    <svg
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="3"
-                    >
-                      <path d="M5 12h14M12 5l7 7-7 7" />
-                    </svg>
+      <div className="relative z-10 w-full max-w-[1400px] px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="hidden lg:block lg:col-span-5" />
+          <div className="lg:col-span-7 flex flex-col space-y-12">
+            <h1 className="text-white text-5xl lg:text-8xl font-black leading-tight text-center lg:text-left">
+              Լավագույնը <br /> Evocabank-ից
+            </h1>
+
+            <div className="hidden md:grid grid-cols-1 md:grid-cols-2 gap-6">
+              {menuItems.map((item) => (
+                <div key={item.id} className="group bg-white rounded-[45px] p-8 shadow-2xl hover:-translate-y-2 transition-all flex flex-col justify-between min-h-[260px]">
+                  <div>
+                    <span className="inline-block px-4 py-1 bg-purple-50 text-[#5d16d1] text-[10px] font-extrabold rounded-full mb-4 uppercase">{item.tag}</span>
+                    <h3 className="text-xl font-black mb-2">{item.title}</h3>
+                    <p className="text-gray-500 text-sm">{item.text}</p>
+                  </div>
+                  <div className="flex justify-end">
+                    <div className="w-10 h-10 border-2 border-gray-100 rounded-full flex items-center justify-center group-hover:bg-[#5d16d1] group-hover:text-white transition-all">→</div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
+
+            <div className="block md:hidden">
+              <Swiper spaceBetween={20} slidesPerView={1.2} centeredSlides grabCursor>
+                {menuItems.map((item) => (
+                  <SwiperSlide key={item.id}>
+                    <div className="bg-white rounded-[45px] p-8 shadow-xl flex flex-col justify-between min-h-[300px]">
+                      <div>
+                        <span className="inline-block px-4 py-1 bg-purple-50 text-[#5d16d1] text-[10px] font-extrabold rounded-full mb-4 uppercase">{item.tag}</span>
+                        <h3 className="text-xl font-black mb-2">{item.title}</h3>
+                        <p className="text-gray-500 text-sm">{item.text}</p>
+                      </div>
+                      <div className="flex justify-end"><div className="w-10 h-10 border-2 border-[#5d16d1] text-[#5d16d1] rounded-full flex items-center justify-center">→</div></div>
+                    </div>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            </div>
           </div>
         </div>
       </div>
     </section>
   );
 };
-
 export const RegistrationSection: React.FC = () => {
   const [currentImg, setCurrentImg] = useState(0);
   const { data: facesData } = useGetDB("faces");
   const faceImages = facesData
     ? Object.values(facesData).map((f: any) => f.img)
     : [];
-
   useEffect(() => {
     if (faceImages.length > 0) {
       const interval = setInterval(
-        () => setCurrentImg((prev) => (prev + 1) % faceImages.length),
+        () => setCurrentImg((p) => (p + 1) % faceImages.length),
         3000,
       );
       return () => clearInterval(interval);
     }
   }, [faceImages.length]);
-
   return (
-    <section className="w-full bg-white py-16 md:py-24">
-      <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-        <div className="relative flex justify-center items-center h-[350px] md:h-[500px]">
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-            className="absolute w-[280px] md:w-[400px] h-[280px] md:h-[400px] bg-[#5d16d1] rounded-[80px] shadow-2xl"
+    <section className="w-full bg-white py-24 px-6 overflow-hidden">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div className="relative flex justify-center items-center h-[500px]">
+          <div
+            className="absolute w-[400px] lg:w-[500px] h-[400px] lg:h-[500px] bg-[#5d16d1] rounded-tl-[50%] rounded-tr-[50%]"
+            style={{ clipPath: "polygon(50% 0%, 100% 40%, 50% 100%, 0% 40%)" }}
           />
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={currentImg}
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 1.1 }}
-              transition={{ duration: 0.8 }}
-              src={`https://www.evoca.am/img/temp/biometric/${faceImages[currentImg]}`}
-              className="relative z-10 w-[240px] md:w-[350px] h-auto object-contain"
-            />
-          </AnimatePresence>
+          <div className="relative z-10 w-[280px] lg:w-[350px] h-[350px] lg:h-[450px] rounded-tl-[50%] rounded-tr-[50%] overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={currentImg}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.8 }}
+                src={`https://www.evoca.am/img/temp/biometric/${faceImages[currentImg]}`}
+                className="w-full h-full object-cover object-top"
+              />
+            </AnimatePresence>
+          </div>
         </div>
-        <div className="space-y-8">
-          <h2 className="text-4xl md:text-6xl font-black leading-tight">
-            Դարձիր Evocabank-ի հաճախորդ
+        <div className="space-y-8 text-center lg:text-left">
+          <h2 className="text-4xl lg:text-5xl font-black leading-tight">
+            Դարձիր Evocabank-ի հաճախորդ բիոմետրիկ նույնականացմամբ
           </h2>
-          <p className="text-gray-500 text-lg">
-            Սկանավորի՛ր QR կոդը և ներբեռնի՛ր EvocaTOUCH հավելվածը:
-          </p>
-          <div className="flex items-center gap-8">
+          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-10">
             <img
               src="https://www.evoca.am/img/biometric-section-QR-Code.png"
-              className="w-32 h-32 md:w-40 md:h-40 shadow-xl rounded-[30px] p-3 bg-white"
+              className="w-32 h-32 p-2 bg-white shadow-2xl rounded-3xl"
             />
-            <button className="px-12 py-5 bg-[#5d16d1] text-white rounded-full font-black text-xl hover:shadow-2xl transition-all">
+            <button className="px-12 py-5 bg-[#5d16d1] text-white rounded-full font-black text-xl">
               Իմանալ ավելին
             </button>
           </div>
@@ -350,57 +618,59 @@ export const RegistrationSection: React.FC = () => {
 
 const HomeMain: React.FC = () => {
   const { data: content } = useGetDB("content");
+  const slides = content ? Object.values(content) : [];
 
   return (
-    <div className="w-full selection:bg-[#5d16d1]/10 selection:text-[#5d16d1]">
-      <main className="w-full h-[650px] md:h-[800px] relative overflow-hidden rounded-bl-[100px] md:rounded-bl-[180px]">
+    <div className="w-full font-['Montserrat'] bg-white">
+      <main className="w-full h-[750px] relative overflow-hidden rounded-bl-[100px] lg:rounded-bl-[180px]">
         <Swiper
           modules={[Pagination, Autoplay, EffectFade]}
           effect="fade"
           autoplay={{ delay: 5000 }}
           pagination={{ clickable: true }}
-          className="h-full w-full"
+          className="h-full"
         >
-          {content &&
-            Object.values(content).map((slide: any, index: number) => (
-              <SwiperSlide key={index}>
-                <div
-                  className="w-full h-full flex flex-col md:flex-row items-center px-6 md:px-[10%]"
-                  style={{ backgroundColor: slide.background_color }}
-                >
-                  <div className="w-full md:w-1/2 space-y-6 text-white z-10">
-                    <h1 className="text-4xl md:text-7xl font-black leading-tight">
-                      {slide.title}
-                    </h1>
-                    <p className="text-lg md:text-2xl opacity-90">
-                      {slide.description}
-                    </p>
-                    <button className="px-12 py-5 bg-white text-[#5d16d1] rounded-full font-black text-xl shadow-xl">
-                      {slide.button_text}
-                    </button>
-                  </div>
-                  <div className="hidden md:block w-1/2 h-[80%]">
-                    <img
-                      src={slide.image_url}
-                      className="w-full h-full object-contain"
-                      alt="Hero"
-                    />
-                  </div>
+          {slides.map((slide: any, index: number) => (
+            <SwiperSlide key={index}>
+              <div
+                className="w-full h-full flex flex-col lg:flex-row items-center justify-center lg:justify-between px-6 md:px-[10%]"
+                style={{ backgroundColor: slide.background_color }}
+              >
+                <div className="w-full lg:w-1/2 h-[300px] lg:h-full order-1 lg:order-2">
+                  <img
+                    src={slide.image_url}
+                    className="w-full h-full object-contain scale-110"
+                    alt="Hero"
+                  />
                 </div>
-              </SwiperSlide>
-            ))}
+                <div className="w-full lg:w-1/2 space-y-6 text-white z-10 text-center lg:text-left order-2 lg:order-1 mt-6 lg:mt-0">
+                  <h1 className="text-4xl lg:text-7xl font-black">
+                    {slide.title}
+                  </h1>
+                  <p className="text-lg lg:text-2xl opacity-90">
+                    {slide.description}
+                  </p>
+                  <button className="px-12 py-5 bg-white text-[#5d16d1] rounded-full font-black text-xl shadow-xl">
+                    {slide.button_text}
+                  </button>
+                </div>
+              </div>
+            </SwiperSlide>
+          ))}
         </Swiper>
       </main>
 
       <RegistrationSection />
       <CaesarCombinedSection />
       <CardSelectionSection />
+      <CalculatorSection />
+      <MobileBankingSection />
 
       <style>{`
         .scrollbar-hide::-webkit-scrollbar { display: none; }
         .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-        .swiper-pagination-bullet { background: white !important; width: 12px; height: 12px; }
-        .swiper-pagination-bullet-active { width: 40px; border-radius: 6px; }
+        .swiper-pagination-bullet { background: white !important; width: 12px; height: 12px; opacity: 0.5; }
+        .swiper-pagination-bullet-active { width: 40px; border-radius: 6px; opacity: 1; }
         .perspective-2000 { perspective: 2000px; }
       `}</style>
     </div>

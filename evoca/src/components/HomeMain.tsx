@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import useGetDB from "../hooks/useGetDB";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination, Autoplay, EffectFade } from "swiper/modules";
+import { Pagination, Autoplay, EffectFade, Navigation } from "swiper/modules";
 import {
   motion,
   AnimatePresence,
@@ -283,13 +283,15 @@ const PowerfulInteractiveCard: React.FC<{ src: string; alt: string }> = ({
   const y = useMotionValue(0);
   const mouseXSpring = useSpring(x);
   const mouseYSpring = useSpring(y);
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["20deg", "-20deg"]);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-20deg", "20deg"]);
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["15deg", "-15deg"]);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-15deg", "15deg"]);
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     x.set((e.clientX - rect.left) / rect.width - 0.5);
     y.set((e.clientY - rect.top) / rect.height - 0.5);
   };
+
   return (
     <motion.div
       onMouseMove={handleMouseMove}
@@ -298,20 +300,13 @@ const PowerfulInteractiveCard: React.FC<{ src: string; alt: string }> = ({
         y.set(0);
       }}
       style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-      className="relative w-full max-w-[550px] cursor-grab active:cursor-grabbing"
+      className="relative w-full max-w-[500px] mx-auto cursor-pointer"
     >
       <motion.img
         src={src}
         alt={alt}
-        style={{ transform: "translateZ(100px)" }}
-        className="w-full h-auto drop-shadow-[0_50px_50px_rgba(0,0,0,0.3)] select-none"
-      />
-      <motion.div
-        style={{
-          transform: "translateZ(120px)",
-          opacity: useTransform(x, [-0.5, 0.5], [0.1, 0.4]),
-        }}
-        className="absolute inset-0 bg-gradient-to-tr from-white/20 to-transparent pointer-events-none rounded-2xl"
+        style={{ transform: "translateZ(80px)" }}
+        className="w-full h-auto drop-shadow-2xl select-none"
       />
     </motion.div>
   );
@@ -320,83 +315,89 @@ const PowerfulInteractiveCard: React.FC<{ src: string; alt: string }> = ({
 export const CardSelectionSection: React.FC = () => {
   const { data: cardsData } = useGetDB("cards");
   const [activeId, setActiveId] = useState<number>(1);
-  const scrollRef = useRef<HTMLDivElement>(null);
   const cards = cardsData ? Object.values(cardsData) : [];
   const activeCard: any = cards.find((c: any) => c.id === activeId) || cards[0];
 
   return (
-    <section className="w-full py-24 px-6 bg-white overflow-hidden">
+    <section className="w-full py-12 px-4 bg-white overflow-hidden">
       <div className="max-w-[1440px] mx-auto">
-        <div className="hidden min-[1025px]:grid grid-cols-[0.8fr_1.5fr_1fr] gap-12 items-center">
-          <div className="flex flex-col items-center group">
-            <div
-              ref={scrollRef}
-              className="flex flex-col gap-6 overflow-y-auto scrollbar-hide max-h-[500px] p-4 items-center"
-            >
-              {cards.map((card: any) => (
-                <div
-                  key={card.id}
-                  onClick={() => setActiveId(card.id)}
-                  className={`cursor-pointer w-40 p-1 rounded-2xl border-4 transition-all ${activeId === card.id ? "border-[#5d16d1] scale-105" : "border-transparent opacity-40 grayscale"}`}
+        <div className="hidden md:grid grid-cols-[1fr_2fr_1fr] lg:grid-cols-[1fr_2fr_1fr] gap-10 items-center">
+          <div className="flex lg:flex flex-col items-center space-y-6 max-h-[600px] overflow-y-auto scrollbar-hide py-10 order-1">
+            {cards.map((card: any) => (
+              <div
+                key={card.id}
+                onClick={() => setActiveId(card.id)}
+                className={`flex flex-col items-center gap-2 cursor-pointer transition-all duration-300 ${
+                  activeId === card.id
+                    ? "scale-105 opacity-100"
+                    : "opacity-40 grayscale hover:grayscale-0"
+                }`}
+              >
+                <img
+                  src={card.img.startsWith("http") ? card.img : `/${card.img}`}
+                  alt={card.text}
+                  className="w-24 h-auto rounded-xl shadow-sm"
+                />
+              </div>
+            ))}
+          </div>
+          <div className="lg:col-span-2 flex flex-col lg:flex-row items-center justify-center gap-10 order-2">
+            <div className="perspective-2000 w-full max-w-[450px]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeCard?.id}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.4 }}
                 >
-                  <img
+                  <PowerfulInteractiveCard
                     src={
-                      card.img.startsWith("http") ? card.img : `/${card.img}`
+                      activeCard?.img.startsWith("http")
+                        ? activeCard.img
+                        : `/${activeCard?.img}`
                     }
-                    alt={card.text}
-                    className="w-full h-auto rounded-lg"
+                    alt={activeCard?.text}
                   />
-                </div>
-              ))}
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            <div className="flex flex-col items-center lg:items-start space-y-6 text-center lg:text-left">
+              <h2 className="text-3xl lg:text-5xl font-bold text-gray-800">
+                {activeCard?.text}
+              </h2>
+              <button className="px-10 py-4 bg-[#5d16d1] text-white rounded-full font-bold text-lg shadow-lg hover:scale-105 transition-all">
+                Պատվիրել օնլայն
+              </button>
             </div>
           </div>
-          <div className="flex justify-center items-center perspective-2000">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeCard?.id}
-                initial={{ opacity: 0, scale: 0.5, rotateY: 90 }}
-                animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-                exit={{ opacity: 0, scale: 0.5, rotateY: -90 }}
-                transition={{ duration: 0.6 }}
-              >
-                <PowerfulInteractiveCard
-                  src={
-                    activeCard?.img.startsWith("http")
-                      ? activeCard.img
-                      : `/${activeCard?.img}`
-                  }
-                  alt={activeCard?.text}
-                />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-          <div className="flex flex-col items-start space-y-10">
-            <h2 className="text-6xl font-black text-[#1a1a1a]">
-              {activeCard?.text}
-            </h2>
-            <button className="px-14 py-6 bg-[#5d16d1] text-white rounded-[22px] font-black text-xl shadow-2xl">
-              Պատվիրել օնլայն
-            </button>
-          </div>
         </div>
-        <div className="block min-[1024px]:hidden">
+        <div className="md:hidden">
           <Swiper
+            modules={[Navigation, Pagination]}
             spaceBetween={20}
             slidesPerView={1}
+            navigation={true}
             pagination={{ clickable: true }}
             className="pb-12"
           >
             {cards.map((card: any) => (
               <SwiperSlide key={card.id}>
-                <div className="flex flex-col items-center text-center space-y-6">
-                  <h2 className="text-3xl font-black">{card.text}</h2>
-                  <img
-                    src={
-                      card.img.startsWith("http") ? card.img : `/${card.img}`
-                    }
-                    className="w-[85%] h-auto rounded-2xl shadow-2xl"
-                  />
-                  <button className="px-10 py-4 bg-[#5d16d1] text-white rounded-full font-black">
+                <div className="flex flex-col items-center text-center space-y-6 px-4">
+                  <div className="w-full max-w-[280px]">
+                    <img
+                      src={
+                        card.img.startsWith("http") ? card.img : `/${card.img}`
+                      }
+                      alt={card.text}
+                      className="w-full h-auto drop-shadow-xl rounded-lg"
+                    />
+                  </div>
+                  <h2 className="text-2xl font-bold text-gray-800">
+                    {card.text}
+                  </h2>
+                  <button className="px-8 py-3 bg-[#5d16d1] text-white rounded-full font-bold">
                     Պատվիրել օնլայն
                   </button>
                 </div>
@@ -405,28 +406,15 @@ export const CardSelectionSection: React.FC = () => {
           </Swiper>
         </div>
       </div>
+
+      <style>{`
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .swiper-button-next, .swiper-button-prev { color: #5d16d1 !important; transform: scale(0.5); }
+        .swiper-pagination-bullet-active { background: #5d16d1 !important; }
+      `}</style>
     </section>
   );
 };
-
-const CaesarDetail = ({ src, top, left, size, delay, duration }: any) => (
-  <motion.img
-    src={src}
-    className={`absolute ${size} z-0 pointer-events-none opacity-40 lg:opacity-60`}
-    style={{ top, left }}
-    animate={{
-      y: [0, -25, 0],
-      rotate: [0, 15, -15, 0],
-      scale: [1, 1.1, 1],
-    }}
-    transition={{
-      duration: duration || 6,
-      repeat: Infinity,
-      delay: delay || 0,
-      ease: "easeInOut",
-    }}
-  />
-);
 
 const FloatingModel = ({ type, top, left, delay, color }: any) => {
   const renderModel = () => {
@@ -434,16 +422,22 @@ const FloatingModel = ({ type, top, left, delay, color }: any) => {
       case "pyramid":
         return (
           <div className="relative w-12 h-12 perspective-1000 rotate-12">
-            <div className={`w-0 h-0 border-l-[25px] border-l-transparent border-r-[25px] border-r-transparent border-b-[45px] ${color} opacity-80 shadow-xl`} />
+            <div
+              className={`w-0 h-0 border-l-[25px] border-l-transparent border-r-[25px] border-r-transparent border-b-[45px] ${color} opacity-80 shadow-xl`}
+            />
           </div>
         );
       case "sphere":
         return (
-          <div className={`w-10 h-10 rounded-full ${color} shadow-[inset_-5px_-5px_15px_rgba(0,0,0,0.3)] blur-[1px]`} />
+          <div
+            className={`w-10 h-10 rounded-full ${color} shadow-[inset_-5px_-5px_15px_rgba(0,0,0,0.3)] blur-[1px]`}
+          />
         );
       case "torus":
         return (
-          <div className={`w-12 h-12 rounded-full border-[10px] border-double ${color} opacity-70`} />
+          <div
+            className={`w-12 h-12 rounded-full border-[10px] border-double ${color} opacity-70`}
+          />
         );
       case "zigzag":
         return (
@@ -481,21 +475,62 @@ const FloatingModel = ({ type, top, left, delay, color }: any) => {
 
 export const CaesarCombinedSection: React.FC = () => {
   const menuItems = [
-    { id: "digital", tag: "թվային քարտ", title: "Evoca Digital քարտ", text: "Evoca Digital քարտին կարող ես պատվիրել EvocaTOUCH հավելվածով..." },
-    { id: "gift", tag: "նվեր քարտ", title: "Evoca Gift Card", text: "Գնիր Evoca Gift Card, և լավագույն նվերը պատրաստ է..." },
-    { id: "touch", tag: "նոր հավելված", title: "EvocaTOUCH 2", text: "EvocaTOUCH 2-ը պարզապես բանկային հավելված չէ..." },
-    { id: "payment", tag: "օնլայն վճարումներ", title: "Արագ օնլայն վճարումներ", text: "Կատարիր քո վճարումները վայրկյանների ընթացքում..." },
+    {
+      id: "digital",
+      tag: "թվային քարտ",
+      title: "Evoca Digital քարտ",
+      text: "Evoca Digital քարտին կարող ես պատվիրել EvocaTOUCH հավելվածով...",
+    },
+    {
+      id: "gift",
+      tag: "նվեր քարտ",
+      title: "Evoca Gift Card",
+      text: "Գնիր Evoca Gift Card, և լավագույն նվերը պատրաստ է...",
+    },
+    {
+      id: "touch",
+      tag: "նոր հավելված",
+      title: "EvocaTOUCH 2",
+      text: "EvocaTOUCH 2-ը պարզապես բանկային հավելված չէ...",
+    },
+    {
+      id: "payment",
+      tag: "օնլայն վճարումներ",
+      title: "Արագ օնլայն վճարումներ",
+      text: "Կատարիր քո վճարումները վայրկյանների ընթացքում...",
+    },
   ];
 
   return (
     <section className="w-full min-h-screen bg-[#5d16d1] relative flex items-center justify-center py-20 overflow-hidden">
-      
-      <FloatingModel type="pyramid" top="15%" left="10%" delay={0} color="border-b-purple-300" />
-      <FloatingModel type="sphere" top="20%" left="80%" delay={2} color="bg-yellow-400" />
-      <FloatingModel type="torus" top="60%" left="5%" delay={1} color="border-pink-400" />
-      <FloatingModel type="zigzag" top="75%" left="85%" delay={3} color="bg-magenta-500" />
-      <FloatingModel type="pyramid" top="40%" left="45%" delay={4} color="border-b-blue-300" />
-      <FloatingModel type="sphere" top="80%" left="30%" delay={1.5} color="bg-purple-400" />
+      <FloatingModel
+        type="pyramid"
+        top="15%"
+        left="10%"
+        delay={0}
+        color="border-b-purple-300"
+      />
+      <FloatingModel
+        type="sphere"
+        top="20%"
+        left="80%"
+        delay={2}
+        color="bg-yellow-400"
+      />
+      <FloatingModel
+        type="torus"
+        top="60%"
+        left="5%"
+        delay={1}
+        color="border-pink-400"
+      />
+      <FloatingModel
+        type="zigzag"
+        top="75%"
+        left="85%"
+        delay={3}
+        color="bg-magenta-500"
+      />
 
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
         <motion.img
@@ -503,14 +538,7 @@ export const CaesarCombinedSection: React.FC = () => {
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 1.2 }}
           src="/cezr.webp"
-          className="
-            absolute bottom-0 left-[-50px]
-            w-[400px] md:w-[600px] lg:w-[950px] 
-            h-auto object-contain
-            mix-blend-luminosity brightness-50 contrast-125
-            lg:brightness-75 lg:contrast-100
-            filter grayscale(100%)
-          "
+          className="absolute bottom-0 left-[-50px] w-[400px] md:w-[600px] lg:w-[950px] h-auto object-contain mix-blend-luminosity brightness-50 contrast-125 lg:brightness-75 lg:contrast-100 filter grayscale(100%)"
         />
         <div className="absolute inset-0 bg-[#5d16d1]/40 mix-blend-multiply hidden lg:block" />
       </div>
@@ -522,33 +550,51 @@ export const CaesarCombinedSection: React.FC = () => {
             <h1 className="text-white text-5xl lg:text-8xl font-black leading-tight text-center lg:text-left">
               Լավագույնը <br /> Evocabank-ից
             </h1>
-
             <div className="hidden md:grid grid-cols-1 md:grid-cols-2 gap-6">
               {menuItems.map((item) => (
-                <div key={item.id} className="group bg-white rounded-[45px] p-8 shadow-2xl hover:-translate-y-2 transition-all flex flex-col justify-between min-h-[260px]">
+                <div
+                  key={item.id}
+                  className="group bg-white rounded-[45px] p-8 shadow-2xl hover:-translate-y-2 transition-all flex flex-col justify-between min-h-[260px]"
+                >
                   <div>
-                    <span className="inline-block px-4 py-1 bg-purple-50 text-[#5d16d1] text-[10px] font-extrabold rounded-full mb-4 uppercase">{item.tag}</span>
+                    <span className="inline-block px-4 py-1 bg-purple-50 text-[#5d16d1] text-[10px] font-extrabold rounded-full mb-4 uppercase">
+                      {item.tag}
+                    </span>
                     <h3 className="text-xl font-black mb-2">{item.title}</h3>
                     <p className="text-gray-500 text-sm">{item.text}</p>
                   </div>
                   <div className="flex justify-end">
-                    <div className="w-10 h-10 border-2 border-gray-100 rounded-full flex items-center justify-center group-hover:bg-[#5d16d1] group-hover:text-white transition-all">→</div>
+                    <div className="w-10 h-10 border-2 border-gray-100 rounded-full flex items-center justify-center group-hover:bg-[#5d16d1] group-hover:text-white transition-all">
+                      →
+                    </div>
                   </div>
                 </div>
               ))}
             </div>
-
             <div className="block md:hidden">
-              <Swiper spaceBetween={20} slidesPerView={1.2} centeredSlides grabCursor>
+              <Swiper
+                spaceBetween={20}
+                slidesPerView={1.2}
+                centeredSlides
+                grabCursor
+              >
                 {menuItems.map((item) => (
                   <SwiperSlide key={item.id}>
                     <div className="bg-white rounded-[45px] p-8 shadow-xl flex flex-col justify-between min-h-[300px]">
                       <div>
-                        <span className="inline-block px-4 py-1 bg-purple-50 text-[#5d16d1] text-[10px] font-extrabold rounded-full mb-4 uppercase">{item.tag}</span>
-                        <h3 className="text-xl font-black mb-2">{item.title}</h3>
+                        <span className="inline-block px-4 py-1 bg-purple-50 text-[#5d16d1] text-[10px] font-extrabold rounded-full mb-4 uppercase">
+                          {item.tag}
+                        </span>
+                        <h3 className="text-xl font-black mb-2">
+                          {item.title}
+                        </h3>
                         <p className="text-gray-500 text-sm">{item.text}</p>
                       </div>
-                      <div className="flex justify-end"><div className="w-10 h-10 border-2 border-[#5d16d1] text-[#5d16d1] rounded-full flex items-center justify-center">→</div></div>
+                      <div className="flex justify-end">
+                        <div className="w-10 h-10 border-2 border-[#5d16d1] text-[#5d16d1] rounded-full flex items-center justify-center">
+                          →
+                        </div>
+                      </div>
                     </div>
                   </SwiperSlide>
                 ))}
@@ -560,12 +606,14 @@ export const CaesarCombinedSection: React.FC = () => {
     </section>
   );
 };
+
 export const RegistrationSection: React.FC = () => {
   const [currentImg, setCurrentImg] = useState(0);
   const { data: facesData } = useGetDB("faces");
   const faceImages = facesData
     ? Object.values(facesData).map((f: any) => f.img)
     : [];
+
   useEffect(() => {
     if (faceImages.length > 0) {
       const interval = setInterval(
@@ -575,6 +623,7 @@ export const RegistrationSection: React.FC = () => {
       return () => clearInterval(interval);
     }
   }, [faceImages.length]);
+
   return (
     <section className="w-full bg-white py-24 px-6 overflow-hidden">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">

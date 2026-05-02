@@ -888,6 +888,288 @@ export const LatestNews: React.FC = () => {
   );
 };
 
+const CURRENCY_DATA = [
+  { code: "AMD", name: "ՀՀ Դրամ", buy: 1, sell: 1, img: "arm.png" },
+  { code: "USD", name: "ԱՄՆ Դոլար", buy: 368, sell: 372, img: "usa.webp" },
+  { code: "EUR", name: "Եվրո", buy: 427, sell: 439, img: "eur.webp" },
+  {
+    code: "RUB",
+    name: "Ռուսական Ռուբլի",
+    buy: 4.82,
+    sell: 5.05,
+    img: "ru.webp",
+  },
+  { code: "GBP", name: "Ֆունտ Ստերլինգ", buy: 490, sell: 505, img: "brt.png" },
+  {
+    code: "CHF",
+    name: "Շվեյցարական Ֆրանկ",
+    buy: 461,
+    sell: 477,
+    img: "sw.png",
+  },
+  { code: "CNY", name: "Չինական Յուան", buy: 52, sell: 57, img: "ch.webp" },
+  { code: "AED", name: "ԱՄԷ Դիրհամ", buy: 98, sell: 103, img: "aed.svg" },
+  { code: "JPY", name: "Ճապոնական Են", buy: 2.25, sell: 2.48, img: "jpy.webp" },
+  {
+    code: "KZT",
+    name: "Ղազախական Տենգե",
+    buy: 0.75,
+    sell: 0.85,
+    img: "kzt.jpg",
+  },
+  {
+    code: "BYN",
+    name: "Բելառուսական Ռուբլի",
+    buy: 125,
+    sell: 140,
+    img: "byn.svg",
+  },
+];
+
+const GOLD_DATA = [
+  { purity: "375", price: "20,000" },
+  { purity: "500", price: "26,700" },
+  { purity: "583", price: "31,100" },
+  { purity: "750", price: "40,000" },
+  { purity: "875", price: "46,700" },
+  { purity: "900", price: "48,000" },
+  { purity: "958", price: "51,100" },
+  { purity: "999", price: "53,300" },
+];
+
+export const EvocaExchange: React.FC = () => {
+  const [activeTab, setActiveTab] = useState<"cash" | "non-cash" | "gold">(
+    "cash",
+  );
+  const [amount, setAmount] = useState<string>("0");
+  const [fromCurr, setFromCurr] = useState(CURRENCY_DATA[0]);
+  const [toCurr, setToCurr] = useState(CURRENCY_DATA[1]);
+  const [result, setResult] = useState<string>("0");
+  const [openFrom, setOpenFrom] = useState(false);
+  const [openTo, setOpenTo] = useState(false);
+
+  useEffect(() => {
+    const numAmount = parseFloat(amount.replace(/,/g, "")) || 0;
+    if (fromCurr.code === toCurr.code) {
+      setResult(numAmount.toLocaleString());
+    } else {
+      const inAmd = numAmount * fromCurr.buy;
+      const final = inAmd / toCurr.sell;
+      setResult(final.toLocaleString(undefined, { maximumFractionDigits: 2 }));
+    }
+  }, [amount, fromCurr, toCurr]);
+
+  const CurrencySelector = ({ selected, onSelect, isOpen, setIsOpen }: any) => (
+    <div className="relative">
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="flex items-center space-x-2 font-black text-[#7d2ae8] text-xl outline-none"
+      >
+        <span>{selected.code}</span>
+        <span
+          className={`text-[12px] transition-transform ${isOpen ? "rotate-180" : ""}`}
+        >
+          ▼
+        </span>
+      </button>
+      {isOpen && (
+        <div className="absolute right-0 mt-3 w-36 bg-white border border-gray-100 shadow-2xl rounded-[20px] z-50 py-3 max-h-[250px] overflow-y-auto">
+          {CURRENCY_DATA.map((c) => (
+            <button
+              key={c.code}
+              className="w-full text-right px-5 py-2 hover:bg-[#f2e7fe] font-bold text-gray-700 text-sm"
+              onClick={() => {
+                onSelect(c);
+                setIsOpen(false);
+              }}
+            >
+              {c.code}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+
+  return (
+    <div className="max-w-[1400px] mx-auto px-6 py-12">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="lg:col-span-8 bg-[#f8f9fb] rounded-[50px] p-8 md:p-12">
+          <div className="mb-10 max-w-3xl">
+            <p className="text-[#333] font-bold text-[18px] leading-relaxed">
+              20,000 ԱՄՆ դոլարից ավել կամ դրան համարժեք այլ արտարժույթի
+              փոխարկման դեպքում գործարքը հաստատվում է Բանկի հայեցողությամբ և
+              Բանկի կողմից որոշված փոխարժեքով: 100,000 դրամ կամ դրան համարժեք
+              արտարժույթից ավելի փոխանակման գործարքների իրականացման համար
+              անհրաժեշտ է ներկայացնել անձը հաստատող փաստաթուղթ:
+            </p>
+          </div>
+
+          <div className="flex space-x-8 border-b border-gray-200 mb-10 overflow-x-auto whitespace-nowrap">
+            {[
+              { id: "cash", label: "Կանխիկ" },
+              { id: "non-cash", label: "Անկանխիկ" },
+              { id: "gold", label: "Ոսկու փոխարժեք" },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id as any)}
+                className={`pb-4 text-[16px] font-black transition-all ${
+                  activeTab === tab.id
+                    ? "text-[#7d2ae8] border-b-4 border-[#7d2ae8]"
+                    : "text-gray-400"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div
+            className={`grid grid-cols-1 ${activeTab === "gold" ? "xl:grid-cols-1" : "xl:grid-cols-2"} gap-10`}
+          >
+            <div className="bg-white rounded-[35px] p-6 shadow-sm min-h-[450px]">
+              {activeTab === "gold" ? (
+                <div className="max-w-2xl mx-auto space-y-4">
+                  <div className="grid grid-cols-2 text-[11px] font-bold text-gray-400 uppercase px-4 border-b pb-2">
+                    <span>Հարգ</span>
+                    <span className="text-right">Սակագին (AMD)</span>
+                  </div>
+                  <div className="max-h-[400px] overflow-y-auto pr-2">
+                    {GOLD_DATA.map((g) => (
+                      <div
+                        key={g.purity}
+                        className="grid grid-cols-2 py-4 border-b border-gray-50 px-4 font-black text-[#333]"
+                      >
+                        <span>{g.purity}</span>
+                        <span className="text-right">{g.price}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-3 text-[11px] font-bold text-gray-400 uppercase px-4 border-b pb-2">
+                    <span className="invisible">Արժույթ</span>
+                    <span className="text-center">Առք</span>
+                    <span className="text-center">Վաճառք</span>
+                  </div>
+                  <div className="max-h-[400px] overflow-y-auto pr-2">
+                    {CURRENCY_DATA.slice(1).map((curr) => (
+                      <div
+                        key={curr.code}
+                        className="grid grid-cols-3 items-center py-4 border-b border-gray-50 px-2"
+                      >
+                        <div className="flex items-center space-x-3 font-black">
+                          <img
+                            src={`/${curr.img}`}
+                            alt={curr.code}
+                            className="w-7 h-7 rounded-full object-cover shadow-sm"
+                            onError={(e) =>
+                              (e.currentTarget.style.display = "none")
+                            }
+                          />
+                          <span>{curr.code}</span>
+                        </div>
+                        <div className="text-center font-black text-[#333]">
+                          <span className="text-red-500 text-[10px] mr-1">
+                            ▼
+                          </span>
+                          {curr.buy}
+                        </div>
+                        <div className="text-center font-black text-[#333]">
+                          <span className="text-green-500 text-[10px] mr-1">
+                            ▲
+                          </span>
+                          {curr.sell}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {activeTab !== "gold" && (
+              <div className="bg-white p-10 rounded-[45px] shadow-sm space-y-12 flex flex-col justify-center">
+                <div className="space-y-2">
+                  <label className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">
+                    Ունեմ
+                  </label>
+                  <div className="flex items-center justify-between border-b-2 border-gray-100 pb-3">
+                    <input
+                      type="text"
+                      value={amount}
+                      onChange={(e) => setAmount(e.target.value)}
+                      className="w-full text-3xl font-black text-[#333] outline-none"
+                    />
+                    <CurrencySelector
+                      selected={fromCurr}
+                      onSelect={setFromCurr}
+                      isOpen={openFrom}
+                      setIsOpen={setOpenFrom}
+                    />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">
+                    Կստանամ
+                  </label>
+                  <div className="flex items-center justify-between border-b-2 border-gray-100 pb-3">
+                    <input
+                      type="text"
+                      value={result}
+                      readOnly
+                      className="w-full text-3xl font-black text-gray-300 outline-none"
+                    />
+                    <CurrencySelector
+                      selected={toCurr}
+                      onSelect={setToCurr}
+                      isOpen={openTo}
+                      setIsOpen={setOpenTo}
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="lg:col-span-4 flex flex-col space-y-8">
+          <div>
+            <h2 className="text-[36px] font-black text-[#333] leading-tight">
+              Մեր հասցեները
+            </h2>
+            <p className="text-gray-400 font-bold mt-2">
+              Բանկի հասցեները, աշխատաժամերը, բանկոմատները
+            </p>
+          </div>
+          <div className="relative flex-1 min-h-[300px] flex items-center justify-center bg-[#f8f9fb] rounded-[40px] overflow-hidden">
+            <img
+              src="/map.png"
+              alt="Map"
+              className="absolute inset-0 w-full h-full object-cover opacity-80"
+            />
+            <img
+              src="/map-pin.png"
+              alt="Pin"
+              className="relative w-28 h-28 z-10 drop-shadow-2xl"
+            />
+          </div>
+          <button className="w-full bg-[#f2e7fe] py-6 px-8 rounded-[30px] flex items-center justify-between group hover:bg-[#7d2ae8] transition-all">
+            <span className="text-[#7d2ae8] group-hover:text-white font-black text-xl">
+              Դիտել քարտեզը
+            </span>
+            <span className="text-[#7d2ae8] group-hover:text-white text-2xl font-light">
+              ›
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const HomeMain: React.FC = () => {
   const { data: content } = useGetDB("content");
   const slides = content ? Object.values(content) : [];
@@ -939,6 +1221,7 @@ const HomeMain: React.FC = () => {
       <MobileBankingSection />
       <PartnersImageSection />
       <LatestNews />
+      <EvocaExchange />
       <style
         dangerouslySetInnerHTML={{
           __html: `

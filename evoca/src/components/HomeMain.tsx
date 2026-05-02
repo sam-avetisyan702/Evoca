@@ -14,6 +14,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 import "swiper/css/effect-fade";
+import "swiper/css";
 
 const CalculatorSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<"loan" | "deposit">("loan");
@@ -644,6 +645,249 @@ export const MobileBankingSection: React.FC = () => {
   );
 };
 
+export const PartnersImageSection: React.FC = () => {
+  const { data: sponsers, loading } = useGetDB("sponsers");
+
+  const partners = sponsers
+    ? Object.values(sponsers).filter((p: any) => p && p.img)
+    : [];
+
+  const getImagePath = (imgName: string) => {
+    if (!imgName) return "";
+    if (imgName.startsWith("http")) return imgName;
+    return imgName.startsWith("/") ? imgName : `/${imgName}`;
+  };
+
+  return (
+    <section className="py-24 bg-white overflow-hidden relative">
+      <div className="max-w-[1400px] mx-auto px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-center">
+          <div className="lg:col-span-4 space-y-8 z-10">
+            <h2 className="text-5xl font-black text-[#333] tracking-tight">
+              Գործընկերներ
+            </h2>
+            <p className="text-gray-500 leading-relaxed text-md max-w-sm">
+              Դարձե՛ք Evocabank-ի Գործընկեր և եկեք միասին գնանք դեպի գունեղ նոր
+              իրականություն: Դառնալով Evoca ընտանիքի անդամ՝ Դուք մուտք կգործեք
+              ժամանակակից և յուրահատուկ աշխարհ:
+            </p>
+            <button className="bg-[#f2e7fe] text-[#7d2ae8] px-8 py-4 rounded-full font-bold text-sm flex items-center space-x-2 hover:bg-[#7d2ae8] hover:text-white transition-all group shadow-sm">
+              <span>Բոլոր գործընկերները</span>
+              <span className="text-lg group-hover:translate-x-1 transition-transform">
+                ›
+              </span>
+            </button>
+          </div>
+
+          <div className="lg:col-span-8 relative flex items-center min-h-[450px]">
+            <div className="w-full bg-[#f8f9fb] rounded-r-[120px] rounded-l-[50px] md:rounded-l-[180px] py-20 pl-10 md:pl-56 pr-12 relative z-20 md:ml-20 overflow-hidden h-[400px] flex items-center">
+              <div className="absolute left-[30px] md:left-[60px] bottom-0 z-30 hidden md:flex items-center justify-center">
+                <div className="relative flex items-center justify-center">
+                  <div className="absolute w-[300px] h-[300px] border-[2px] border-dotted border-yellow-400 rounded-full animate-[spin_20s_linear_infinite] opacity-30"></div>
+                  <div className="absolute w-[340px] h-[340px] border-[2px] border-dotted border-yellow-400 rounded-full animate-[spin_25s_linear_infinite_reverse] opacity-40"></div>
+                  <div className="absolute w-[380px] h-[380px] border-[2px] border-dotted border-yellow-400 rounded-full animate-[spin_30s_linear_infinite] opacity-50"></div>
+                  <div className="absolute w-[420px] h-[420px] border-[2px] border-dotted border-yellow-400 rounded-full animate-[spin_35s_linear_infinite_reverse] opacity-40"></div>
+                  <div className="absolute w-[460px] h-[460px] border-[2px] border-dotted border-yellow-400 rounded-full animate-[spin_40s_linear_infinite] opacity-30"></div>
+
+                  <img
+                    src="https://lightscamerasocial.com/images/footer-rock.png"
+                    alt="Hand"
+                    className="h-[380px] object-contain drop-shadow-2xl relative z-10 translate-y-4"
+                  />
+                </div>
+              </div>
+
+              {loading ? (
+                <div className="h-32 w-full flex items-center justify-center text-[#7d2ae8] animate-pulse font-medium">
+                  Բեռնվում է...
+                </div>
+              ) : partners.length > 0 ? (
+                <div className="relative group/nav w-full">
+                  <Swiper
+                    modules={[Navigation, Autoplay]}
+                    spaceBetween={50}
+                    slidesPerView={1}
+                    navigation={{
+                      nextEl: ".custom-next",
+                      prevEl: ".custom-prev",
+                    }}
+                    autoplay={{ delay: 3000, disableOnInteraction: false }}
+                    breakpoints={{
+                      640: { slidesPerView: 2 },
+                      1024: { slidesPerView: 3 },
+                    }}
+                    className="partners-swiper !static"
+                  >
+                    {partners.map((partner: any, index: number) => (
+                      <SwiperSlide key={index}>
+                        <div className="flex items-center justify-center h-28 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-pointer transform hover:scale-105">
+                          <img
+                            src={getImagePath(partner.img)}
+                            alt={partner.name || ""}
+                            className="max-h-full max-w-[150px] object-contain"
+                            onError={(e) => {
+                              (e.target as HTMLImageElement).src =
+                                "https://via.placeholder.com/150?text=Logo";
+                            }}
+                          />
+                        </div>
+                      </SwiperSlide>
+                    ))}
+                  </Swiper>
+
+                  <button className="custom-prev absolute left-[-20px] top-1/2 -translate-y-1/2 z-40 w-10 h-10 bg-white rounded-full shadow-md flex items-center justify-center text-[#7d2ae8] text-xl font-bold opacity-0 group-hover/nav:opacity-100 transition-opacity hover:bg-[#7d2ae8] hover:text-white">
+                    ‹
+                  </button>
+                  <button className="custom-next absolute right-[-10px] top-1/2 -translate-y-1/2 z-40 w-10 h-10 bg-white rounded-full shadow-md flex items-center justify-center text-[#7d2ae8] text-xl font-bold opacity-0 group-hover/nav:opacity-100 transition-opacity hover:bg-[#7d2ae8] hover:text-white">
+                    ›
+                  </button>
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <style>{`
+        .partners-swiper .swiper-button-disabled {
+          display: none;
+        }
+      `}</style>
+    </section>
+  );
+};
+
+interface NewsCard {
+  id: number;
+  category: string;
+  title: string;
+  date: string;
+  image: string;
+  categoryColor: string;
+}
+
+export const LatestNews: React.FC = () => {
+  const news: NewsCard[] = [
+    {
+      id: 1,
+      category: "Կենսակերպ",
+      title: "Evocabank-ը մասնակցում է CCF 2026-ին",
+      date: "17.04.2026",
+      image: "/career.png",
+      categoryColor: "bg-green-500",
+    },
+    {
+      id: 2,
+      category: "Բանկային",
+      title: "Կարեն Եղիազարյանը` IMF և WBG Spring Meetings 2026-ին",
+      date: "13.04.2026",
+      image: "/karen.png",
+      categoryColor: "bg-purple-600",
+    },
+    {
+      id: 3,
+      category: "Կենսակերպ",
+      title: "Evoca-ն մասնակցում է Leasing Expo 2026-ին",
+      date: "09.04.2026",
+      image: "/leasing-expo.png",
+      categoryColor: "bg-green-500",
+    },
+  ];
+
+  const Card = ({ item }: { item: NewsCard }) => (
+    <div className="bg-white rounded-[32px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 group cursor-pointer h-full border border-gray-50">
+      <div className="relative h-[220px] overflow-hidden">
+        <img
+          src={item.image}
+          alt={item.title}
+          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+        />
+      </div>
+      <div className="p-8 space-y-4">
+        <div className="flex items-center gap-3">
+          <span className={`w-1 h-4 ${item.categoryColor} rounded-full`}></span>
+          <span className="text-xs font-bold text-gray-800 uppercase tracking-wider">
+            {item.category}
+          </span>
+        </div>
+        <h3 className="text-xl font-bold text-[#333] leading-snug min-h-[56px] group-hover:text-[#7d2ae8] transition-colors">
+          {item.title}
+        </h3>
+        <p className="text-gray-400 text-sm font-medium">{item.date}</p>
+      </div>
+    </div>
+  );
+
+  return (
+    <section className="py-24 bg-[#f8f9fb]">
+      <div className="max-w-[1400px] mx-auto px-6">
+        <div className="flex justify-between items-end mb-12">
+          <h2 className="text-4xl md:text-5xl font-black text-[#333]">
+            Վերջին նորությունները
+          </h2>
+          <button className="hidden md:flex bg-white text-[#333] px-8 py-4 rounded-2xl font-bold text-sm items-center gap-2 hover:bg-[#7d2ae8] hover:text-white transition-all group shadow-sm">
+            Բոլոր նորությունները
+            <span className="text-lg group-hover:translate-x-1 transition-transform">
+              ›
+            </span>
+          </button>
+        </div>
+
+        <div className="hidden lg:grid grid-cols-3 gap-8">
+          {news.map((item) => (
+            <Card key={item.id} item={item} />
+          ))}
+        </div>
+
+        <div className="lg:hidden">
+          <Swiper
+            modules={[Pagination, Autoplay]}
+            spaceBetween={20}
+            slidesPerView={1.1}
+            autoplay={{ delay: 4000 }}
+            pagination={{ clickable: true }}
+            breakpoints={{
+              640: { slidesPerView: 2.1 },
+            }}
+            className="news-swiper !pb-14"
+          >
+            {news.map((item) => (
+              <SwiperSlide key={item.id}>
+                <Card item={item} />
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
+
+        <div className="mt-8 md:hidden flex justify-center">
+          <button className="w-full bg-white text-[#333] py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm">
+            Բոլոր նորությունները
+            <span className="text-lg">›</span>
+          </button>
+        </div>
+      </div>
+
+      <style>{`
+        .news-swiper .swiper-pagination-bullet {
+          width: 8px;
+          height: 8px;
+          background: #d1d4db;
+          opacity: 1;
+        }
+        .news-swiper .swiper-pagination-bullet-active {
+          background: #7d2ae8;
+          width: 24px;
+          border-radius: 4px;
+          transition: all 0.3s;
+        }
+        .news-swiper .swiper-pagination {
+          bottom: 0 !important;
+        }
+      `}</style>
+    </section>
+  );
+};
+
 const HomeMain: React.FC = () => {
   const { data: content } = useGetDB("content");
   const slides = content ? Object.values(content) : [];
@@ -693,14 +937,19 @@ const HomeMain: React.FC = () => {
       <CardSelectionSection />
       <CalculatorSection />
       <MobileBankingSection />
-
-      <style>{`
-        .scrollbar-hide::-webkit-scrollbar { display: none; }
-        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-        .swiper-pagination-bullet { background: white !important; width: 12px; height: 12px; opacity: 0.5; }
-        .swiper-pagination-bullet-active { width: 40px; border-radius: 6px; opacity: 1; }
-        .perspective-2000 { perspective: 2000px; }
-      `}</style>
+      <PartnersImageSection />
+      <LatestNews />
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+            .scrollbar-hide::-webkit-scrollbar { display: none; }
+            .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+            .swiper-pagination-bullet { background: white !important; width: 12px; height: 12px; opacity: 0.5; }
+            .swiper-pagination-bullet-active { width: 40px; border-radius: 6px; opacity: 1; }
+            .perspective-2000 { perspective: 2000px; }
+          `,
+        }}
+      />
     </div>
   );
 };

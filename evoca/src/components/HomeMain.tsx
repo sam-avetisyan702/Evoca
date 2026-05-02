@@ -195,86 +195,6 @@ const CalculatorSection: React.FC = () => {
   );
 };
 
-const MobileBankingSection: React.FC = () => {
-  return (
-    <section className="w-full bg-[#5d16d1] py-24 px-6 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center relative z-10">
-        <div className="relative flex justify-center items-center">
-          <div className="relative z-10 w-full max-w-[600px]">
-            <img
-              src="https://www.evoca.am/img/main-laptop.png"
-              alt="Laptop"
-              className="w-full h-auto"
-            />
-            <div className="absolute top-[8%] left-[12%] w-[76%] h-[72%] overflow-hidden bg-black rounded-sm">
-              <iframe
-                width="100%"
-                height="100%"
-                src="https://www.youtube.com/embed/KwAgMHEx8ys?autoplay=1&mute=1&loop=1&playlist=KwAgMHEx8ys&controls=0"
-                frameBorder="0"
-                allow="autoplay; encrypted-media"
-                className="object-cover scale-110"
-              ></iframe>
-            </div>
-          </div>
-          <div className="absolute -right-4 bottom-0 z-20 w-[140px] md:w-[220px]">
-            <img
-              src="https://www.evoca.am/img/main-phone.png"
-              alt="Phone"
-              className="w-full h-auto drop-shadow-2xl"
-            />
-          </div>
-        </div>
-        <div className="text-white space-y-8">
-          <h2 className="text-5xl lg:text-7xl font-black leading-tight text-center lg:text-left">
-            Օնլայն և մոբայլ բանկինգ
-          </h2>
-          <p className="text-lg opacity-90 leading-relaxed font-medium max-w-xl mx-auto lg:mx-0 text-center lg:text-left">
-            Evocabank-ը արագ, պարզ և նորարար ծառայություններ մատուցող բանկ է,
-            որն առանձնանում է տեղեկատվական նորագույն տեխնոլոգիաների ակտիվ
-            կիրառմամբ:
-          </p>
-          <div className="flex justify-center lg:justify-start">
-            <button className="px-12 py-5 bg-white text-[#5d16d1] rounded-full font-black text-xl hover:scale-105 transition-all">
-              Դառնալ հաճախորդ
-            </button>
-          </div>
-          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-8 pt-6">
-            <div className="bg-white p-2 rounded-2xl">
-              <img
-                src="https://www.evoca.am/img/biometric-section-QR-Code.png"
-                className="w-24 h-24"
-                alt="QR"
-              />
-            </div>
-            <div className="space-y-4">
-              <p className="text-sm font-bold opacity-70 uppercase text-center sm:text-left">
-                Ներբեռնել հավելվածը
-              </p>
-              <div className="flex gap-4">
-                <a href="#">
-                  <img
-                    src="https://www.evoca.am/img/app-store.svg"
-                    className="h-10"
-                    alt="App Store"
-                  />
-                </a>
-                <a href="#">
-                  <img
-                    src="https://www.evoca.am/img/google-play.svg"
-                    className="h-10"
-                    alt="Google Play"
-                  />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
 const PowerfulInteractiveCard: React.FC<{ src: string; alt: string }> = ({
   src,
   alt,
@@ -658,6 +578,65 @@ export const RegistrationSection: React.FC = () => {
             <button className="px-12 py-5 bg-[#5d16d1] text-white rounded-full font-black text-xl">
               Իմանալ ավելին
             </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export const MobileBankingSection: React.FC = () => {
+  return (
+    <section className="w-full bg-[#5d16d1] py-24 px-6 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center relative z-10">
+        <div className="relative flex justify-center items-center">
+          <div className="relative z-10 w-full max-w-[600px]">
+            <img src="/laptop.png" alt="Laptop" className="w-full h-auto" />
+          </div>
+          <div className="relative -right-4 bottom-0 z-20 w-[140px] md:w-[220px]">
+            <img
+              src="/phone.png"
+              alt="Phone"
+              className="w-full h-auto drop-shadow-2xl"
+            />
+          </div>
+        </div>
+
+        <div className="text-white space-y-8">
+          <h2 className="text-5xl lg:text-7xl font-black leading-tight text-center lg:text-left">
+            Օնլայն և մոբայլ բանկինգ
+          </h2>
+          <p className="text-lg opacity-90 leading-relaxed font-medium max-w-xl mx-auto lg:mx-0 text-center lg:text-left">
+            Evocabank-ը արագ, պարզ և նորարար ծառայություններ մատուցող բանկ է,
+            որն առանձնանում է տեղեկատվական նորագույն տեխնոլոգիաների ակտիվ
+            կիրառմամբ:
+          </p>
+          <div className="flex justify-center lg:justify-start">
+            <button className="px-12 py-5 bg-white text-[#5d16d1] rounded-full font-black text-xl hover:cursor-pointer">
+              Դառնալ հաճախորդ
+            </button>
+          </div>
+          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-8 pt-6">
+            <div className="bg-white p-2 rounded-2xl">
+              <img src="/bankqr.png" className="w-24 h-24" alt="QR" />
+            </div>
+            <div className="space-y-4">
+              <p className="text-sm font-bold opacity-70 uppercase text-center sm:text-left">
+                Ներբեռնել հավելվածը
+              </p>
+              <div className="flex gap-4">
+                <a href="#">
+                  <img src="/app-store.png" className="h-15" alt="App Store" />
+                </a>
+                <a href="#">
+                  <img
+                    src="/play-market.png"
+                    className="h-10 mt-[10px] border-1 border-gray-400 rounded-lg"
+                    alt="Google Play"
+                  />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>

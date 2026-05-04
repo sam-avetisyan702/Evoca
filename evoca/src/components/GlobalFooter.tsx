@@ -271,20 +271,32 @@ export const GlobalFooter: React.FC = () => {
           </div>
         </div>
 
-        <div className="border-t border-gray-200 pt-8 mt-8">
-          <div className="flex flex-wrap items-center justify-between gap-6 opacity-60 grayscale hover:grayscale-0 transition-all">
-            <img src="/partner-1.png" alt="partner" className="h-10" />
-            <img src="/partner-2.png" alt="partner" className="h-10" />
-            <img src="/partner-3.png" alt="partner" className="h-10" />
-            <img src="/partner-4.png" alt="partner" className="h-10" />
-            <img src="/partner-5.png" alt="partner" className="h-10" />
-            <img src="/partner-6.png" alt="partner" className="h-10" />
-            <img src="/partner-7.png" alt="partner" className="h-10" />
+        <div className="flex border-t border-gray-200 pt-8 mt-8">
+          <div className="">
+            <p className="text-[8px] text-gray-400 mt-8 leading-relaxed">
+              Հարգելի' այցելու, Կայքի որեւէ տեղեկատվության վերաբերյալ տարբեր
+              լեզուներում անհամապատասխանություն, ինչպես նաեւ ռուսերեն եւ
+              անգլերեն լեզուներում ոչ <br /> ամբողջական նյութ տեսնելու դեպքում
+              խնդրում ենք առաջնորդվել հայերեն տարբերակով: "Էվոկաբանկ" ԲԲԸ-ն
+              պատասխանատվություն չի կրում իր <br />
+              ինտերնետային կայքում հղված այլ անձանց ինտերնետային կայքերի
+              բովանդակության ստույգության եւ արժանահավատության, այնտեղ տեղադրված
+              գովազդների,
+              <br /> ինչպես նաեւ երրորդ անձանց կողմից այդ կայքերում տեղադրված
+              տեղեկատվության օգտագործման հնարավոր հետեւանքների համար:
+              <br />
+            </p>
           </div>
-          <p className="text-[11px] text-gray-400 mt-8 leading-relaxed">
-            Հարգելի՛ այցելու, Կայքի որևէ տեղեկատվության վերաբերյալ տարբեր
-            լեզուներում անհամապատասխանության... (լրացրու տեքստը ըստ նկարի)
-          </p>
+          <div className="flex flex-wrap ml-[20px] mt-[20px] items-center justify-between gap-4 opacity-60 grayscale hover:grayscale-0 transition-all">
+            <img src="/partner-1.png" alt="partner" className="h-9" />
+            <img src="/partner-2.png" alt="partner" className="h-9" />
+            <img src="/partner-6 (1).png" alt="" className="h-9" />
+            <img src="/partner-3.png" alt="partner" className="h-9" />
+            <img src="/partner-4.png" alt="partner" className="h-9" />
+            <img src="/partner-5.png" alt="partner" className="h-9" />
+            <img src="/partner-6.png" alt="partner" className="h-9" />
+            <img src="/partner-7.png" alt="partner" className="h-9" />
+          </div>
         </div>
       </div>
     </footer>

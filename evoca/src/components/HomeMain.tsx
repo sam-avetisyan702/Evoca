@@ -23,7 +23,7 @@ const CalculatorSection: React.FC = () => {
   const [loanPercent, setLoanPercent] = useState<number>(1);
   const [depAmount, setDepAmount] = useState<number>(0);
   const [depPercent, setDepPercent] = useState<number>(1);
-  const [depDays, setDepDays] = useState<number>(91);
+  const [depDays] = useState<number>(91);
 
   const calculateDeposit = () => {
     const dailyRate = depPercent / 100 / 365;

@@ -1170,6 +1170,116 @@ export const EvocaExchange: React.FC = () => {
   );
 };
 
+export const TestimonialsSection: React.FC = () => {
+  const { data: reviewsData } = useGetDB("reviews");
+  const reviews = reviewsData ? Object.values(reviewsData) : [];
+
+  return (
+    <section className="py-24 bg-white relative overflow-hidden flex items-center min-h-[750px]">
+      <div className="absolute top-[10%] left-[5%] w-32 md:w-40 opacity-80 animate-float-slow pointer-events-none">
+        <img src="/ok.png" alt="" className="w-full" />
+      </div>
+      <div className="absolute bottom-[15%] left-[10%] w-28 md:w-36 opacity-70 animate-float-random pointer-events-none">
+        <img src="/z-purple.png" alt="" className="w-full" />
+      </div>
+      <div className="absolute top-[20%] right-[5%] w-24 md:w-32 opacity-70 animate-float-reverse pointer-events-none">
+        <img src="/z-violet.png" alt="" className="w-full" />
+      </div>
+      <div className="absolute bottom-[10%] right-[12%] w-32 md:w-44 opacity-80 animate-float-fast pointer-events-none">
+        <img src="/like.png" alt="" className="w-full" />
+      </div>
+
+      <div className="max-w-[1200px] mx-auto px-6 relative z-10 w-full">
+        <Swiper
+          modules={[Pagination, Autoplay]}
+          spaceBetween={50}
+          slidesPerView={1}
+          loop={true}
+          autoplay={{
+            delay: 5000,
+            disableOnInteraction: false,
+          }}
+          pagination={{ clickable: true }}
+          className="testimonials-swiper !pb-24"
+        >
+          {reviews.map((item: any, index: number) => (
+            <SwiperSlide key={index}>
+              <div className="flex flex-col items-center text-center max-w-5xl mx-auto px-4">
+                <div className="flex items-center justify-center space-x-10 mb-12">
+                  <span className="text-[#7d2ae8] text-[120px] font-serif leading-none select-none">
+                    “
+                  </span>
+                  <div className="transform scale-[2.2] md:scale-[3]">
+                    <img
+                      src="/stars.png"
+                      alt="rating stars"
+                      className="h-10 object-contain"
+                    />
+                  </div>
+                  <span className="text-[#7d2ae8] text-[120px] font-serif leading-none select-none">
+                    ”
+                  </span>
+                </div>
+
+                <p className="text-[24px] md:text-[36px] font-bold text-[#111] leading-[1.2] mb-16 italic tracking-tight">
+                  {item.text}
+                </p>
+
+                <div className="flex flex-col items-center">
+                  <h4 className="text-[#7d2ae8] font-black text-4xl uppercase tracking-tighter">
+                    {item.author}
+                  </h4>
+                  <div className="w-24 h-[5px] bg-[#7d2ae8] my-6 rounded-full opacity-40"></div>
+                  <p className="text-gray-400 font-bold text-[16px] uppercase tracking-[0.4em]">
+                    {item.position}
+                  </p>
+                </div>
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
+
+      <style>{`
+        @keyframes float {
+          0% { transform: translate(0, 0) rotate(0deg); }
+          25% { transform: translate(40px, -60px) rotate(8deg); }
+          50% { transform: translate(-30px, 30px) rotate(-8deg); }
+          75% { transform: translate(50px, 40px) rotate(5deg); }
+          100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        @keyframes float-reverse {
+          0% { transform: translate(0, 0) rotate(0deg); }
+          25% { transform: translate(-50px, 40px) rotate(-12deg); }
+          50% { transform: translate(40px, -50px) rotate(12deg); }
+          75% { transform: translate(-20px, -30px) rotate(-5deg); }
+          100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        .animate-float-slow { animation: float 14s ease-in-out infinite; }
+        .animate-float-fast { animation: float-reverse 9s ease-in-out infinite; }
+        .animate-float-random { animation: float 16s ease-in-out infinite; animation-delay: 3s; }
+        .animate-float-reverse { animation: float-reverse 18s ease-in-out infinite; animation-delay: 1.5s; }
+
+        .testimonials-swiper .swiper-pagination-bullet {
+          width: 16px;
+          height: 16px;
+          background: #f0f0f0;
+          opacity: 1;
+          margin: 0 12px !important;
+          transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .testimonials-swiper .swiper-pagination-bullet-active {
+          background: #7d2ae8;
+          transform: scale(1.6);
+          border-radius: 4px;
+        }
+      `}</style>
+    </section>
+  );
+};
+
 const HomeMain: React.FC = () => {
   const { data: content } = useGetDB("content");
   const slides = content ? Object.values(content) : [];
@@ -1222,6 +1332,7 @@ const HomeMain: React.FC = () => {
       <PartnersImageSection />
       <LatestNews />
       <EvocaExchange />
+      <TestimonialsSection />
       <style
         dangerouslySetInnerHTML={{
           __html: `

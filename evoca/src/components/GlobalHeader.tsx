@@ -9,6 +9,7 @@ const GlobalHeader: React.FC = () => {
   const { data: bottomnav } = useGetDB("bottomnav");
   const location = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -33,14 +34,227 @@ const GlobalHeader: React.FC = () => {
     { title: "Պատվիրել զանգ", link: "/callback" },
   ];
 
+  const mainSubNav = [
+    { title: "Վարկեր", link: "/individuals" },
+    { title: "Քարտեր", link: "/cards" },
+    { title: "Ավանդներ", link: "/deposits" },
+    { title: "Հաշիվներ", link: "/accounts" },
+    { title: "Փոխանցումներ", link: "/transfers" },
+    { title: "Արժեթղթեր", link: "/securities" },
+    { title: "EvocaSALARY", link: "/evoca-salary" },
+  ];
+
+  const subNavDetails = [
+    { title: "Վարկեր", link: "/individuals" },
+    { title: "Վարկային պատմություն և սքոր", link: "/individuals/credit-score" },
+    { title: "Կարևոր տեղեկատվություն", link: "/individuals/important-info" },
+  ];
+
+  const megaMenuData = [
+    {
+      title: "Վարկեր",
+      links: [
+        { name: "Վարկեր", url: "/individuals" },
+        {
+          name: "Վարկային պատմություն և սքոր",
+          url: "/individuals/credit-score",
+        },
+        { name: "Կարևոր տեղեկատվություն", url: "/individuals/important-info" },
+      ],
+    },
+    {
+      title: "Քարտեր",
+      links: [
+        { name: "Քարտեր", url: "/cards" },
+        { name: "Քարտերի տրամադրում և սպասարկում", url: "/cards/service" },
+        {
+          name: "Սոցիալական ապահովության վճարային քարտեր",
+          url: "/cards/social",
+        },
+        { name: "Evoca Benefits", url: "/benefits" },
+      ],
+    },
+    {
+      title: "Ավանդներ",
+      links: [
+        { name: "Ավանդներ", url: "/deposits" },
+        { name: "Կարևոր տեղեկատվություն", url: "/deposits/info" },
+      ],
+    },
+    {
+      title: "Հաշիվներ",
+      links: [
+        { name: "Հաշիվների բացում և սպասարկում", url: "/accounts" },
+        { name: "Առարկայազուրկ մետաղական հաշիվներ", url: "/accounts/metal" },
+        {
+          name: "Ոչ ռեզիդենտ հաճախորդների հեռավար սպասարկում",
+          url: "/accounts/non-resident",
+        },
+      ],
+    },
+    {
+      title: "Փոխանցումներ",
+      links: [
+        { name: "Դրամական փոխանցումներ", url: "/transfers" },
+        { name: "Վճարային համակարգեր", url: "/transfers/systems" },
+      ],
+    },
+    {
+      title: "Արժեթղթեր",
+      links: [
+        { name: "Ներդրումային ծառայություններ", url: "/securities" },
+        { name: "Պարտատոմսեր", url: "/securities/bonds" },
+        { name: "ՀԿԴ ծառայություններ", url: "/securities/hkd" },
+        { name: "Ռեպո/Հակադարձ Ռեպո գործարքներ", url: "/securities/repo" },
+        { name: "EvocaINVEST", url: "/evocainvest" },
+      ],
+    },
+  ];
+
+  const isHomePage = location.pathname === "/";
+  const isIndividualsPath =
+    location.pathname.startsWith("/individuals") ||
+    mainSubNav.some((opt) => location.pathname === opt.link);
+
+  const showSubHeader = !isHomePage && isIndividualsPath;
+
   return (
     <>
+      <Transition
+        show={isMenuOpen}
+        as={Fragment}
+        enter="transition-opacity duration-300"
+        enterFrom="opacity-0"
+        enterTo="opacity-100"
+        leave="transition-opacity duration-300"
+        leaveFrom="opacity-100"
+        leaveTo="opacity-0"
+      >
+        <div className="fixed inset-0 z-[200] flex overflow-hidden">
+          <div className="w-[30%] bg-[#1a1a1a] text-white p-10 flex flex-col relative">
+            <div className="relative z-10">
+              <img src="/left-photo.jpg" alt="Evoca" className="h-8 mb-20" />
+              <nav className="flex flex-col gap-6 text-[20px] font-bold">
+                <Link
+                  to="/individuals"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="text-[#8b5cf6]"
+                >
+                  Անհատ
+                </Link>
+                <Link
+                  to="/business"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="hover:text-[#8b5cf6]"
+                >
+                  Բիզնես
+                </Link>
+                <Link
+                  to="/payments"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="hover:text-[#8b5cf6]"
+                >
+                  Ակնթարթային վճարումներ
+                </Link>
+                <Link
+                  to="/about"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="hover:text-[#8b5cf6]"
+                >
+                  Մեր մասին
+                </Link>
+                <Link
+                  to="/news"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="hover:text-[#8b5cf6]"
+                >
+                  Նորություններ
+                </Link>
+                <Link
+                  to="/blog"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="hover:text-[#8b5cf6]"
+                >
+                  Բլոգ
+                </Link>
+                <Link
+                  to="/career"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="hover:text-[#8b5cf6]"
+                >
+                  Կարիերա
+                </Link>
+              </nav>
+            </div>
+          </div>
+
+          <div className="w-[70%] bg-[#6b21ff] text-white p-12 relative overflow-y-auto">
+            <button
+              onClick={() => setIsMenuOpen(false)}
+              className="absolute top-8 right-8 text-white hover:rotate-90 transition-transform"
+            >
+              <svg
+                className="w-8 h-8"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+            <div className="grid grid-cols-2 gap-x-20 gap-y-16 mt-10">
+              {megaMenuData.map((section, idx) => (
+                <div key={idx}>
+                  <h3 className="text-[24px] font-black mb-6">
+                    {section.title}
+                  </h3>
+                  <div className="flex flex-col gap-4">
+                    {section.links.map((link, lIdx) => (
+                      <Link
+                        key={lIdx}
+                        to={link.url}
+                        onClick={() => setIsMenuOpen(false)}
+                        className="text-[15px] font-medium hover:underline opacity-90"
+                      >
+                        {link.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              <div className="col-span-2 grid grid-cols-2 gap-x-20">
+                <div>
+                  <h3 className="text-[24px] font-black mb-6">EvocaSALARY</h3>
+                  <h3 className="text-[24px] font-black">
+                    Wilco Wealth Management
+                  </h3>
+                </div>
+                <div>
+                  <h3 className="text-[24px] font-black mb-6">EvocaTOUCH</h3>
+                  <h3 className="text-[24px] font-black">Evoca codes</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Transition>
+
       <div
-        className={`transition-all duration-300 ${isScrolled ? "h-[60px] md:h-[70px]" : "h-[105px] md:h-[135px]"}`}
+        className={`transition-all duration-300 ${
+          isScrolled
+            ? "h-[60px] md:h-[70px]"
+            : showSubHeader
+              ? "h-[155px] md:h-[185px]"
+              : "h-[105px] md:h-[135px]"
+        }`}
       />
 
       <header className="w-full bg-white fixed top-0 left-0 z-[100] shadow-sm transition-all duration-300">
-        {/* Հեռացվել է overflow-hidden-ը այստեղից */}
         <div
           className={`flex justify-between items-center px-4 md:px-[30px] border-b border-gray-100 transition-all duration-300 ease-in-out ${
             isScrolled
@@ -53,7 +267,7 @@ const GlobalHeader: React.FC = () => {
               Object.values(topnav).map((item: any, index: number) => {
                 const isActive =
                   location.pathname === item.link ||
-                  (location.pathname === "/" && index === 0);
+                  (isHomePage && index === 0);
                 return (
                   <Link
                     key={index}
@@ -93,7 +307,6 @@ const GlobalHeader: React.FC = () => {
                 enterFrom="opacity-0 scale-95"
                 enterTo="opacity-100 scale-100"
               >
-                {/* z-index ավելացվեց ավելի բարձր */}
                 <Menu.Items className="absolute right-0 mt-2 w-56 bg-white shadow-2xl rounded-lg overflow-hidden border border-gray-100 z-[110]">
                   {dropdownOptions.map((opt, i) => (
                     <Menu.Item key={i}>
@@ -154,7 +367,10 @@ const GlobalHeader: React.FC = () => {
             <div className="flex items-center gap-3 md:gap-4 text-gray-700">
               <i className="fa-solid fa-globe cursor-pointer hover:text-[#8b5cf6] text-[14px] md:text-[16px]"></i>
               <i className="fa-solid fa-magnifying-glass cursor-pointer hover:text-[#8b5cf6] text-[14px] md:text-[16px]"></i>
-              <i className="fa-solid fa-bars cursor-pointer hover:text-[#8b5cf6] text-[18px] md:text-[22px]"></i>
+              <i
+                className="fa-solid fa-bars cursor-pointer hover:text-[#8b5cf6] text-[18px] md:text-[22px]"
+                onClick={() => setIsMenuOpen(true)}
+              ></i>
             </div>
           </div>
         </div>
@@ -171,39 +387,48 @@ const GlobalHeader: React.FC = () => {
                   className={`transition-all duration-300 w-auto ${isScrolled ? "h-[22px] md:h-[28px]" : "h-[26px] md:h-[38px]"}`}
                 />
               </Link>
-
               <nav className="hidden md:flex items-center gap-4 lg:gap-6">
                 {bottomnav &&
                   Object.values(bottomnav).map((item: any, index: number) => (
                     <Link
                       key={index}
                       to={item.link}
-                      className={`font-bold transition-all hover:text-[#8b5cf6] whitespace-nowrap text-[14px] lg:text-[15px] ${
-                        location.pathname === item.link
-                          ? "text-[#8b5cf6]"
-                          : "text-[#1a1a1a]"
-                      } ${index > 4 ? "hidden min-[1165px]:block" : ""}`}
+                      className={`font-bold transition-all hover:text-[#8b5cf6] whitespace-nowrap text-[14px] lg:text-[15px] ${location.pathname.startsWith(item.link) ? "text-[#8b5cf6]" : "text-[#1a1a1a]"} ${index > 4 ? "hidden min-[1165px]:block" : ""}`}
                     >
                       {item.title}
                     </Link>
                   ))}
               </nav>
             </div>
-
             <div className="flex items-center">
               <Link
                 to="/online-banking"
-                className={`bg-[#6b21ff] text-white rounded-full font-bold transition-all shadow-md active:scale-95 whitespace-nowrap flex items-center justify-center ${
-                  isScrolled
-                    ? "px-4 py-1.5 text-[11px] md:text-[13px]"
-                    : "px-5 md:px-8 py-2 md:py-3 text-[12px] md:text-[15px]"
-                }`}
+                className={`bg-[#6b21ff] text-white rounded-full font-bold transition-all shadow-md active:scale-95 whitespace-nowrap flex items-center justify-center ${isScrolled ? "px-4 py-1.5 text-[11px] md:text-[13px]" : "px-5 md:px-8 py-2 md:py-3 text-[12px] md:text-[15px]"}`}
               >
                 EvocaONLINE
               </Link>
             </div>
           </div>
         </div>
+
+        {!isScrolled && showSubHeader && (
+          <div className="w-full bg-[#6b21ff] h-[50px] flex items-center px-4 md:px-[30px] overflow-x-auto no-scrollbar">
+            <div className="flex items-center gap-4 md:gap-8 h-full min-w-max">
+              {subNavDetails.map((item, index) => {
+                const isActive = location.pathname === item.link;
+                return (
+                  <Link
+                    key={index}
+                    to={item.link}
+                    className={`text-white text-[12px] md:text-[14px] font-bold transition-all hover:opacity-80 h-full flex items-center whitespace-nowrap px-4 md:px-6 ${isActive ? "bg-[#4c15b8]" : ""}`}
+                  >
+                    {item.title}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </header>
     </>
   );

@@ -36,29 +36,21 @@ const LoanList: React.FC<{ loans: Loan[] }> = ({ loans = [] }) => {
       setFilteredLoans(
         loans.filter((loan) => {
           const title = loan.title.toLowerCase();
-
-          if (filter === "Գրավով ապահովված սպառողական վարկեր") {
+          if (filter === "Գրավով ապահովված սպառողական վարկեր")
             return title.includes("գրավով") || title.includes("ապահովված");
-          }
-          if (filter === "Անգրավ սպառողական վարկեր") {
+          if (filter === "Անգրավ սպառողական վարկեր")
             return title.includes("առանց գրավի") || title.includes("անգրավ");
-          }
-          if (filter === "Հիփոթեքային վարկեր") {
+          if (filter === "Հիփոթեքային վարկեր")
             return title.includes("հիփոթեքային") || title.includes("բնակարան");
-          }
-          if (filter === "Ավտովարկ") {
+          if (filter === "Ավտովարկ")
             return title.includes("ավտո") || title.includes("տրանսպորտ");
-          }
-          if (filter === "Օնլայն վարկեր") {
+          if (filter === "Օնլայն վարկեր")
             return (
               title.includes("online") ||
               title.includes("արագ") ||
               title.includes("ապառիկ")
             );
-          }
-          if (filter === "Լիզինգ") {
-            return title.includes("լիզինգ");
-          }
+          if (filter === "Լիզինգ") return title.includes("լիզինգ");
           return loan.category === filter;
         }),
       );
@@ -93,7 +85,7 @@ const LoanList: React.FC<{ loans: Loan[] }> = ({ loans = [] }) => {
               <img
                 src={`/${loan.image}`}
                 alt={loan.title}
-                className="w-full h-[261px] object-cover rounded-[24px] max-[1024px]:w-[359px] h-[226px]"
+                className="w-full h-[261px] object-cover rounded-[24px]"
               />
             </div>
             <div className="flex-1">
@@ -147,7 +139,6 @@ const LoanList: React.FC<{ loans: Loan[] }> = ({ loans = [] }) => {
 
 const IndividualsMain = () => {
   const { data: loansData } = useGetDB("loans");
-
   return (
     <div className="w-full min-h-screen bg-white">
       {loansData && <LoanList loans={loansData as Loan[]} />}

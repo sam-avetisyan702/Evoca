@@ -93,7 +93,7 @@ const LoanList: React.FC<{ loans: Loan[] }> = ({ loans = [] }) => {
               <img
                 src={`/${loan.image}`}
                 alt={loan.title}
-                className="w-full h-[261px] object-cover rounded-[24px]"
+                className="w-full h-[261px] object-cover rounded-[24px] max-[1024px]:w-[359px] h-[226px]"
               />
             </div>
             <div className="flex-1">

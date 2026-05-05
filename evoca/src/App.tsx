@@ -6,6 +6,7 @@ import GlobalHeader from "./components/GlobalHeader";
 import { GlobalFooter } from "./components/GlobalFooter";
 import IndividualsMain from "./components/IndividualsMain";
 import CreditScorePage from "./pages/CreditScore";
+import ImportantInfo from "./pages/ImportantInfo";
 const App: React.FC = () => {
   return (
     <Router>
@@ -16,6 +17,7 @@ const App: React.FC = () => {
         <Route path="/individuals" element={<Individuals />}>
           <Route index element={<IndividualsMain />} />
           <Route path="credit-score" element={<CreditScorePage />} />
+          <Route path="important-info" element={<ImportantInfo />} />
         </Route>
       </Routes>
 

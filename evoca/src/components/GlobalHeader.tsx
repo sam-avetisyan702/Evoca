@@ -285,7 +285,7 @@ const GlobalHeader: React.FC = () => {
 
           <div className="flex items-center justify-end w-full md:w-auto gap-4 md:gap-6">
             <Menu as="div" className="relative">
-              <Menu.Button className="flex items-center gap-1 text-[#8b5cf6] text-[14px] font-bold outline-none group">
+              <Menu.Button className="flex items-center gap-1 text-[#8b5cf6] text-[14px] font-bold outline-none group max-[1024px]:hidden">
                 Առցանց հայտեր
                 <svg
                   className="w-3 h-3 transition-transform group-ui-open:rotate-180"

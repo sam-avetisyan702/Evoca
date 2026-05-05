@@ -40,10 +40,11 @@ const GlobalHeader: React.FC = () => {
       />
 
       <header className="w-full bg-white fixed top-0 left-0 z-[100] shadow-sm transition-all duration-300">
+        {/* Հեռացվել է overflow-hidden-ը այստեղից */}
         <div
-          className={`flex justify-between items-center px-4 md:px-[30px] border-b border-gray-100 transition-all duration-300 ease-in-out overflow-hidden ${
+          className={`flex justify-between items-center px-4 md:px-[30px] border-b border-gray-100 transition-all duration-300 ease-in-out ${
             isScrolled
-              ? "h-0 opacity-0 invisible"
+              ? "h-0 opacity-0 invisible overflow-hidden"
               : "h-[45px] opacity-100 visible"
           }`}
         >
@@ -69,7 +70,7 @@ const GlobalHeader: React.FC = () => {
           </div>
 
           <div className="flex items-center justify-end w-full md:w-auto gap-4 md:gap-6">
-            <Menu as="div" className="relative hidden min-[1165px]:block">
+            <Menu as="div" className="relative">
               <Menu.Button className="flex items-center gap-1 text-[#8b5cf6] text-[14px] font-bold outline-none group">
                 Առցանց հայտեր
                 <svg
@@ -92,13 +93,14 @@ const GlobalHeader: React.FC = () => {
                 enterFrom="opacity-0 scale-95"
                 enterTo="opacity-100 scale-100"
               >
-                <Menu.Items className="absolute right-0 mt-2 w-48 bg-white shadow-xl rounded-b-lg overflow-hidden border border-gray-100">
+                {/* z-index ավելացվեց ավելի բարձր */}
+                <Menu.Items className="absolute right-0 mt-2 w-56 bg-white shadow-2xl rounded-lg overflow-hidden border border-gray-100 z-[110]">
                   {dropdownOptions.map((opt, i) => (
                     <Menu.Item key={i}>
                       {({ active }) => (
                         <Link
                           to={opt.link}
-                          className={`block px-5 py-2 text-[13px] font-bold text-right ${active ? "bg-purple-50 text-[#8b5cf6]" : "text-black"}`}
+                          className={`block px-5 py-3 text-[13px] font-bold text-right border-b border-gray-50 last:border-none ${active ? "bg-purple-50 text-[#8b5cf6]" : "text-black"}`}
                         >
                           {opt.title}
                         </Link>
@@ -110,10 +112,10 @@ const GlobalHeader: React.FC = () => {
             </Menu>
 
             <Menu as="div" className="relative">
-              <Menu.Button className="flex items-center gap-1 text-[#8b5cf6] text-[13px] md:text-[14px] font-bold outline-none">
+              <Menu.Button className="flex items-center gap-1 text-[#8b5cf6] text-[13px] md:text-[14px] font-bold outline-none group">
                 Հետադարձ կապ
                 <svg
-                  className="w-3 h-3"
+                  className="w-3 h-3 transition-transform group-ui-open:rotate-180"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -132,13 +134,13 @@ const GlobalHeader: React.FC = () => {
                 enterFrom="opacity-0 scale-95"
                 enterTo="opacity-100 scale-100"
               >
-                <Menu.Items className="absolute right-0 mt-2 w-48 bg-white shadow-xl rounded-lg border border-gray-100 overflow-hidden">
+                <Menu.Items className="absolute right-0 mt-2 w-56 bg-white shadow-2xl rounded-lg border border-gray-100 overflow-hidden z-[110]">
                   {contactOptions.map((opt, i) => (
                     <Menu.Item key={i}>
                       {({ active }) => (
                         <Link
                           to={opt.link}
-                          className={`block px-5 py-2 text-[13px] font-bold text-right ${active ? "bg-purple-50 text-[#8b5cf6]" : "text-black"}`}
+                          className={`block px-5 py-3 text-[13px] font-bold text-right border-b border-gray-50 last:border-none ${active ? "bg-purple-50 text-[#8b5cf6]" : "text-black"}`}
                         >
                           {opt.title}
                         </Link>

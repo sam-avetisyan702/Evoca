@@ -1153,7 +1153,7 @@ export const EvocaExchange: React.FC = () => {
             <img
               src="/map-pin.png"
               alt="Pin"
-              className="relative w-28 h-28 z-10 drop-shadow-2xl"
+              className="relative w-28 h-38 z-10 drop-shadow-2xl"
             />
           </div>
           <button className="w-full bg-[#f2e7fe] py-6 px-8 rounded-[30px] flex items-center justify-between group hover:bg-[#7d2ae8] transition-all">

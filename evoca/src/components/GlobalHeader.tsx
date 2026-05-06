@@ -131,14 +131,13 @@ const GlobalHeader: React.FC = () => {
         leaveTo="opacity-0"
       >
         <div className="fixed inset-0 z-[200] flex overflow-hidden">
-          <div className="w-[30%] bg-[#1a1a1a] text-white p-10 flex flex-col relative">
+          <div className="w-[30%] bg-[#1a1a1a] text-white p-10 flex flex-col relative max-[1024px]:w-full bg-[#6b21ff] min-[1024px]:bg-[#1a1a1a]">
             <div className="relative z-10">
-              <img src="/left-photo.jpg" alt="Evoca" className="h-8 mb-20" />
               <nav className="flex flex-col gap-6 text-[20px] font-bold">
                 <Link
                   to="/individuals"
                   onClick={() => setIsMenuOpen(false)}
-                  className="text-[#8b5cf6]"
+                  className="text-[#8b5cf6] max-[1024px]:text-white hover:text-[#8b5cf6]"
                 >
                   Անհատ
                 </Link>
@@ -188,7 +187,7 @@ const GlobalHeader: React.FC = () => {
             </div>
           </div>
 
-          <div className="w-[70%] bg-[#6b21ff] text-white p-12 relative overflow-y-auto">
+          <div className="w-[70%] bg-[#6b21ff] text-white p-12 relative overflow-y-auto max-[1024px]:hidden">
             <button
               onClick={() => setIsMenuOpen(false)}
               className="absolute top-8 right-8 text-white hover:rotate-90 transition-transform"

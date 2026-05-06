@@ -9,6 +9,7 @@ import CreditScorePage from "./pages/CreditScore";
 import ImportantInfo from "./pages/ImportantInfo";
 import PaymentGrid from "./pages/PaymentGrid";
 import Business from "./pages/Business";
+import AboutUs from "./pages/AboutUs";
 const App: React.FC = () => {
   return (
     <Router>
@@ -23,6 +24,7 @@ const App: React.FC = () => {
         </Route>
         <Route path="/business" element={<Business />} />
         <Route path="/instant-payments" element={<PaymentGrid />} />
+        <Route path="/about-us" element={<AboutUs />} />
       </Routes>
 
       <GlobalFooter />

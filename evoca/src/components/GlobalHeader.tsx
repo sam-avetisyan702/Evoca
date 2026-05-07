@@ -149,14 +149,14 @@ const GlobalHeader: React.FC = () => {
                   Բիզնես
                 </Link>
                 <Link
-                  to="/payments"
+                  to="/instant-payments"
                   onClick={() => setIsMenuOpen(false)}
                   className="hover:text-[#8b5cf6]"
                 >
                   Ակնթարթային վճարումներ
                 </Link>
                 <Link
-                  to="/about"
+                  to="/about-us"
                   onClick={() => setIsMenuOpen(false)}
                   className="hover:text-[#8b5cf6]"
                 >
@@ -381,9 +381,13 @@ const GlobalHeader: React.FC = () => {
             <div className="flex items-center gap-4 lg:gap-10">
               <Link to="/" className="shrink-0">
                 <img
-                  src="/logo.png"
+                  src={isScrolled ? "/second-logo.png" : "/logo.png"}
                   alt="Logo"
-                  className={`transition-all duration-300 w-auto ${isScrolled ? "h-[22px] md:h-[28px]" : "h-[26px] md:h-[38px]"}`}
+                  className={`transition-all duration-300 w-auto${
+                    isScrolled
+                      ? "h-[35px] md:h-[42px] scale-110"
+                      : "h-[45px] md:h-[55px] scale-110"
+                  })}`}
                 />
               </Link>
               <nav className="hidden md:flex items-center gap-4 lg:gap-6">

@@ -103,17 +103,13 @@ const NewsMain: React.FC = () => {
   return (
     <div className="bg-white min-h-screen font-sans">
       <div className="max-w-[1360px] mx-auto px-4 lg:px-8 py-10 pb-20">
-        {/* Breadcrumb */}
         <div className="flex items-center gap-2 mb-4 text-[13px] text-gray-400">
           <span>⌂</span> <span>›</span> <span>Նորություններ</span>
         </div>
 
-        {/* Title */}
         <h1 className="text-3xl lg:text-[42px] font-black text-gray-900 mb-8 tracking-tighter">
           Նորություններ
         </h1>
-
-        {/* Filters */}
         <div className="flex flex-wrap gap-2.5 mb-[52px] items-center">
           {filters.map((f) => (
             <button
@@ -129,8 +125,6 @@ const NewsMain: React.FC = () => {
             </button>
           ))}
         </div>
-
-        {/* Hero Section */}
         <div className="grid grid-cols-1 lg:grid-cols-2 mb-16">
           <div className="flex flex-col justify-center lg:pr-[52px] py-6 lg:py-[52px]">
             <div className="flex items-center gap-2.5 mb-4">
@@ -160,7 +154,6 @@ const NewsMain: React.FC = () => {
           </div>
         </div>
 
-        {/* Mid Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-10 mb-16">
           <div className="cursor-pointer">
             <div className="relative mb-6">
@@ -205,12 +198,9 @@ const NewsMain: React.FC = () => {
             ))}
           </div>
         </div>
-
-        {/* --- MORTGAGE PROMO (Fixed Corners) --- */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center mb-20">
           <div className="relative flex justify-center lg:justify-start">
             <div className="relative inline-block">
-              {/* Pink Corners Inside the Relative Wrapper */}
               <div className="absolute -top-4 -right-4 w-[30px] h-[30px] border-t-[6px] border-r-[6px] border-[#ff00ff] z-10" />
               <div className="absolute -bottom-4 -left-4 w-[30px] h-[30px] border-b-[6px] border-l-[6px] border-[#ff00ff] z-10" />
 
@@ -241,7 +231,6 @@ const NewsMain: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom List */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {bottomGridItems.map((item) => (
             <div key={item.id} className="cursor-pointer flex flex-col group">
@@ -267,15 +256,6 @@ const NewsMain: React.FC = () => {
             </div>
           ))}
         </div>
-      </div>
-
-      {/* Floating Buttons */}
-      <div className="fixed bottom-6 right-24 bg-[#7B2FF7] text-white px-5 py-3 rounded-full text-[13px] font-bold z-[999] cursor-pointer hidden lg:flex items-center gap-2 shadow-lg">
-        Գրեք մեզ, մենք օնլայն ենք ! 🌿
-      </div>
-
-      <div className="fixed bottom-6 right-6 w-[52px] h-[52px] rounded-full bg-[#d4c5f9] flex items-center justify-center z-[999] cursor-pointer text-[22px] shadow-md">
-        📞
       </div>
     </div>
   );

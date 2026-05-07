@@ -50,7 +50,6 @@ const GlobalHeader: React.FC = () => {
     { title: "Կարևոր տեղեկատվություն", link: "/individuals/important-info" },
   ];
 
-  // Նոր Career SubNav-ը
   const careerSubNav = [
     { title: "Մշակույթ", link: "/career" },
     { title: "Առավելություններ", link: "/career/benefits" },
@@ -127,13 +126,8 @@ const GlobalHeader: React.FC = () => {
     location.pathname.startsWith("/individuals") ||
     mainSubNav.some((opt) => location.pathname === opt.link);
 
-  // Ստուգում ենք՝ արդյոք career էջում ենք
   const isCareerPath = location.pathname.startsWith("/career");
-
-  // Եթե career կամ individuals էջում ենք, ցույց տալ sub-header-ը
   const showSubHeader = !isHomePage && (isIndividualsPath || isCareerPath);
-
-  // Որոշում ենք, թե որ զանգվածն օգտագործել որպես ցուցակ
   const activeSubNav = isCareerPath ? careerSubNav : subNavDetails;
 
   return (
@@ -264,7 +258,9 @@ const GlobalHeader: React.FC = () => {
       <div
         className={`transition-all duration-300 ${
           isScrolled
-            ? "h-[60px] md:h-[70px]"
+            ? showSubHeader
+              ? "h-[110px] md:h-[120px]"
+              : "h-[60px] md:h-[70px]"
             : showSubHeader
               ? "h-[155px] md:h-[185px]"
               : "h-[105px] md:h-[135px]"
@@ -421,10 +417,9 @@ const GlobalHeader: React.FC = () => {
           </div>
         </div>
 
-        {!isScrolled && showSubHeader && (
+        {showSubHeader && (
           <div className="w-full bg-[#6b21ff] h-[50px] flex items-center px-4 md:px-[30px] overflow-x-auto no-scrollbar">
             <div className="flex items-center gap-4 md:gap-8 h-full min-w-max">
-              {/* Օգտագործում ենք դինամիկ զանգվածը՝ activeSubNav */}
               {activeSubNav.map((item, index) => {
                 const isActive = location.pathname === item.link;
                 return (

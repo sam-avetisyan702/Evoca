@@ -1,9 +1,9 @@
 import React from "react";
-import CareerMain from "../components/CareerMain";
+import { Outlet } from "react-router-dom";
 const Career: React.FC = () => {
   return (
     <div>
-      <CareerMain />
+      <Outlet />
     </div>
   );
 };

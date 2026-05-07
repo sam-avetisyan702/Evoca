@@ -12,6 +12,7 @@ import Business from "./pages/Business";
 import AboutUs from "./pages/AboutUs";
 import News from "./pages/News";
 import Blog from "./pages/Blog";
+import Career from "./pages/Career";
 const App: React.FC = () => {
   return (
     <Router>
@@ -29,6 +30,7 @@ const App: React.FC = () => {
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/news" element={<News />} />
         <Route path="/blog" element={<Blog />} />
+        <Route path="/career" element={<Career />} />
       </Routes>
 
       <GlobalFooter />

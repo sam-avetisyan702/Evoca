@@ -50,6 +50,17 @@ const GlobalHeader: React.FC = () => {
     { title: "Կարևոր տեղեկատվություն", link: "/individuals/important-info" },
   ];
 
+  // Նոր Career SubNav-ը
+  const careerSubNav = [
+    { title: "Մշակույթ", link: "/career" },
+    { title: "Առավելություններ", link: "/career/benefits" },
+    { title: "Հաճախ տրվող հարցեր", link: "/career/faq" },
+    {
+      title: "Ինչպե՞ս ընդունվել աշխատանքի Evocabank-ում",
+      link: "/career/how-to-apply",
+    },
+  ];
+
   const megaMenuData = [
     {
       title: "Վարկեր",
@@ -116,7 +127,14 @@ const GlobalHeader: React.FC = () => {
     location.pathname.startsWith("/individuals") ||
     mainSubNav.some((opt) => location.pathname === opt.link);
 
-  const showSubHeader = !isHomePage && isIndividualsPath;
+  // Ստուգում ենք՝ արդյոք career էջում ենք
+  const isCareerPath = location.pathname.startsWith("/career");
+
+  // Եթե career կամ individuals էջում ենք, ցույց տալ sub-header-ը
+  const showSubHeader = !isHomePage && (isIndividualsPath || isCareerPath);
+
+  // Որոշում ենք, թե որ զանգվածն օգտագործել որպես ցուցակ
+  const activeSubNav = isCareerPath ? careerSubNav : subNavDetails;
 
   return (
     <>
@@ -255,11 +273,7 @@ const GlobalHeader: React.FC = () => {
 
       <header className="w-full bg-white fixed top-0 left-0 z-[100] shadow-sm transition-all duration-300">
         <div
-          className={`flex justify-between items-center px-4 md:px-[30px] border-b border-gray-100 transition-all duration-300 ease-in-out ${
-            isScrolled
-              ? "h-0 opacity-0 invisible overflow-hidden"
-              : "h-[45px] opacity-100 visible"
-          }`}
+          className={`flex justify-between items-center px-4 md:px-[30px] border-b border-gray-100 transition-all duration-300 ease-in-out ${isScrolled ? "h-0 opacity-0 invisible overflow-hidden" : "h-[45px] opacity-100 visible"}`}
         >
           <div className="hidden md:flex items-center gap-4 h-full">
             {topnav &&
@@ -271,10 +285,7 @@ const GlobalHeader: React.FC = () => {
                   <Link
                     key={index}
                     to={item.link}
-                    className={`font-bold transition-all h-full flex items-center border-b-2 text-[12px] md:text-[13px] whitespace-nowrap
-                    ${index > 4 ? "hidden xl:flex" : ""}
-                    ${index > 2 ? "hidden min-[1165px]:flex" : ""}
-                    ${isActive ? "border-[#8b5cf6] text-[#8b5cf6]" : "border-transparent text-black hover:text-[#8b5cf6]"}`}
+                    className={`font-bold transition-all h-full flex items-center border-b-2 text-[12px] md:text-[13px] whitespace-nowrap ${index > 4 ? "hidden xl:flex" : ""} ${index > 2 ? "hidden min-[1165px]:flex" : ""} ${isActive ? "border-[#8b5cf6] text-[#8b5cf6]" : "border-transparent text-black hover:text-[#8b5cf6]"}`}
                   >
                     {item.title}
                   </Link>
@@ -413,7 +424,8 @@ const GlobalHeader: React.FC = () => {
         {!isScrolled && showSubHeader && (
           <div className="w-full bg-[#6b21ff] h-[50px] flex items-center px-4 md:px-[30px] overflow-x-auto no-scrollbar">
             <div className="flex items-center gap-4 md:gap-8 h-full min-w-max">
-              {subNavDetails.map((item, index) => {
+              {/* Օգտագործում ենք դինամիկ զանգվածը՝ activeSubNav */}
+              {activeSubNav.map((item, index) => {
                 const isActive = location.pathname === item.link;
                 return (
                   <Link

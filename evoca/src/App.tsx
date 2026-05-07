@@ -17,6 +17,7 @@ import Benefits from "./pages/Benefits";
 import CareerMain from "./components/CareerMain";
 import FAQ from "./pages/Faq";
 import HowToApply from "./pages/HowToApply";
+import SmeLoans from "./pages/SmeLoans";
 
 const App: React.FC = () => {
   return (
@@ -43,6 +44,7 @@ const App: React.FC = () => {
           <Route path="faq" element={<FAQ />} />
           <Route path="how-to-apply" element={<HowToApply />} />
         </Route>
+        <Route path="/sme-loans" element={<SmeLoans />} />
       </Routes>
 
       <GlobalFooter />

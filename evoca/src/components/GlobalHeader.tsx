@@ -383,11 +383,7 @@ const GlobalHeader: React.FC = () => {
                 <img
                   src={isScrolled ? "/second-logo.png" : "/logo.png"}
                   alt="Logo"
-                  className={`transition-all duration-300 w-auto${
-                    isScrolled
-                      ? "h-[35px] md:h-[42px] scale-110"
-                      : "h-[45px] md:h-[55px] scale-110"
-                  })}`}
+                  className={`transition-all duration-300 w-auto ${isScrolled ? "h-[22px] md:h-[28px]" : "h-[46px] md:h-[38px]"}`}
                 />
               </Link>
               <nav className="hidden md:flex items-center gap-4 lg:gap-6">

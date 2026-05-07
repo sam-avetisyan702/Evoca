@@ -11,6 +11,7 @@ import PaymentGrid from "./pages/PaymentGrid";
 import Business from "./pages/Business";
 import AboutUs from "./pages/AboutUs";
 import News from "./pages/News";
+import Blog from "./pages/Blog";
 const App: React.FC = () => {
   return (
     <Router>
@@ -27,6 +28,7 @@ const App: React.FC = () => {
         <Route path="/instant-payments" element={<PaymentGrid />} />
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/news" element={<News />} />
+        <Route path="/blog" element={<Blog />} />
       </Routes>
 
       <GlobalFooter />

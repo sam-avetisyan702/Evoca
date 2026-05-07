@@ -15,6 +15,7 @@ import Blog from "./pages/Blog";
 import Career from "./pages/Career";
 import Benefits from "./pages/Benefits";
 import CareerMain from "./components/CareerMain";
+import FAQ from "./pages/Faq";
 
 const App: React.FC = () => {
   return (
@@ -38,6 +39,7 @@ const App: React.FC = () => {
         <Route path="/career" element={<Career />}>
           <Route index element={<CareerMain />} />
           <Route path="benefits" element={<Benefits />} />
+          <Route path="faq" element={<FAQ />} />
         </Route>
       </Routes>
 

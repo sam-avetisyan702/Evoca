@@ -22,6 +22,7 @@ import VisaInfinite from "./pages/VisaInfinite";
 import VisaInfiniteMain from "./components/VisaInfiniteMain";
 import Service from "./pages/Service";
 import Social from "./pages/Social";
+import McGold from "./pages/McGold";
 const App: React.FC = () => {
   return (
     <Router>
@@ -49,6 +50,7 @@ const App: React.FC = () => {
           <Route path="how-to-apply" element={<HowToApply />} />
         </Route>
         <Route path="/sme-loans" element={<SmeLoans />} />
+        <Route path="/mc-gold" element={<McGold />} />
         <Route path="/visa-infinite" element={<VisaInfinite />}>
           <Route index element={<VisaInfiniteMain />} />
           <Route path="service" element={<Service />} />

@@ -27,7 +27,9 @@ export const CardsSlider: React.FC = () => {
   return (
     <section className="py-16 w-full">
       <div className="container mx-auto px-4 md:px-[30px]">
-        <h2 className="text-[24px] font-bold mb-10 text-[#1a1a1a]">Այլ քարտեր</h2>
+        <h2 className="text-[24px] font-bold mb-10 text-[#1a1a1a]">
+          Այլ քարտեր
+        </h2>
         <Swiper
           modules={[Navigation, Pagination, Autoplay]}
           spaceBetween={25}
@@ -62,11 +64,8 @@ export const CardsSlider: React.FC = () => {
   );
 };
 
-
-
 const VisaInfiniteMain: React.FC = () => {
-    const { data: visaTextsData, loading: textsLoading } = useGetDB("visatexts");
-
+  const { data: visaTextsData, loading: textsLoading } = useGetDB("visatexts");
 
   const visaTexts = visaTextsData
     ? Array.isArray(visaTextsData)
@@ -225,7 +224,7 @@ const VisaInfiniteMain: React.FC = () => {
         </div>
       </section>
 
-    <CardsSlider />
+      <CardsSlider />
       <MobileBankingSection />
     </div>
   );

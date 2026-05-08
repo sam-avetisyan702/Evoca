@@ -594,7 +594,7 @@ export const MobileBankingSection: React.FC = () => {
           <div className="relative z-10 w-full max-w-[600px]">
             <img src="/laptop.png" alt="Laptop" className="w-full h-auto" />
           </div>
-          <div className="relative -right-4 bottom-0 z-20 w-[140px] md:w-[220px]">
+          <div className="absolute right-0 bottom-0 z-20 w-[140px] md:w-[220px]">
             <img
               src="/phone.png"
               alt="Phone"

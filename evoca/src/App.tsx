@@ -19,6 +19,9 @@ import FAQ from "./pages/Faq";
 import HowToApply from "./pages/HowToApply";
 import SmeLoans from "./pages/SmeLoans";
 import VisaInfinite from "./pages/VisaInfinite";
+import VisaInfiniteMain from "./components/VisaInfiniteMain";
+import Service from "./pages/Service";
+
 const App: React.FC = () => {
   return (
     <Router>
@@ -26,6 +29,7 @@ const App: React.FC = () => {
 
       <Routes>
         <Route path="/" element={<Home />} />
+
         <Route path="/individuals" element={<Individuals />}>
           <Route index element={<IndividualsMain />} />
           <Route path="credit-score" element={<CreditScorePage />} />
@@ -45,9 +49,11 @@ const App: React.FC = () => {
           <Route path="how-to-apply" element={<HowToApply />} />
         </Route>
         <Route path="/sme-loans" element={<SmeLoans />} />
-        <Route path="/visa-infinite" element={<VisaInfinite />} />
+        <Route path="/visa-infinite" element={<VisaInfinite />}>
+          <Route index element={<VisaInfiniteMain />} />
+          <Route path="service" element={<Service />} />
+        </Route>
       </Routes>
-
       <GlobalFooter />
     </Router>
   );

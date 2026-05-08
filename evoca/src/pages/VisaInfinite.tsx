@@ -1,9 +1,9 @@
 import React from "react";
-import VisaInfiniteMain from "../components/VisaInfiniteMain";
+import { Outlet } from "react-router-dom";
 const VisaInfinite: React.FC = () => {
   return (
     <div>
-      <VisaInfiniteMain />  
+      <Outlet />
     </div>
   );
 };

@@ -1,17 +1,17 @@
 import React from "react";
-
+import { MobileBankingSection } from "./HomeMain";
 const SocialMain: React.FC = () => {
   return (
     <div className="social-main w-full font-sans pb-20">
       <div className="max-w-[1400px] mx-auto px-4 md:px-10 pt-10">
-        <div className="bg-[#f2f0f9] rounded-[60px] overflow-hidden flex flex-col md:flex-row items-center min-h-[500px]">
-          <div className="flex-1 p-10 md:p-16">
-            <h1 className="text-[35px] md:text-[50px] font-black text-[#1a1a1a] leading-tight mb-8">
+        <div className="bg-[#f2f0f9] rounded-[40px] md:rounded-[60px] overflow-hidden flex flex-col lg:flex-row items-center min-h-[500px]">
+          <div className="flex-1 p-8 md:p-12 lg:p-16">
+            <h1 className="text-[28px] sm:text-[35px] md:text-[45px] lg:text-[50px] font-black text-[#1a1a1a] leading-tight mb-8">
               Սոցիալական <br />
               ապահովության <br />
               վճարային քարտեր
             </h1>
-            <div className="space-y-4 text-[15px] text-[#444] leading-relaxed max-w-[500px]">
+            <div className="space-y-4 text-[14px] md:text-[15px] text-[#444] leading-relaxed max-w-[500px]">
               <p>
                 Կենսաթոշակառուներին առաջարկում ենք ARCA կենսաթոշակային վճարային
                 քարտեր՝ միայն կենսաթոշակների գումարների սպասարկման նպատակով:
@@ -23,14 +23,15 @@ const SocialMain: React.FC = () => {
               </p>
             </div>
           </div>
-          <div className="flex-1 h-full self-stretch">
+          <div className="flex-1 w-full lg:h-full self-stretch">
             <img
               src="/780x585.jpg"
               alt="Hero"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover aspect-video lg:aspect-auto"
             />
           </div>
         </div>
+
         <div className="mt-16 px-6 max-w-[1000px] mx-auto">
           <div className="space-y-6 text-[15px] text-[#333] leading-[1.8]">
             <p>
@@ -57,8 +58,9 @@ const SocialMain: React.FC = () => {
               ապահովության այլ ծրագրերով նախատեսված դրամական վճարների գումարը:
             </p>
           </div>
+
           <div className="mt-16">
-            <h2 className="text-[28px] font-black text-[#1a1a1a] mb-4">
+            <h2 className="text-[24px] md:text-[28px] font-black text-[#1a1a1a] mb-4">
               Վճարային քարտերով կատարվող գործառնություններ
             </h2>
             <h4 className="text-[#6b21ff] font-bold mb-6">
@@ -89,8 +91,9 @@ const SocialMain: React.FC = () => {
               իրականացնելիս կարող եք օգտվել 3D Secure ծառայությունից:
             </p>
           </div>
+
           <div className="mt-16">
-            <h2 className="text-[28px] font-black text-[#1a1a1a] mb-4">
+            <h2 className="text-[24px] md:text-[28px] font-black text-[#1a1a1a] mb-4">
               Օգտակար տեղեկատվություն
             </h2>
             <h4 className="text-[#6b21ff] font-bold mb-6">
@@ -112,8 +115,9 @@ const SocialMain: React.FC = () => {
               ))}
             </ul>
           </div>
+
           <div className="mt-16">
-            <h2 className="text-[28px] font-black text-[#1a1a1a] mb-6">
+            <h2 className="text-[24px] md:text-[28px] font-black text-[#1a1a1a] mb-6">
               Զգուշացում
             </h2>
             <ul className="space-y-5">
@@ -133,8 +137,9 @@ const SocialMain: React.FC = () => {
               ))}
             </ul>
           </div>
+
           <div className="mt-16">
-            <h2 className="text-[28px] font-black text-[#1a1a1a] mb-8">
+            <h2 className="text-[24px] md:text-[28px] font-black text-[#1a1a1a] mb-8">
               Փաստաթղթեր
             </h2>
             <div className="space-y-4">
@@ -163,6 +168,9 @@ const SocialMain: React.FC = () => {
             </div>
           </div>
         </div>
+      </div>
+      <div className="mt-[100px]">
+        <MobileBankingSection />
       </div>
     </div>
   );

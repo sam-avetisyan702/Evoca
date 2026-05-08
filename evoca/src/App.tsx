@@ -18,7 +18,7 @@ import CareerMain from "./components/CareerMain";
 import FAQ from "./pages/Faq";
 import HowToApply from "./pages/HowToApply";
 import SmeLoans from "./pages/SmeLoans";
-
+import VisaInfinite from "./pages/VisaInfinite";
 const App: React.FC = () => {
   return (
     <Router>
@@ -45,6 +45,7 @@ const App: React.FC = () => {
           <Route path="how-to-apply" element={<HowToApply />} />
         </Route>
         <Route path="/sme-loans" element={<SmeLoans />} />
+        <Route path="/visa-infinite" element={<VisaInfinite />} />
       </Routes>
 
       <GlobalFooter />

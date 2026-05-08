@@ -19,6 +19,19 @@ const GlobalHeader: React.FC = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const visabar = [
+    { title: "Քարտեր", link: "/visa-infinite" },
+    {
+      title: "Քարտերի տրամադրում և սպասարկում",
+      link: "/visa-infinite/service",
+    },
+    {
+      title: "Սոցիալական ապահովության վճարային քարտեր",
+      link: "/visa-infinite/social",
+    },
+    { title: "Evoca Benefits", link: "/visa-infinite/evoca-benefits" },
+  ];
+
   const dropdownOptions = [
     { title: "ՓՄՁ վարկավորում", link: "/sme-loans" },
     { title: "Visa Infinite", link: "/visa-infinite" },
@@ -32,32 +45,6 @@ const GlobalHeader: React.FC = () => {
     { title: "+374 99 605555", link: "tel:+37499605555" },
     { title: "8444", link: "tel:8444" },
     { title: "Պատվիրել զանգ", link: "/callback" },
-  ];
-
-  const mainSubNav = [
-    { title: "Վարկեր", link: "/individuals" },
-    { title: "Քարտեր", link: "/cards" },
-    { title: "Ավանդներ", link: "/deposits" },
-    { title: "Հաշիվներ", link: "/accounts" },
-    { title: "Փոխանցումներ", link: "/transfers" },
-    { title: "Արժեթղթեր", link: "/securities" },
-    { title: "EvocaSALARY", link: "/evoca-salary" },
-  ];
-
-  const subNavDetails = [
-    { title: "Վարկեր", link: "/individuals" },
-    { title: "Վարկային պատմություն և սքոր", link: "/individuals/credit-score" },
-    { title: "Կարևոր տեղեկատվություն", link: "/individuals/important-info" },
-  ];
-
-  const careerSubNav = [
-    { title: "Մշակույթ", link: "/career" },
-    { title: "Առավելություններ", link: "/career/benefits" },
-    { title: "Հաճախ տրվող հարցեր", link: "/career/faq" },
-    {
-      title: "Ինչպե՞ս ընդունվել աշխատանքի Evocabank-ում",
-      link: "/career/how-to-apply",
-    },
   ];
 
   const megaMenuData = [
@@ -121,14 +108,48 @@ const GlobalHeader: React.FC = () => {
     },
   ];
 
+  const mainSubNav = [
+    { title: "Վարկեր", link: "/individuals" },
+    { title: "Քարտեր", link: "/cards" },
+    { title: "Ավանդներ", link: "/deposits" },
+    { title: "Հաշիվներ", link: "/accounts" },
+    { title: "Փոխանցումներ", link: "/transfers" },
+    { title: "Արժեթղթեր", link: "/securities" },
+    { title: "EvocaSALARY", link: "/evoca-salary" },
+  ];
+
+  const subNavDetails = [
+    { title: "Վարկեր", link: "/individuals" },
+    { title: "Վարկային պատմություն և սքոր", link: "/individuals/credit-score" },
+    { title: "Կարևոր տեղեկատվություն", link: "/individuals/important-info" },
+  ];
+
+  const careerSubNav = [
+    { title: "Մշակույթ", link: "/career" },
+    { title: "Առավելություններ", link: "/career/benefits" },
+    { title: "Հաճախ տրվող հարցեր", link: "/career/faq" },
+    {
+      title: "Ինչպե՞ս ընդունվել աշխատանքի Evocabank-ում",
+      link: "/career/how-to-apply",
+    },
+  ];
+
   const isHomePage = location.pathname === "/";
   const isIndividualsPath =
     location.pathname.startsWith("/individuals") ||
     mainSubNav.some((opt) => location.pathname === opt.link);
 
   const isCareerPath = location.pathname.startsWith("/career");
-  const showSubHeader = !isHomePage && (isIndividualsPath || isCareerPath);
-  const activeSubNav = isCareerPath ? careerSubNav : subNavDetails;
+  const isVisaInfinitePath = location.pathname.startsWith("/visa-infinite");
+
+  const showSubHeader =
+    !isHomePage && (isIndividualsPath || isCareerPath || isVisaInfinitePath);
+
+  const activeSubNav = isVisaInfinitePath
+    ? visabar
+    : isCareerPath
+      ? careerSubNav
+      : subNavDetails;
 
   return (
     <>
@@ -426,7 +447,7 @@ const GlobalHeader: React.FC = () => {
                   <Link
                     key={index}
                     to={item.link}
-                    className={`text-white text-[12px] md:text-[14px] font-bold transition-all hover:opacity-80 h-full flex items-center whitespace-nowrap px-4 md:px-6 ${isActive ? "bg-[#4c15b8]" : ""}`}
+                    className={`text-white text-[12px] md:text-[14px] font-bold transition-all hover:opacity-80 h-full flex items-center whitespace-nowrap px-4 md:px-6 ${isActive ? "bg-[#4c15b8] border-b-2 border-white" : ""}`}
                   >
                     {item.title}
                   </Link>

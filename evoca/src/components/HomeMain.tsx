@@ -588,7 +588,7 @@ export const RegistrationSection: React.FC = () => {
 
 export const MobileBankingSection: React.FC = () => {
   return (
-    <section className="w-full bg-[#5d16d1] py-24 px-6 relative overflow-hidden">
+    <section className="w-full bg-[#5d16d1] py-24 px-6 relative overflow-hidden rounded-tl-[200px]">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center relative z-10">
         <div className="relative flex justify-center items-center">
           <div className="relative z-10 w-full max-w-[600px]">

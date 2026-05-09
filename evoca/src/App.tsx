@@ -25,6 +25,8 @@ import Social from "./pages/Social";
 import McGold from "./pages/McGold";
 import McGoldMain from "./components/McGoldMain";
 import McService from "./pages/McService";
+import McSocial from "./pages/McSocial";
+import GlobalChat from "./components/GlobalChat";
 
 const App: React.FC = () => {
   return (
@@ -63,9 +65,11 @@ const App: React.FC = () => {
         <Route path="/mc-gold" element={<McGold />}>
           <Route index element={<McGoldMain />} />
           <Route path="service" element={<McService />} />
+          <Route path="social" element={<McSocial />} />
         </Route>
       </Routes>
 
+      <GlobalChat />
       <GlobalFooter />
     </Router>
   );

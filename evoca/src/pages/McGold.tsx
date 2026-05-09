@@ -1,10 +1,9 @@
 import React from "react";
-import McGoldMain from "../components/McGoldMain";
-
+import { Outlet } from "react-router-dom";
 const McGold: React.FC = () => {
   return (
-    <div className="flex flex-col items-center justify-center h-screen">
-      <McGoldMain />
+    <div className="">
+      <Outlet />
     </div>
   );
 };

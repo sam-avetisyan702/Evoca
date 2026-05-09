@@ -110,6 +110,7 @@ const McGoldMain: React.FC = () => {
           </h2>
         </div>
       </section>
+
       <CardsSlider />
       <MobileBankingSection />
     </div>

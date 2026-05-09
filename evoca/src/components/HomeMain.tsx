@@ -585,54 +585,72 @@ export const RegistrationSection: React.FC = () => {
     </section>
   );
 };
-
 export const MobileBankingSection: React.FC = () => {
   return (
-    <section className="w-full bg-[#5d16d1] py-24 px-6 relative overflow-hidden rounded-tl-[200px]">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center relative z-10">
-        <div className="relative flex justify-center items-center">
-          <div className="relative z-10 w-full max-w-[600px]">
-            <img src="/laptop.png" alt="Laptop" className="w-full h-auto" />
+    <section className="w-full bg-[#5d16d1] py-16 sm:py-20 lg:py-24 px-4 sm:px-6 overflow-hidden">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-10 items-center">
+        <div className="relative flex justify-center items-center w-full min-w-0">
+          <div className="relative z-10 w-full max-w-[620px]">
+            <img
+              src="/laptop.png"
+              alt="Laptop"
+              className="w-full h-auto object-contain"
+            />
           </div>
-          <div className="absolute right-0 bottom-0 z-20 w-[140px] md:w-[220px]">
+
+          <div className="z-20 w-[80px] sm:w-[110px] md:w-[130px] lg:w-[150px]">
             <img
               src="/phone.png"
               alt="Phone"
-              className="w-full h-auto drop-shadow-2xl"
+              className="w-full h-auto object-contain drop-shadow-2xl transition-transform"
             />
           </div>
         </div>
 
-        <div className="text-white space-y-8">
-          <h2 className="text-5xl lg:text-7xl font-black leading-tight text-center lg:text-left">
+        <div className="text-white w-full min-w-0">
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-black leading-[1.1] text-center lg:text-left break-words">
             Օնլայն և մոբայլ բանկինգ
           </h2>
-          <p className="text-lg opacity-90 leading-relaxed font-medium max-w-xl mx-auto lg:mx-0 text-center lg:text-left">
+
+          <p className="text-base sm:text-lg opacity-90 leading-relaxed font-medium max-w-xl mt-6 sm:mt-8 text-center lg:text-left break-words">
             Evocabank-ը արագ, պարզ և նորարար ծառայություններ մատուցող բանկ է,
             որն առանձնանում է տեղեկատվական նորագույն տեխնոլոգիաների ակտիվ
             կիրառմամբ:
           </p>
-          <div className="flex justify-center lg:justify-start">
-            <button className="px-12 py-5 bg-white text-[#5d16d1] rounded-full font-black text-xl hover:cursor-pointer">
+
+          <div className="flex justify-center lg:justify-start mt-8">
+            <button className="px-8 sm:px-12 py-4 sm:py-5 bg-white text-[#5d16d1] rounded-full font-black text-base sm:text-xl transition-transform hover:scale-105 cursor-pointer shadow-lg">
               Դառնալ հաճախորդ
             </button>
           </div>
-          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-8 pt-6">
-            <div className="bg-white p-2 rounded-2xl">
-              <img src="/bankqr.png" className="w-24 h-24" alt="QR" />
+
+          <div className="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-6 sm:gap-8 pt-10">
+            <div className="bg-white p-2 rounded-2xl shrink-0 shadow-md">
+              <img
+                src="/bankqr.png"
+                className="w-20 h-20 sm:w-24 sm:h-24 object-cover"
+                alt="QR"
+              />
             </div>
+
             <div className="space-y-4">
-              <p className="text-sm font-bold opacity-70 uppercase text-center sm:text-left">
+              <p className="text-sm font-bold opacity-70 uppercase text-center sm:text-left tracking-wider">
                 Ներբեռնել հավելվածը
               </p>
-              <div className="flex gap-4">
-                <a href="#">
-                  <img src="/app-store.png" className="h-15" alt="App Store" />
+
+              <div className="flex items-center justify-center sm:justify-start gap-4 flex-wrap">
+                <a href="#" className="hover:opacity-80 transition-opacity">
+                  <img
+                    src="/app-store.png"
+                    className="h-10 sm:h-12 object-contain"
+                    alt="App Store"
+                  />
                 </a>
-                <a href="#">
+
+                <a href="#" className="hover:opacity-80 transition-opacity">
                   <img
                     src="/play-market.png"
-                    className="h-10 mt-[10px] border-1 border-gray-400 rounded-lg"
+                    className="h-10 sm:h-12 object-contain border border-white/20 rounded-lg"
                     alt="Google Play"
                   />
                 </a>
@@ -644,7 +662,6 @@ export const MobileBankingSection: React.FC = () => {
     </section>
   );
 };
-
 export const PartnersImageSection: React.FC = () => {
   const { data: sponsers, loading } = useGetDB("sponsers");
 

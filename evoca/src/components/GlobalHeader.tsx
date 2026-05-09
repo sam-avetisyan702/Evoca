@@ -32,6 +32,20 @@ const GlobalHeader: React.FC = () => {
     { title: "Evoca Benefits", link: "/visa-infinite/evoca-benefits" },
   ];
 
+  // Նոր մենյու Mastercard Gold էջի համար
+  const mcGoldBar = [
+    { title: "Քարտեր", link: "/mc-gold" },
+    {
+      title: "Քարտերի տրամադրում և սպասարկում",
+      link: "/mc-gold/service",
+    },
+    {
+      title: "Սոցիալական ապահովության վճարային քարտեր",
+      link: "/mc-gold/social",
+    },
+    { title: "Evoca Benefits", link: "/mc-gold/evoca-benefits" },
+  ];
+
   const dropdownOptions = [
     { title: "ՓՄՁ վարկավորում", link: "/sme-loans" },
     { title: "Visa Infinite", link: "/visa-infinite" },
@@ -141,15 +155,21 @@ const GlobalHeader: React.FC = () => {
 
   const isCareerPath = location.pathname.startsWith("/career");
   const isVisaInfinitePath = location.pathname.startsWith("/visa-infinite");
+  const isMcGoldPath = location.pathname.startsWith("/mc-gold");
 
+  // Ավելացվել է isMcGoldPath-ը այստեղ
   const showSubHeader =
-    !isHomePage && (isIndividualsPath || isCareerPath || isVisaInfinitePath);
+    !isHomePage &&
+    (isIndividualsPath || isCareerPath || isVisaInfinitePath || isMcGoldPath);
 
+  // Ընտրում ենք ակտիվ սաբ-նավիգացիան ըստ էջի
   const activeSubNav = isVisaInfinitePath
     ? visabar
-    : isCareerPath
-      ? careerSubNav
-      : subNavDetails;
+    : isMcGoldPath
+      ? mcGoldBar
+      : isCareerPath
+        ? careerSubNav
+        : subNavDetails;
 
   return (
     <>
@@ -164,7 +184,7 @@ const GlobalHeader: React.FC = () => {
         leaveTo="opacity-0"
       >
         <div className="fixed inset-0 z-[200] flex overflow-hidden">
-          <div className="w-[30%] bg-[#1a1a1a] text-white p-10 flex flex-col relative max-[1024px]:w-full bg-[#6b21ff] min-[1024px]:bg-[#1a1a1a]">
+          <div className="w-[30%] text-white p-10 flex flex-col relative max-[1024px]:w-full bg-[#6b21ff] min-[1024px]:bg-[#1a1a1a]">
             <div className="relative z-10">
               <nav className="flex flex-col gap-6 text-[20px] font-bold">
                 <Link
@@ -259,18 +279,6 @@ const GlobalHeader: React.FC = () => {
                   </div>
                 </div>
               ))}
-              <div className="col-span-2 grid grid-cols-2 gap-x-20">
-                <div>
-                  <h3 className="text-[24px] font-black mb-6">EvocaSALARY</h3>
-                  <h3 className="text-[24px] font-black">
-                    Wilco Wealth Management
-                  </h3>
-                </div>
-                <div>
-                  <h3 className="text-[24px] font-black mb-6">EvocaTOUCH</h3>
-                  <h3 className="text-[24px] font-black">Evoca codes</h3>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -294,20 +302,15 @@ const GlobalHeader: React.FC = () => {
         >
           <div className="hidden md:flex items-center gap-4 h-full">
             {topnav &&
-              Object.values(topnav).map((item: any, index: number) => {
-                const isActive =
-                  location.pathname === item.link ||
-                  (isHomePage && index === 0);
-                return (
-                  <Link
-                    key={index}
-                    to={item.link}
-                    className={`font-bold transition-all h-full flex items-center border-b-2 text-[12px] md:text-[13px] whitespace-nowrap ${index > 4 ? "hidden xl:flex" : ""} ${index > 2 ? "hidden min-[1165px]:flex" : ""} ${isActive ? "border-[#8b5cf6] text-[#8b5cf6]" : "border-transparent text-black hover:text-[#8b5cf6]"}`}
-                  >
-                    {item.title}
-                  </Link>
-                );
-              })}
+              Object.values(topnav).map((item: any, index: number) => (
+                <Link
+                  key={index}
+                  to={item.link}
+                  className={`font-bold transition-all h-full flex items-center border-b-2 text-[12px] md:text-[13px] whitespace-nowrap ${location.pathname === item.link || (isHomePage && index === 0) ? "border-[#8b5cf6] text-[#8b5cf6]" : "border-transparent text-black hover:text-[#8b5cf6]"}`}
+                >
+                  {item.title}
+                </Link>
+              ))}
           </div>
 
           <div className="flex items-center justify-end w-full md:w-auto gap-4 md:gap-6">
@@ -420,39 +423,34 @@ const GlobalHeader: React.FC = () => {
                     <Link
                       key={index}
                       to={item.link}
-                      className={`font-bold transition-all hover:text-[#8b5cf6] whitespace-nowrap text-[14px] lg:text-[15px] ${location.pathname.startsWith(item.link) ? "text-[#8b5cf6]" : "text-[#1a1a1a]"} ${index > 4 ? "hidden min-[1165px]:block" : ""}`}
+                      className={`font-bold transition-all hover:text-[#8b5cf6] whitespace-nowrap text-[14px] lg:text-[15px] ${location.pathname.startsWith(item.link) ? "text-[#8b5cf6]" : "text-[#1a1a1a]"}`}
                     >
                       {item.title}
                     </Link>
                   ))}
               </nav>
             </div>
-            <div className="flex items-center">
-              <Link
-                to="/online-banking"
-                className={`bg-[#6b21ff] text-white rounded-full font-bold transition-all shadow-md active:scale-95 whitespace-nowrap flex items-center justify-center ${isScrolled ? "px-4 py-1.5 text-[11px] md:text-[13px]" : "px-5 md:px-8 py-2 md:py-3 text-[12px] md:text-[15px]"}`}
-              >
-                EvocaONLINE
-              </Link>
-            </div>
+            <Link
+              to="/online-banking"
+              className={`bg-[#6b21ff] text-white rounded-full font-bold transition-all shadow-md active:scale-95 flex items-center justify-center ${isScrolled ? "px-4 py-1.5 text-[11px] md:text-[13px]" : "px-5 md:px-8 py-2 md:py-3 text-[12px] md:text-[15px]"}`}
+            >
+              EvocaONLINE
+            </Link>
           </div>
         </div>
 
         {showSubHeader && (
           <div className="w-full bg-[#6b21ff] h-[50px] flex items-center px-4 md:px-[30px] overflow-x-auto no-scrollbar">
             <div className="flex items-center gap-4 md:gap-8 h-full min-w-max">
-              {activeSubNav.map((item, index) => {
-                const isActive = location.pathname === item.link;
-                return (
-                  <Link
-                    key={index}
-                    to={item.link}
-                    className={`text-white text-[12px] md:text-[14px] font-bold transition-all hover:opacity-80 h-full flex items-center whitespace-nowrap px-4 md:px-6 ${isActive ? "bg-[#4c15b8] border-b-2 border-white" : ""}`}
-                  >
-                    {item.title}
-                  </Link>
-                );
-              })}
+              {activeSubNav.map((item, index) => (
+                <Link
+                  key={index}
+                  to={item.link}
+                  className={`text-white text-[12px] md:text-[14px] font-bold transition-all hover:opacity-80 h-full flex items-center whitespace-nowrap px-4 md:px-6 ${location.pathname === item.link ? "bg-[#4c15b8] border-b-2 border-white" : ""}`}
+                >
+                  {item.title}
+                </Link>
+              ))}
             </div>
           </div>
         )}

@@ -20,21 +20,20 @@ const GlobalHeader: React.FC = () => {
   }, []);
 
   const visabar = [
-    { title: "Քարտեր", link: "/visa-infinite" },
+    { title: "Քարտեր", link: "/cards/main" },
     {
       title: "Քարտերի տրամադրում և սպասարկում",
-      link: "/visa-infinite/service",
+      link: "/cards/service",
     },
     {
       title: "Սոցիալական ապահովության վճարային քարտեր",
-      link: "/visa-infinite/social",
+      link: "/cards/social",
     },
-    { title: "Evoca Benefits", link: "/visa-infinite/evoca-benefits" },
+    { title: "Evoca Benefits", link: "/cards/evoca-benefits" },
   ];
 
-  // Նոր մենյու Mastercard Gold էջի համար
   const mcGoldBar = [
-    { title: "Քարտեր", link: "/mc-gold" },
+    { title: "Քարտեր", link: "/mc-gold/main" },
     {
       title: "Քարտերի տրամադրում և սպասարկում",
       link: "/mc-gold/service",
@@ -48,7 +47,7 @@ const GlobalHeader: React.FC = () => {
 
   const dropdownOptions = [
     { title: "ՓՄՁ վարկավորում", link: "/sme-loans" },
-    { title: "Visa Infinite", link: "/visa-infinite" },
+    { title: "Visa Infinite", link: "/cards" },
     { title: "MasterCard Gold", link: "/mc-gold" },
     { title: "Visa Gold", link: "/visa-gold" },
   ];
@@ -82,7 +81,7 @@ const GlobalHeader: React.FC = () => {
           name: "Սոցիալական ապահովության վճարային քարտեր",
           url: "/cards/social",
         },
-        { name: "Evoca Benefits", url: "/benefits" },
+        { name: "Evoca Benefits", url: "/cards/evoca-benefits" },
       ],
     },
     {
@@ -154,16 +153,14 @@ const GlobalHeader: React.FC = () => {
     mainSubNav.some((opt) => location.pathname === opt.link);
 
   const isCareerPath = location.pathname.startsWith("/career");
-  const isVisaInfinitePath = location.pathname.startsWith("/visa-infinite");
+  const isCardsPath = location.pathname.startsWith("/cards");
   const isMcGoldPath = location.pathname.startsWith("/mc-gold");
 
-  // Ավելացվել է isMcGoldPath-ը այստեղ
   const showSubHeader =
     !isHomePage &&
-    (isIndividualsPath || isCareerPath || isVisaInfinitePath || isMcGoldPath);
+    (isIndividualsPath || isCareerPath || isCardsPath || isMcGoldPath);
 
-  // Ընտրում ենք ակտիվ սաբ-նավիգացիան ըստ էջի
-  const activeSubNav = isVisaInfinitePath
+  const activeSubNav = isCardsPath
     ? visabar
     : isMcGoldPath
       ? mcGoldBar

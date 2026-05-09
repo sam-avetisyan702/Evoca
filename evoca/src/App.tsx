@@ -28,7 +28,8 @@ import McService from "./pages/McService";
 import McSocial from "./pages/McSocial";
 import GlobalChat from "./components/GlobalChat";
 import Loans from "./pages/Loans";
-
+import VisaGold from "./pages/VisaGold";
+import VisaGoldMain from "./components/VisaGoldMain";
 const App: React.FC = () => {
   return (
     <Router>
@@ -73,8 +74,14 @@ const App: React.FC = () => {
           <Route path="social" element={<McSocial />} />
           <Route path="evoca-benefits" element={<Benefits />} />
         </Route>
+        <Route path="/visa-gold" element={<VisaGold />}>
+          <Route index element={<VisaGoldMain />} />
+          <Route path="main" element={<Loans />} />
+          <Route path="service" element={<Service />} />
+          <Route path="social" element={<Social />} />
+          <Route path="evoca-benefits" element={<Benefits />} />
+        </Route>
       </Routes>
-
       <GlobalChat />
       <GlobalFooter />
     </Router>

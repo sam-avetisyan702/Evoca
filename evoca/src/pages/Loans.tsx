@@ -96,7 +96,7 @@ const Loans: React.FC = () => {
                   <img
                     src={`/${card.image?.replace(/^\//, "")}`}
                     alt={card.title}
-                    className="w-full h-auto drop-shadow-xl"
+                    className="w-full h-auto drop-shadow-xl max-[1024px]:w-[350px] h-[226px]"
                   />
                 </div>
 

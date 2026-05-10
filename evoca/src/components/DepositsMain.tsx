@@ -26,7 +26,7 @@ const DepositCard: React.FC<DepositCardProps> = ({
       <div
         className={`w-full md:w-[400px] h-[250px] rounded-2xl overflow-hidden shrink-0 flex items-center justify-center ${bgColor}`}
       >
-        <img src={image} alt={title} className="w-full h-full object-cover" />
+        <img src={image} alt={title} className="w-full h-full object-cover max-[1024px]" />
       </div>
 
       <div className="flex flex-col justify-center flex-1">
@@ -91,7 +91,7 @@ const DepositsMain: React.FC = () => {
   const deposits = [
     {
       title: "Դասական ավանդ",
-      image: "image_7572fb.png",
+      image: "415x261 (38).jpg",
       description:
         "Ձեր անհոգ ապագայի համար առաջարկում ենք ավելացնել Ձեր խնայողությունները՝ ներդնելով Դասական ավանդ՝ կայուն և բարձր եկամտաբերությամբ:",
       minAmount: "100,000",
@@ -102,7 +102,7 @@ const DepositsMain: React.FC = () => {
     },
     {
       title: "Մանկական ավանդ",
-      image: "image_7572dc.png",
+      image: "415x261 (39).jpg",
       description:
         "Ձեր երեխայի անհոգ ապագայի համար առաջարկում ենք ներդնել «Մանկական» ավանդ: «Մանկական» ժամկետային ավանդն ընդունում ենք ֆիզիկական անձանցից՝ երեխաների անունով ներդնելու պայմանով:",
       minAmount: "100,000",
@@ -113,7 +113,7 @@ const DepositsMain: React.FC = () => {
     },
     {
       title: "Ավանդ Evoca Online",
-      image: "image_7572fb.png",
+      image: "415x261 (40).jpg",
       description:
         "Ցանկանու՞մ եք ներդնել ավանդ բարձր տոկոսադրույքով, բայց չունե՞ք ժամանակ: Ձևակերպե՛ք EvocaONLINE ավանդ՝ առանց բանկ այցելելու: Իսկ մենք բոլոր փաստաթղթերը կուղարկենք Ձեր էլ. հասցեին:",
       minAmount: "100,000",

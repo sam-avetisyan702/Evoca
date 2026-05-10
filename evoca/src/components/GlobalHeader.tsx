@@ -45,7 +45,6 @@ const GlobalHeader: React.FC = () => {
     { title: "Evoca Benefits", link: "/mc-gold/evoca-benefits" },
   ];
 
-  // Ավելացված է Visa Gold-ի համար
   const visaGoldBar = [
     { title: "Քարտեր", link: "/visa-gold/main" },
     {
@@ -57,6 +56,11 @@ const GlobalHeader: React.FC = () => {
       link: "/visa-gold/social",
     },
     { title: "Evoca Benefits", link: "/visa-gold/evoca-benefits" },
+  ];
+
+  const depositsBar = [
+    { title: "Ավանդներ", link: "/deposits" },
+    { title: "Կարևոր տեղեկատվություն", link: "/deposits/info" },
   ];
 
   const dropdownOptions = [
@@ -169,7 +173,8 @@ const GlobalHeader: React.FC = () => {
   const isCareerPath = location.pathname.startsWith("/career");
   const isCardsPath = location.pathname.startsWith("/cards");
   const isMcGoldPath = location.pathname.startsWith("/mc-gold");
-  const isVisaGoldPath = location.pathname.startsWith("/visa-gold"); // Ավելացված է
+  const isVisaGoldPath = location.pathname.startsWith("/visa-gold");
+  const isDepositsPath = location.pathname.startsWith("/deposits");
 
   const showSubHeader =
     !isHomePage &&
@@ -177,17 +182,20 @@ const GlobalHeader: React.FC = () => {
       isCareerPath ||
       isCardsPath ||
       isMcGoldPath ||
-      isVisaGoldPath); // Թարմացված է
+      isVisaGoldPath ||
+      isDepositsPath);
 
   const activeSubNav = isCardsPath
     ? visabar
     : isMcGoldPath
       ? mcGoldBar
-      : isVisaGoldPath // Ավելացված է
+      : isVisaGoldPath
         ? visaGoldBar
-        : isCareerPath
-          ? careerSubNav
-          : subNavDetails;
+        : isDepositsPath
+          ? depositsBar
+          : isCareerPath
+            ? careerSubNav
+            : subNavDetails;
 
   return (
     <>

@@ -1,9 +1,9 @@
 import React from "react";
-import DepositsMain from "../components/DepositsMain";
+import { Outlet } from "react-router-dom";
 const Deposits: React.FC = () => {
   return (
     <>
-      <DepositsMain />
+      <Outlet/>
     </>
   );
 };

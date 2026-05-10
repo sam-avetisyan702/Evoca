@@ -30,6 +30,9 @@ import GlobalChat from "./components/GlobalChat";
 import Loans from "./pages/Loans";
 import VisaGold from "./pages/VisaGold";
 import VisaGoldMain from "./components/VisaGoldMain";
+import Deposits from "./pages/Deposits";
+import DepositsMain from "./components/DepositsMain";
+import Info from "./pages/Info";
 const App: React.FC = () => {
   return (
     <Router>
@@ -80,6 +83,10 @@ const App: React.FC = () => {
           <Route path="service" element={<Service />} />
           <Route path="social" element={<Social />} />
           <Route path="evoca-benefits" element={<Benefits />} />
+        </Route>
+        <Route path="/deposits" element={<Deposits />}>
+          <Route index element={<DepositsMain />} />
+          <Route path="info" element={<Info />} />
         </Route>
       </Routes>
       <GlobalChat />

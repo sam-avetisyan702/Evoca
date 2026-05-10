@@ -38,7 +38,8 @@ import CalculationMain from "./components/CalculationMain";
 import Metal from "./pages/Metal";
 import Resident from "./pages/Resident";
 import Transfers from "./pages/Transfers";
-
+import TransfersMain from "./components/TransfersMain";
+import Systems from "./pages/Systems";
 const App: React.FC = () => {
   return (
     <Router>
@@ -103,7 +104,10 @@ const App: React.FC = () => {
           <Route path="resident" element={<Resident />} />
         </Route>
 
-        <Route path="/transfers" element={<Transfers />} />
+        <Route path="/transfers" element={<Transfers />}>
+          <Route index element={<TransfersMain />} />
+          <Route path="systems" element={<Systems />} />
+        </Route>
       </Routes>
 
       <GlobalChat />

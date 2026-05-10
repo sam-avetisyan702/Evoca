@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { MobileBankingSection } from "../components/HomeMain";
+import { MobileBankingSection } from "./HomeMain";
 
 const TransfersMain: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);

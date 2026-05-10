@@ -1,12 +1,11 @@
-import React from "react"
-import TransfersMain from "../components/TrensfersMain"
+import React from "react";
+import { Outlet } from "react-router-dom";
+const Transfers: React.FC = () => {
+  return (
+    <>
+      <Outlet />
+    </>
+  );
+};
 
-const Transfers:React.FC = () => {
-    return (
-        <>
-            <TransfersMain/>
-        </>
-    )
-}
-
-export default Transfers
+export default Transfers;

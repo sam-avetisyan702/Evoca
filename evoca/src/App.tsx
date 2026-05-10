@@ -37,6 +37,8 @@ import Calculation from "./pages/Calculation";
 import CalculationMain from "./components/CalculationMain";
 import Metal from "./pages/Metal";
 import Resident from "./pages/Resident";
+import Transfers from "./pages/Transfers";
+
 const App: React.FC = () => {
   return (
     <Router>
@@ -100,6 +102,8 @@ const App: React.FC = () => {
           <Route path="metal" element={<Metal />} />
           <Route path="resident" element={<Resident />} />
         </Route>
+
+        <Route path="/transfers" element={<Transfers />} />
       </Routes>
 
       <GlobalChat />

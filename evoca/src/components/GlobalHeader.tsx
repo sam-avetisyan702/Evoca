@@ -60,6 +60,11 @@ const GlobalHeader: React.FC = () => {
     },
   ];
 
+  const transfersBar = [
+    { title: "Դրամական փոխանցումներ", link: "/transfers" },
+    { title: "Վճարային համակարգեր", link: "/transfers/systems" },
+  ];
+
   const dropdownOptions = [
     { title: "ՓՄՁ վարկավորում", link: "/sme-loans" },
     { title: "Visa Infinite", link: "/cards" },
@@ -172,6 +177,7 @@ const GlobalHeader: React.FC = () => {
   const isVisaGoldPath = location.pathname.startsWith("/visa-gold");
   const isDepositsPath = location.pathname.startsWith("/deposits");
   const isCalculationPath = location.pathname.startsWith("/calculation");
+  const isTransfersPath = location.pathname.startsWith("/transfers");
 
   const showSubHeader =
     !isHomePage &&
@@ -181,7 +187,8 @@ const GlobalHeader: React.FC = () => {
       isMcGoldPath ||
       isVisaGoldPath ||
       isDepositsPath ||
-      isCalculationPath);
+      isCalculationPath ||
+      isTransfersPath);
 
   const activeSubNav = isCardsPath
     ? visabar
@@ -195,7 +202,9 @@ const GlobalHeader: React.FC = () => {
             ? careerSubNav
             : isCalculationPath
               ? calculationBar
-              : subNavDetails;
+              : isTransfersPath
+                ? transfersBar
+                : subNavDetails;
 
   return (
     <>

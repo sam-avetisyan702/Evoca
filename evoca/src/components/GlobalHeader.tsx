@@ -21,23 +21,14 @@ const GlobalHeader: React.FC = () => {
 
   const visabar = [
     { title: "Քարտեր", link: "/cards/main" },
-    {
-      title: "Քարտերի տրամադրում և սպասարկում",
-      link: "/cards/service",
-    },
-    {
-      title: "Սոցիալական ապահովության վճարային քարտեր",
-      link: "/cards/social",
-    },
+    { title: "Քարտերի տրամադրում և սպասարկում", link: "/cards/service" },
+    { title: "Սոցիալական ապահովության վճարային քարտեր", link: "/cards/social" },
     { title: "Evoca Benefits", link: "/cards/evoca-benefits" },
   ];
 
   const mcGoldBar = [
     { title: "Քարտեր", link: "/mc-gold/main" },
-    {
-      title: "Քարտերի տրամադրում և սպասարկում",
-      link: "/mc-gold/service",
-    },
+    { title: "Քարտերի տրամադրում և սպասարկում", link: "/mc-gold/service" },
     {
       title: "Սոցիալական ապահովության վճարային քարտեր",
       link: "/mc-gold/social",
@@ -47,10 +38,7 @@ const GlobalHeader: React.FC = () => {
 
   const visaGoldBar = [
     { title: "Քարտեր", link: "/visa-gold/main" },
-    {
-      title: "Քարտերի տրամադրում և սպասարկում",
-      link: "/visa-gold/service",
-    },
+    { title: "Քարտերի տրամադրում և սպասարկում", link: "/visa-gold/service" },
     {
       title: "Սոցիալական ապահովության վճարային քարտեր",
       link: "/visa-gold/social",
@@ -61,6 +49,15 @@ const GlobalHeader: React.FC = () => {
   const depositsBar = [
     { title: "Ավանդներ", link: "/deposits" },
     { title: "Կարևոր տեղեկատվություն", link: "/deposits/info" },
+  ];
+
+  const calculationBar = [
+    { title: "Հաշիվների բացում և սպասարկում", link: "/calculation" },
+    { title: "Առարկայազուրկ մետաղական հաշիվներ", link: "/calculation/metal" },
+    {
+      title: "Ոչ ռեզիդենտ հաճախորդների հեռավար սպասարկում",
+      link: "/calculation/non-resident",
+    },
   ];
 
   const dropdownOptions = [
@@ -149,12 +146,6 @@ const GlobalHeader: React.FC = () => {
     { title: "EvocaSALARY", link: "/evoca-salary" },
   ];
 
-  const subNavDetails = [
-    { title: "Վարկեր", link: "/individuals" },
-    { title: "Վարկային պատմություն և սքոր", link: "/individuals/credit-score" },
-    { title: "Կարևոր տեղեկատվություն", link: "/individuals/important-info" },
-  ];
-
   const careerSubNav = [
     { title: "Մշակույթ", link: "/career" },
     { title: "Առավելություններ", link: "/career/benefits" },
@@ -165,16 +156,22 @@ const GlobalHeader: React.FC = () => {
     },
   ];
 
+  const subNavDetails = [
+    { title: "Վարկեր", link: "/individuals" },
+    { title: "Վարկային պատմություն և սքոր", link: "/individuals/credit-score" },
+    { title: "Կարևոր տեղեկատվություն", link: "/individuals/important-info" },
+  ];
+
   const isHomePage = location.pathname === "/";
   const isIndividualsPath =
     location.pathname.startsWith("/individuals") ||
     mainSubNav.some((opt) => location.pathname === opt.link);
-
   const isCareerPath = location.pathname.startsWith("/career");
   const isCardsPath = location.pathname.startsWith("/cards");
   const isMcGoldPath = location.pathname.startsWith("/mc-gold");
   const isVisaGoldPath = location.pathname.startsWith("/visa-gold");
   const isDepositsPath = location.pathname.startsWith("/deposits");
+  const isCalculationPath = location.pathname.startsWith("/calculation");
 
   const showSubHeader =
     !isHomePage &&
@@ -183,7 +180,8 @@ const GlobalHeader: React.FC = () => {
       isCardsPath ||
       isMcGoldPath ||
       isVisaGoldPath ||
-      isDepositsPath);
+      isDepositsPath ||
+      isCalculationPath);
 
   const activeSubNav = isCardsPath
     ? visabar
@@ -195,7 +193,9 @@ const GlobalHeader: React.FC = () => {
           ? depositsBar
           : isCareerPath
             ? careerSubNav
-            : subNavDetails;
+            : isCalculationPath
+              ? calculationBar
+              : subNavDetails;
 
   return (
     <>
@@ -265,7 +265,6 @@ const GlobalHeader: React.FC = () => {
               </nav>
             </div>
           </div>
-
           <div className="w-[70%] bg-[#6b21ff] text-white p-12 relative overflow-y-auto max-[1024px]:hidden">
             <button
               onClick={() => setIsMenuOpen(false)}
@@ -311,37 +310,33 @@ const GlobalHeader: React.FC = () => {
       </Transition>
 
       <div
-        className={`transition-all duration-300 ${
-          isScrolled
-            ? showSubHeader
-              ? "h-[110px] md:h-[120px]"
-              : "h-[60px] md:h-[70px]"
-            : showSubHeader
-              ? "h-[155px] md:h-[185px]"
-              : "h-[105px] md:h-[135px]"
-        }`}
+        className={`transition-all duration-300 ${isScrolled ? (showSubHeader ? "h-[110px] lg:h-[120px]" : "h-[60px] lg:h-[70px]") : showSubHeader ? "h-[155px] lg:h-[185px]" : "h-[105px] lg:h-[135px]"}`}
       />
 
       <header className="w-full bg-white fixed top-0 left-0 z-[100] shadow-sm transition-all duration-300">
         <div
-          className={`flex justify-between items-center px-4 md:px-[30px] border-b border-gray-100 transition-all duration-300 ease-in-out ${isScrolled ? "h-0 opacity-0 invisible overflow-hidden" : "h-[45px] opacity-100 visible"}`}
+          className={`flex justify-between items-center px-4 lg:px-[30px] border-b border-gray-100 transition-all duration-300 ease-in-out ${isScrolled ? "h-0 opacity-0 invisible overflow-hidden" : "h-[45px] opacity-100 visible"}`}
         >
-          <div className="hidden md:flex items-center gap-4 h-full">
+          <div className="max-[1076px]:hidden lg:flex items-center gap-6 h-full">
             {topnav &&
-              Object.values(topnav).map((item: any, index: number) => (
-                <Link
-                  key={index}
-                  to={item.link}
-                  className={`font-bold transition-all h-full flex items-center border-b-2 text-[12px] md:text-[13px] whitespace-nowrap ${location.pathname === item.link || (isHomePage && index === 0) ? "border-[#8b5cf6] text-[#8b5cf6]" : "border-transparent text-black hover:text-[#8b5cf6]"}`}
-                >
-                  {item.title}
-                </Link>
-              ))}
+              Object.values(topnav).map((item: any, index: number) => {
+                let hideClass = "";
+                if (index === 4) hideClass = "max-[1250px]:hidden";
+                if (index === 3) hideClass = "max-[1150px]:hidden";
+                return (
+                  <Link
+                    key={index}
+                    to={item.link}
+                    className={`font-bold transition-all h-full flex items-center border-b-2 text-[12px] lg:text-[13px] whitespace-nowrap ${hideClass} ${location.pathname === item.link || (isHomePage && index === 0) ? "border-[#8b5cf6] text-[#8b5cf6]" : "border-transparent text-gray-500 hover:text-[#8b5cf6]"}`}
+                  >
+                    {item.title}
+                  </Link>
+                );
+              })}
           </div>
-
-          <div className="flex items-center justify-end w-full md:w-auto gap-4 md:gap-6">
+          <div className="flex items-center justify-end w-full lg:w-auto gap-4 lg:gap-6">
             <Menu as="div" className="relative">
-              <Menu.Button className="flex items-center gap-1 text-[#8b5cf6] text-[14px] font-bold outline-none group max-[1024px]:hidden">
+              <Menu.Button className="flex items-center gap-1 text-[#8b5cf6] text-[14px] font-bold outline-none group max-[1192px]:hidden max-[1280px]:hidden">
                 Առցանց հայտեր
                 <svg
                   className="w-3 h-3 transition-transform group-ui-open:rotate-180"
@@ -379,9 +374,8 @@ const GlobalHeader: React.FC = () => {
                 </Menu.Items>
               </Transition>
             </Menu>
-
             <Menu as="div" className="relative">
-              <Menu.Button className="flex items-center gap-1 text-[#8b5cf6] text-[13px] md:text-[14px] font-bold outline-none group">
+              <Menu.Button className="flex items-center gap-1 text-[#8b5cf6] text-[13px] lg:text-[14px] font-bold outline-none group">
                 Հետադարձ կապ
                 <svg
                   className="w-3 h-3 transition-transform group-ui-open:rotate-180"
@@ -419,12 +413,13 @@ const GlobalHeader: React.FC = () => {
                 </Menu.Items>
               </Transition>
             </Menu>
-
-            <div className="flex items-center gap-3 md:gap-4 text-gray-700">
-              <i className="fa-solid fa-globe cursor-pointer hover:text-[#8b5cf6] text-[14px] md:text-[16px]"></i>
-              <i className="fa-solid fa-magnifying-glass cursor-pointer hover:text-[#8b5cf6] text-[14px] md:text-[16px]"></i>
+            <div className="flex items-center gap-3 lg:gap-4 text-gray-700">
+              <i className="fa-solid fa-location-dot cursor-pointer hover:text-[#8b5cf6] text-[14px] lg:text-[16px]"></i>
+              <i className="fa-solid fa-question cursor-pointer hover:text-[#8b5cf6] text-[14px] lg:text-[16px]"></i>
+              <i className="fa-solid fa-globe cursor-pointer hover:text-[#8b5cf6] text-[14px] lg:text-[16px]"></i>
+              <i className="fa-solid fa-magnifying-glass cursor-pointer hover:text-[#8b5cf6] text-[14px] lg:text-[16px]"></i>
               <i
-                className="fa-solid fa-bars cursor-pointer hover:text-[#8b5cf6] text-[18px] md:text-[22px]"
+                className="fa-solid fa-bars cursor-pointer hover:text-[#8b5cf6] text-[18px] lg:text-[22px]"
                 onClick={() => setIsMenuOpen(true)}
               ></i>
             </div>
@@ -432,7 +427,7 @@ const GlobalHeader: React.FC = () => {
         </div>
 
         <div
-          className={`flex items-center px-4 md:px-[30px] transition-all duration-300 ${isScrolled ? "h-[60px] md:h-[70px]" : "h-[60px] md:h-[90px]"}`}
+          className={`flex items-center px-4 lg:px-[30px] transition-all duration-300 ${isScrolled ? "h-[60px] lg:h-[70px]" : "h-[60px] lg:h-[90px]"}`}
         >
           <div className="flex items-center justify-between w-full">
             <div className="flex items-center gap-4 lg:gap-10">
@@ -440,25 +435,31 @@ const GlobalHeader: React.FC = () => {
                 <img
                   src={isScrolled ? "/second-logo.png" : "/logo.png"}
                   alt="Logo"
-                  className={`transition-all duration-300 w-auto ${isScrolled ? "h-[22px] md:h-[28px]" : "h-[46px] md:h-[38px]"}`}
+                  className={`transition-all duration-300 w-auto ${isScrolled ? "h-[22px] lg:h-[28px]" : "h-[46px] lg:h-[38px]"}`}
                 />
               </Link>
-              <nav className="hidden md:flex items-center gap-4 lg:gap-6">
+              <nav className="hidden lg:flex items-center gap-4 lg:gap-6">
                 {bottomnav &&
-                  Object.values(bottomnav).map((item: any, index: number) => (
-                    <Link
-                      key={index}
-                      to={item.link}
-                      className={`font-bold transition-all hover:text-[#8b5cf6] whitespace-nowrap text-[14px] lg:text-[15px] ${location.pathname.startsWith(item.link) ? "text-[#8b5cf6]" : "text-[#1a1a1a]"}`}
-                    >
-                      {item.title}
-                    </Link>
-                  ))}
+                  Object.values(bottomnav).map((item: any, index: number) => {
+                    let responsiveClass = "";
+                    if (index === 6) responsiveClass = "max-[1350px]:hidden";
+                    if (index === 5) responsiveClass = "max-[1250px]:hidden";
+                    if (index === 4) responsiveClass = "max-[1150px]:hidden";
+                    return (
+                      <Link
+                        key={index}
+                        to={item.link}
+                        className={`font-bold transition-all hover:text-[#8b5cf6] whitespace-nowrap text-[14px] lg:text-[15px] ${responsiveClass} ${location.pathname.startsWith(item.link) ? "text-[#8b5cf6]" : "text-[#1a1a1a]"}`}
+                      >
+                        {item.title}
+                      </Link>
+                    );
+                  })}
               </nav>
             </div>
             <Link
               to="/online-banking"
-              className={`bg-[#6b21ff] text-white rounded-full font-bold transition-all shadow-md active:scale-95 flex items-center justify-center ${isScrolled ? "px-4 py-1.5 text-[11px] md:text-[13px]" : "px-5 md:px-8 py-2 md:py-3 text-[12px] md:text-[15px]"}`}
+              className={`bg-[#6b21ff] text-white rounded-full font-bold transition-all shadow-md active:scale-95 flex items-center justify-center ${isScrolled ? "px-4 py-1.5 text-[11px] lg:text-[13px]" : "px-5 lg:px-8 py-2 lg:py-3 text-[12px] lg:text-[15px]"}`}
             >
               EvocaONLINE
             </Link>
@@ -466,13 +467,13 @@ const GlobalHeader: React.FC = () => {
         </div>
 
         {showSubHeader && (
-          <div className="w-full bg-[#6b21ff] h-[50px] flex items-center px-4 md:px-[30px] overflow-x-auto no-scrollbar">
-            <div className="flex items-center gap-4 md:gap-8 h-full min-w-max">
+          <div className="w-full bg-[#6b21ff] h-[50px] flex items-center px-4 lg:px-[30px] overflow-x-auto no-scrollbar">
+            <div className="flex items-center gap-4 lg:gap-8 h-full min-w-max">
               {activeSubNav.map((item, index) => (
                 <Link
                   key={index}
                   to={item.link}
-                  className={`text-white text-[12px] md:text-[14px] font-bold transition-all hover:opacity-80 h-full flex items-center whitespace-nowrap px-4 md:px-6 ${location.pathname === item.link ? "bg-[#4c15b8] border-b-2 border-white" : ""}`}
+                  className={`text-white text-[12px] lg:text-[14px] font-bold transition-all hover:opacity-80 h-full flex items-center whitespace-nowrap px-4 lg:px-6 ${location.pathname === item.link ? "bg-[#4c15b8] border-b-2 border-white" : ""}`}
                 >
                   {item.title}
                 </Link>

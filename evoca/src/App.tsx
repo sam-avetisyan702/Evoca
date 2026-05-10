@@ -33,6 +33,10 @@ import VisaGoldMain from "./components/VisaGoldMain";
 import Deposits from "./pages/Deposits";
 import DepositsMain from "./components/DepositsMain";
 import Info from "./pages/Info";
+import Calculation from "./pages/Calculation";
+import CalculationMain from "./components/CalculationMain";
+import Metal from "./pages/Metal";
+
 const App: React.FC = () => {
   return (
     <Router>
@@ -77,6 +81,7 @@ const App: React.FC = () => {
           <Route path="social" element={<McSocial />} />
           <Route path="evoca-benefits" element={<Benefits />} />
         </Route>
+
         <Route path="/visa-gold" element={<VisaGold />}>
           <Route index element={<VisaGoldMain />} />
           <Route path="main" element={<Loans />} />
@@ -84,11 +89,19 @@ const App: React.FC = () => {
           <Route path="social" element={<Social />} />
           <Route path="evoca-benefits" element={<Benefits />} />
         </Route>
+
         <Route path="/deposits" element={<Deposits />}>
           <Route index element={<DepositsMain />} />
           <Route path="info" element={<Info />} />
         </Route>
+
+        <Route path="/calculation" element={<Calculation />}>
+          <Route index element={<CalculationMain />} />
+          <Route path="metal" element={<Metal />} />
+          <Route path="non-resident" element={<div>Non Resident Page</div>} />
+        </Route>
       </Routes>
+
       <GlobalChat />
       <GlobalFooter />
     </Router>

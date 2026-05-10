@@ -36,7 +36,7 @@ import Info from "./pages/Info";
 import Calculation from "./pages/Calculation";
 import CalculationMain from "./components/CalculationMain";
 import Metal from "./pages/Metal";
-
+import Resident from "./pages/Resident";
 const App: React.FC = () => {
   return (
     <Router>
@@ -98,7 +98,7 @@ const App: React.FC = () => {
         <Route path="/calculation" element={<Calculation />}>
           <Route index element={<CalculationMain />} />
           <Route path="metal" element={<Metal />} />
-          <Route path="non-resident" element={<div>Non Resident Page</div>} />
+          <Route path="resident" element={<Resident />} />
         </Route>
       </Routes>
 

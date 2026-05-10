@@ -28,7 +28,7 @@ const Metal: React.FC = () => {
         </div>
         <div className="w-full lg:w-1/2">
           <img
-            src="/gold_bars_image.png"
+            src="/780x585 (4).png"
             alt="Gold Bars"
             className="w-full h-auto rounded-[40px] shadow-sm"
           />

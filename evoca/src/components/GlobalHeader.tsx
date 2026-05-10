@@ -56,7 +56,7 @@ const GlobalHeader: React.FC = () => {
     { title: "Առարկայազուրկ մետաղական հաշիվներ", link: "/calculation/metal" },
     {
       title: "Ոչ ռեզիդենտ հաճախորդների հեռավար սպասարկում",
-      link: "/calculation/non-resident",
+      link: "/calculation/resident",
     },
   ];
 

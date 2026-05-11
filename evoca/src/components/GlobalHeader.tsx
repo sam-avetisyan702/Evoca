@@ -178,7 +178,8 @@ const GlobalHeader: React.FC = () => {
   const isHomePage = location.pathname === "/";
   const isIndividualsPath =
     location.pathname.startsWith("/individuals") ||
-    mainSubNav.some((opt) => location.pathname === opt.link);
+    (mainSubNav.some((opt) => location.pathname === opt.link) &&
+      location.pathname !== "/evoca-salary");
   const isCareerPath = location.pathname.startsWith("/career");
   const isCardsPath = location.pathname.startsWith("/cards");
   const isMcGoldPath = location.pathname.startsWith("/mc-gold");
@@ -187,9 +188,11 @@ const GlobalHeader: React.FC = () => {
   const isCalculationPath = location.pathname.startsWith("/calculation");
   const isTransfersPath = location.pathname.startsWith("/transfers");
   const isSecuritiesPath = location.pathname.startsWith("/securities");
+  const isSalaryPath = location.pathname === "/evoca-salary";
 
   const showSubHeader =
     !isHomePage &&
+    !isSalaryPath &&
     (isIndividualsPath ||
       isCareerPath ||
       isCardsPath ||

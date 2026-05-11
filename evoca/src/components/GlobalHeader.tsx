@@ -65,6 +65,14 @@ const GlobalHeader: React.FC = () => {
     { title: "Վճարային համակարգեր", link: "/transfers/systems" },
   ];
 
+  const securitiesBar = [
+    { title: "Ներդրումային ծառայություններ", link: "/securities" },
+    { title: "Պարտատոմսեր", link: "/securities/bonds" },
+    { title: "ՀԿԴ ծառայություններ", link: "/securities/hkd" },
+    { title: "Ռեպո/Հակադարձ Ռեպո գործարքներ", link: "/securities/repo" },
+    { title: "EvocaINVEST", link: "/securities/evocainvest" },
+  ];
+
   const dropdownOptions = [
     { title: "ՓՄՁ վարկավորում", link: "/sme-loans" },
     { title: "Visa Infinite", link: "/cards" },
@@ -178,6 +186,7 @@ const GlobalHeader: React.FC = () => {
   const isDepositsPath = location.pathname.startsWith("/deposits");
   const isCalculationPath = location.pathname.startsWith("/calculation");
   const isTransfersPath = location.pathname.startsWith("/transfers");
+  const isSecuritiesPath = location.pathname.startsWith("/securities");
 
   const showSubHeader =
     !isHomePage &&
@@ -188,7 +197,8 @@ const GlobalHeader: React.FC = () => {
       isVisaGoldPath ||
       isDepositsPath ||
       isCalculationPath ||
-      isTransfersPath);
+      isTransfersPath ||
+      isSecuritiesPath);
 
   const activeSubNav = isCardsPath
     ? visabar
@@ -204,7 +214,9 @@ const GlobalHeader: React.FC = () => {
               ? calculationBar
               : isTransfersPath
                 ? transfersBar
-                : subNavDetails;
+                : isSecuritiesPath
+                  ? securitiesBar
+                  : subNavDetails;
 
   return (
     <>

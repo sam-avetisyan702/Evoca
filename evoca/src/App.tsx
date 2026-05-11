@@ -40,6 +40,8 @@ import Resident from "./pages/Resident";
 import Transfers from "./pages/Transfers";
 import TransfersMain from "./components/TransfersMain";
 import Systems from "./pages/Systems";
+import Securities from "./pages/Securities";
+
 const App: React.FC = () => {
   return (
     <Router>
@@ -107,6 +109,14 @@ const App: React.FC = () => {
         <Route path="/transfers" element={<Transfers />}>
           <Route index element={<TransfersMain />} />
           <Route path="systems" element={<Systems />} />
+        </Route>
+
+        <Route path="/securities" element={<Securities />}>
+          <Route index element={<Securities />} />
+          <Route path="bonds" element={<Securities />} />
+          <Route path="hkd" element={<Securities />} />
+          <Route path="repo" element={<Securities />} />
+          <Route path="evocainvest" element={<Securities />} />
         </Route>
       </Routes>
 

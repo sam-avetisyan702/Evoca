@@ -2,7 +2,7 @@
 export default {
   content: [
     "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}", // Սա պետք է ընդգրկի բոլոր ֆայլերը src-ի մեջ
+    "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {

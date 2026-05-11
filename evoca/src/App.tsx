@@ -45,6 +45,7 @@ import SecuritiesMain from "./components/SecuritiesMain";
 import Bonds from "./pages/Bonds";
 import Hkd from "./pages/Hkd";
 import Repo from "./pages/Repo";
+import Evocainvest from "./pages/Evocainvest";
 const App: React.FC = () => {
   return (
     <Router>
@@ -119,7 +120,7 @@ const App: React.FC = () => {
           <Route path="bonds" element={<Bonds />} />
           <Route path="hkd" element={<Hkd />} />
           <Route path="repo" element={<Repo />} />
-          <Route path="evocainvest" element={<Securities />} />
+          <Route path="evocainvest" element={<Evocainvest />} />
         </Route>
       </Routes>
 

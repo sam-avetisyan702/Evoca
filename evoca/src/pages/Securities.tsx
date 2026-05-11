@@ -1,9 +1,9 @@
 import React from "react";
-import SecuritiesMain from "../components/SecuritiesMain";
+import { Outlet } from "react-router-dom";
 const Securities: React.FC = () => {
   return (
     <>
-      <SecuritiesMain />
+      <Outlet />
     </>
   );
 };

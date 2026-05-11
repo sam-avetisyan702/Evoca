@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { ChevronDown, ChevronUp, Phone, Mail, MapPin } from "lucide-react";
 import { LatestNews } from "./HomeMain";
-const HeroSection = () => {
+export const HeroSection = () => {
   return (
     <div className="bg-[#F3F4F6] rounded-bl-[100px] pt-16 pb-24 px-8 md:px-20 flex flex-col md:flex-row items-center justify-between gap-12">
       <div className="max-w-xl">

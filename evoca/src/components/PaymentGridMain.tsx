@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import useGetDB from "../hooks/useGetDB";
 
 const PaymentGridMain = () => {
@@ -32,7 +33,8 @@ const PaymentGridMain = () => {
 
         <div className="flex flex-wrap justify-center gap-6">
           {services.map((service: any, index: number) => (
-            <div
+            <Link
+              to={service.link || "#"}
               key={service.id || index}
               className="bg-white rounded-[40px] p-10 flex flex-col items-center justify-center 
                          shadow-[0_10px_40px_-15px_rgba(0,0,0,0.05)] 
@@ -55,7 +57,7 @@ const PaymentGridMain = () => {
               <p className="text-[#5d22d5] font-black text-center text-lg leading-tight px-2 uppercase">
                 {service.title}
               </p>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

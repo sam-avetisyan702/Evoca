@@ -47,6 +47,8 @@ import Hkd from "./pages/Hkd";
 import Repo from "./pages/Repo";
 import Evocainvest from "./pages/Evocainvest";
 import EvocaSalary from "./pages/EvocaSalary";
+import EvocaBank from "./pages/EvocaBank";
+
 const App: React.FC = () => {
   return (
     <Router>
@@ -63,6 +65,7 @@ const App: React.FC = () => {
 
         <Route path="/business" element={<Business />} />
         <Route path="/instant-payments" element={<PaymentGrid />} />
+        <Route path="/evocabank" element={<EvocaBank />} />
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/news" element={<News />} />
         <Route path="/blog" element={<Blog />} />

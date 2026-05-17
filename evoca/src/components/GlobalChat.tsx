@@ -52,7 +52,6 @@ const GlobalChat: React.FC = () => {
     ringtoneRef.current.loop = true;
   }, []);
 
-  // Auth listener — only handles auth, nothing else
   useEffect(() => {
     const unsubscribeAuth = auth.onAuthStateChanged(async (u) => {
       setUser(u);
@@ -74,7 +73,6 @@ const GlobalChat: React.FC = () => {
     return () => unsubscribeAuth();
   }, []);
 
-  // Contacts listener — separate useEffect, triggered when user changes
   useEffect(() => {
     if (!user) {
       setContacts([]);
@@ -97,7 +95,6 @@ const GlobalChat: React.FC = () => {
     return () => unsub();
   }, [user]);
 
-  // Incoming calls listener
   useEffect(() => {
     if (!user) return;
     const q = query(
@@ -125,7 +122,6 @@ const GlobalChat: React.FC = () => {
     return () => unsub();
   }, [user]);
 
-  // Messages listener
   useEffect(() => {
     if (!user || !selectedContact) return;
     const chatId = [user.uid, selectedContact.uid].sort().join("_");
@@ -145,7 +141,6 @@ const GlobalChat: React.FC = () => {
     return () => unsub();
   }, [user, selectedContact]);
 
-  // Auto-scroll to bottom when new messages arrive
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
@@ -184,7 +179,6 @@ const GlobalChat: React.FC = () => {
     const callRef = doc(collection(db, "calls"));
     setCallId(callRef.id);
 
-    // ICE candidates — caller side
     const callerCandidatesCollection = collection(callRef, "callerCandidates");
     pc.onicecandidate = (event) => {
       if (event.candidate) {
@@ -211,7 +205,6 @@ const GlobalChat: React.FC = () => {
       if (data?.status === "ended" || data?.status === "declined") endCall();
     });
 
-    // Listen for callee ICE candidates
     onSnapshot(collection(callRef, "calleeCandidates"), (snapshot) => {
       snapshot.docChanges().forEach((change) => {
         if (change.type === "added") {
@@ -238,7 +231,6 @@ const GlobalChat: React.FC = () => {
 
     const callRef = doc(db, "calls", incomingCall.id);
 
-    // ICE candidates — callee side
     const calleeCandidatesCollection = collection(callRef, "calleeCandidates");
     pc.onicecandidate = (event) => {
       if (event.candidate) {
@@ -257,7 +249,6 @@ const GlobalChat: React.FC = () => {
       status: "active",
     });
 
-    // Listen for caller ICE candidates
     onSnapshot(collection(callRef, "callerCandidates"), (snapshot) => {
       snapshot.docChanges().forEach((change) => {
         if (change.type === "added") {

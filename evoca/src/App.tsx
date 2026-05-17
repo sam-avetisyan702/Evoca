@@ -54,6 +54,7 @@ import RegularRepayment from "./pages/RegularRepayment";
 import AccountReplenishment from "./pages/AccountReplenishment";
 import CardReplenishment from "./pages/CardReplenishment";
 import InternationalOperators from "./pages/InternationalOperators";
+import InternationalOperatorForm from "./pages/InternationalOperatorForm";
 
 const App: React.FC = () => {
   return (
@@ -89,6 +90,10 @@ const App: React.FC = () => {
         <Route
           path="/international-operators"
           element={<InternationalOperators />}
+        />
+        <Route
+          path="/international-operators/:operatorName"
+          element={<InternationalOperatorForm />}
         />
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/news" element={<News />} />

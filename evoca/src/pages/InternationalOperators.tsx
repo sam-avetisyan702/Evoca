@@ -5,17 +5,20 @@ const InternationalOperators: React.FC = () => {
   const navigate = useNavigate();
 
   const operators = [
-    { id: 1, title: "Goodline", image: "/goodline.png", link: "#" },
-    { id: 2, title: "Yota", image: "/yota.png", link: "#" },
-    { id: 3, title: "Վրացական", image: "/georgian.png", link: "#" },
-    { id: 4, title: "Ռուսական", image: "/russian.png", link: "#" },
+    { id: 1, title: "Goodline", image: "/goodline.png", slug: "goodline" },
+    { id: 2, title: "Yota", image: "/yota.png", slug: "yota" },
+    { id: 3, title: "Վրացական", image: "/georgian.png", slug: "georgian" },
+    { id: 4, title: "Ռուսական", image: "/russian.png", slug: "russian" },
   ];
 
   return (
     <div className="bg-[#f8f7fd] min-h-screen px-4 py-8">
       <div className="max-w-6xl mx-auto">
         <div className="flex items-center justify-center gap-2 text-sm text-[#7e7e7e] mb-12 font-medium">
-          <Link to="/instant-payments" className="hover:text-[#5d22d5] transition-colors">
+          <Link
+            to="/instant-payments"
+            className="hover:text-[#5d22d5] transition-colors"
+          >
             Գլխավոր
           </Link>
           <span>/</span>
@@ -30,7 +33,7 @@ const InternationalOperators: React.FC = () => {
           {operators.map((item) => (
             <div
               key={item.id}
-              onClick={() => item.link !== "#" && navigate(item.link)}
+              onClick={() => navigate(`/international-operators/${item.slug}`)}
               className="bg-white rounded-[40px] p-10 flex flex-col items-center justify-center 
                          shadow-[0_15px_50px_-20px_rgba(0,0,0,0.05)] 
                          transition-all duration-300 cursor-pointer 

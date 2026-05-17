@@ -49,6 +49,7 @@ import Evocainvest from "./pages/Evocainvest";
 import EvocaSalary from "./pages/EvocaSalary";
 import EvocaBank from "./pages/EvocaBank";
 import Repayment from "./pages/Repayment";
+import EarlyRepayment from "./pages/EarlyRepayment";
 
 const App: React.FC = () => {
   return (
@@ -68,6 +69,7 @@ const App: React.FC = () => {
         <Route path="/instant-payments" element={<PaymentGrid />} />
         <Route path="/evocabank" element={<EvocaBank />} />
         <Route path="/evocabank/repayment" element={<Repayment />} />
+        <Route path="/evocabank/repayment/early" element={<EarlyRepayment />} />
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/news" element={<News />} />
         <Route path="/blog" element={<Blog />} />

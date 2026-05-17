@@ -1,17 +1,21 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const Repayment: React.FC = () => {
+  const navigate = useNavigate();
+
   const options = [
     {
       id: 1,
       title: "Վարկի մայր գումարի վաղաժամկետ մարում",
       image: "/loan.png",
+      link: "/evocabank/repayment/early",
     },
     {
       id: 2,
       title: "Հերթական մարում",
       image: "/loan.png",
+      link: "#",
     },
   ];
 
@@ -41,6 +45,7 @@ const Repayment: React.FC = () => {
           {options.map((item) => (
             <div
               key={item.id}
+              onClick={() => item.link !== "#" && navigate(item.link)}
               className="bg-white rounded-[40px] p-10 flex flex-col items-center justify-center 
                          shadow-[0_15px_50px_-20px_rgba(0,0,0,0.05)] 
                          transition-all duration-300 cursor-pointer 

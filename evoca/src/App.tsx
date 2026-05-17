@@ -52,7 +52,8 @@ import Repayment from "./pages/Repayment";
 import EarlyRepayment from "./pages/EarlyRepayment";
 import RegularRepayment from "./pages/RegularRepayment";
 import AccountReplenishment from "./pages/AccountReplenishment";
-import CardReplenishment from "./pages/CardReplenishment"; // Ավելացված է
+import CardReplenishment from "./pages/CardReplenishment";
+import InternationalOperators from "./pages/InternationalOperators";
 
 const App: React.FC = () => {
   return (
@@ -61,11 +62,13 @@ const App: React.FC = () => {
 
       <Routes>
         <Route path="/" element={<Home />} />
+
         <Route path="/individuals" element={<Individuals />}>
           <Route index element={<IndividualsMain />} />
           <Route path="credit-score" element={<CreditScorePage />} />
           <Route path="important-info" element={<ImportantInfo />} />
         </Route>
+
         <Route path="/business" element={<Business />} />
         <Route path="/instant-payments" element={<PaymentGrid />} />
         <Route path="/evocabank" element={<EvocaBank />} />
@@ -82,18 +85,24 @@ const App: React.FC = () => {
         <Route
           path="/evocabank/card-replenishment"
           element={<CardReplenishment />}
-        />{" "}
-        {/* Ավելացված է */}
+        />
+        <Route
+          path="/international-operators"
+          element={<InternationalOperators />}
+        />
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/news" element={<News />} />
         <Route path="/blog" element={<Blog />} />
+
         <Route path="/career" element={<Career />}>
           <Route index element={<CareerMain />} />
           <Route path="benefits" element={<Benefits />} />
           <Route path="faq" element={<FAQ />} />
           <Route path="how-to-apply" element={<HowToApply />} />
         </Route>
+
         <Route path="/sme-loans" element={<SmeLoans />} />
+
         <Route path="/cards" element={<VisaInfinite />}>
           <Route index element={<VisaInfiniteMain />} />
           <Route path="main" element={<Loans />} />
@@ -101,6 +110,7 @@ const App: React.FC = () => {
           <Route path="social" element={<Social />} />
           <Route path="evoca-benefits" element={<Benefits />} />
         </Route>
+
         <Route path="/mc-gold" element={<McGold />}>
           <Route index element={<McGoldMain />} />
           <Route path="main" element={<Loans />} />
@@ -108,6 +118,7 @@ const App: React.FC = () => {
           <Route path="social" element={<McSocial />} />
           <Route path="evoca-benefits" element={<Benefits />} />
         </Route>
+
         <Route path="/visa-gold" element={<VisaGold />}>
           <Route index element={<VisaGoldMain />} />
           <Route path="main" element={<Loans />} />
@@ -115,19 +126,23 @@ const App: React.FC = () => {
           <Route path="social" element={<Social />} />
           <Route path="evoca-benefits" element={<Benefits />} />
         </Route>
+
         <Route path="/deposits" element={<Deposits />}>
           <Route index element={<DepositsMain />} />
           <Route path="info" element={<Info />} />
         </Route>
+
         <Route path="/calculation" element={<Calculation />}>
           <Route index element={<CalculationMain />} />
           <Route path="metal" element={<Metal />} />
           <Route path="resident" element={<Resident />} />
         </Route>
+
         <Route path="/transfers" element={<Transfers />}>
           <Route index element={<TransfersMain />} />
           <Route path="systems" element={<Systems />} />
         </Route>
+
         <Route path="/securities" element={<Securities />}>
           <Route index element={<SecuritiesMain />} />
           <Route path="bonds" element={<Bonds />} />

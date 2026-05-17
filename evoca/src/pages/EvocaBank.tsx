@@ -15,7 +15,7 @@ const EvocaBank: React.FC = () => {
       id: 2,
       title: "Հաշվի համալրում",
       image: "/Account-Replenishment.png",
-      link: "#",
+      link: "/evocabank/account-replenishment",
     },
     {
       id: 3,

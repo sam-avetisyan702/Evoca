@@ -51,6 +51,7 @@ import EvocaBank from "./pages/EvocaBank";
 import Repayment from "./pages/Repayment";
 import EarlyRepayment from "./pages/EarlyRepayment";
 import RegularRepayment from "./pages/RegularRepayment";
+import AccountReplenishment from "./pages/AccountReplenishment";
 
 const App: React.FC = () => {
   return (
@@ -71,10 +72,8 @@ const App: React.FC = () => {
         <Route path="/evocabank" element={<EvocaBank />} />
         <Route path="/evocabank/repayment" element={<Repayment />} />
         <Route path="/evocabank/repayment/early" element={<EarlyRepayment />} />
-        <Route
-          path="/evocabank/repayment/regular"
-          element={<RegularRepayment />}
-        />
+        <Route path="/evocabank/repayment/regular" element={<RegularRepayment />} />
+        <Route path="/evocabank/account-replenishment" element={<AccountReplenishment />} />
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/news" element={<News />} />
         <Route path="/blog" element={<Blog />} />

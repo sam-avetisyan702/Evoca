@@ -15,7 +15,7 @@ const Repayment: React.FC = () => {
       id: 2,
       title: "Հերթական մարում",
       image: "/loan.png",
-      link: "#",
+      link: "/evocabank/repayment/regular",
     },
   ];
 
@@ -27,10 +27,7 @@ const Repayment: React.FC = () => {
             Գլխավոր
           </Link>
           <span>/</span>
-          <Link
-            to="/evocabank"
-            className="hover:text-[#5d22d5] transition-colors"
-          >
+          <Link to="/evocabank" className="hover:text-[#5d22d5] transition-colors">
             EVOCABANK
           </Link>
           <span>/</span>

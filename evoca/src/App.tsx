@@ -56,6 +56,7 @@ import CardReplenishment from "./pages/CardReplenishment";
 import InternationalOperators from "./pages/InternationalOperators";
 import InternationalOperatorForm from "./pages/InternationalOperatorForm";
 import Utilities from "./pages/Utilities";
+import WiFi from "./pages/WiFi";
 
 const App: React.FC = () => {
   return (
@@ -88,6 +89,7 @@ const App: React.FC = () => {
           path="/evocabank/card-replenishment"
           element={<CardReplenishment />}
         />
+
         <Route
           path="/international-operators"
           element={<InternationalOperators />}
@@ -96,8 +98,14 @@ const App: React.FC = () => {
           path="/international-operators/:operatorName"
           element={<InternationalOperatorForm />}
         />
+
         <Route path="/utilities" element={<Utilities />} />
         <Route path="/utilities/:utilitySlug" element={<Utilities />} />
+
+        {/* Առանձնացված Ինտերնետ և TV-ի Route-երը */}
+        <Route path="/internet-tv" element={<WiFi />} />
+        <Route path="/internet-tv/:providerSlug" element={<WiFi />} />
+
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/news" element={<News />} />
         <Route path="/blog" element={<Blog />} />

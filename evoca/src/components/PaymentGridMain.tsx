@@ -18,7 +18,12 @@ const PaymentGrid: React.FC = () => {
       image: "/utility.png",
       link: "/utilities",
     },
-    { id: 4, title: "ԻՆՏԵՐՆԵՏ ԵՎ TV", image: "/internettv.png", link: "#" },
+    {
+      id: 4,
+      title: "ԻՆՏԵՐՆԵՏ ԵՎ TV",
+      image: "/internettv.png",
+      link: "/internet-tv",
+    },
     { id: 5, title: "ՃՈ ՎՃԱՐՆԵՐ", image: "/roadpolice.png", link: "#" },
     {
       id: 6,

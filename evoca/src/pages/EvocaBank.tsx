@@ -1,4 +1,5 @@
 import React from "react";
+
 import { Link, useNavigate } from "react-router-dom";
 
 const EvocaBank: React.FC = () => {
@@ -7,21 +8,32 @@ const EvocaBank: React.FC = () => {
   const options = [
     {
       id: 1,
+
       title: "Վարկի մարում",
+
       image: "/Account-Replenishment.png",
+
       link: "/evocabank/repayment",
     },
+
     {
       id: 2,
+
       title: "Հաշվի համալրում",
+
       image: "/Account-Replenishment.png",
+
       link: "/evocabank/account-replenishment",
     },
+
     {
       id: 3,
+
       title: "Քարտի համալրում",
+
       image: "/cardtocard.png",
-      link: "/evocabank/card-replenishment", // Թարմացված է
+
+      link: "/evocabank/card-replenishment",
     },
   ];
 
@@ -35,7 +47,9 @@ const EvocaBank: React.FC = () => {
           >
             Գլխավոր
           </Link>
+
           <span>/</span>
+
           <span className="text-[#1a1a1a]">EVOCABANK</span>
         </div>
 
@@ -48,12 +62,18 @@ const EvocaBank: React.FC = () => {
             <div
               key={item.id}
               onClick={() => item.link !== "#" && navigate(item.link)}
-              className="bg-white rounded-[40px] p-10 flex flex-col items-center justify-center 
-                         shadow-[0_15px_50px_-20px_rgba(0,0,0,0.05)] 
-                         transition-all duration-300 cursor-pointer 
+              className="bg-white rounded-[40px] p-10 flex flex-col items-center justify-center
+
+                         shadow-[0_15px_50px_-20px_rgba(0,0,0,0.05)]
+
+                         transition-all duration-300 cursor-pointer
+
                          w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]
+
                          min-h-[280px] border-2 border-transparent
+
                          hover:shadow-[0_20px_60px_-15px_rgba(93,34,213,0.1)]
+
                          hover:transform hover:-translate-y-1"
             >
               <div className="w-24 h-24 mb-8 flex items-center justify-center">
@@ -63,10 +83,12 @@ const EvocaBank: React.FC = () => {
                   className="w-[200px] h-[200px] object-contain"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
+
                     target.src = "https://via.placeholder.com/150";
                   }}
                 />
               </div>
+
               <p className="text-[#1a1a1a] font-bold text-center text-lg px-2">
                 {item.title}
               </p>

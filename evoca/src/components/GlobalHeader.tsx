@@ -73,6 +73,17 @@ const GlobalHeader: React.FC = () => {
     { title: "EvocaINVEST", link: "/securities/evocainvest" },
   ];
 
+  const aboutUsBar = [
+    { title: "Ընդհանուր", link: "/about-us" },
+    { title: "Կառուցվածք", link: "/about-us/structure" },
+    { title: "Բաժնետերեր", link: "/about-us/shareholders" },
+    { title: "Ղեկավարություն", link: "/about-us/management" },
+    { title: "Գործընկերներ", link: "/about-us/partners" },
+    { title: "Մրցանակներ", link: "/about-us/awards" },
+    { title: "Կարծիքներ", link: "/about-us/reviews" },
+    { title: "CSR", link: "/about-us/csr" },
+  ];
+
   const dropdownOptions = [
     { title: "ՓՄՁ վարկավորում", link: "/sme-loans" },
     { title: "Visa Infinite", link: "/cards" },
@@ -188,6 +199,7 @@ const GlobalHeader: React.FC = () => {
   const isCalculationPath = location.pathname.startsWith("/calculation");
   const isTransfersPath = location.pathname.startsWith("/transfers");
   const isSecuritiesPath = location.pathname.startsWith("/securities");
+  const isAboutUsPath = location.pathname.startsWith("/about-us");
   const isSalaryPath = location.pathname === "/evoca-salary";
 
   const showSubHeader =
@@ -201,7 +213,8 @@ const GlobalHeader: React.FC = () => {
       isDepositsPath ||
       isCalculationPath ||
       isTransfersPath ||
-      isSecuritiesPath);
+      isSecuritiesPath ||
+      isAboutUsPath);
 
   const activeSubNav = isCardsPath
     ? visabar
@@ -219,7 +232,9 @@ const GlobalHeader: React.FC = () => {
                 ? transfersBar
                 : isSecuritiesPath
                   ? securitiesBar
-                  : subNavDetails;
+                  : isAboutUsPath
+                    ? aboutUsBar
+                    : subNavDetails;
 
   return (
     <>
@@ -351,7 +366,7 @@ const GlobalHeader: React.FC = () => {
                   <Link
                     key={index}
                     to={item.link}
-                    className={`font-bold transition-all h-full flex items-center border-b-2 text-[12px] lg:text-[13px] whitespace-nowrap ${hideClass} ${location.pathname === item.link || (isHomePage && index === 0) ? "border-[#8b5cf6] text-[#8b5cf6]" : "border-transparent text-gray-500 hover:text-[#8b5cf6]"}`}
+                    className={`font-bold transition-all h-full flex items-center border-b-2 text-[12px] lg:text-[13px] whitespace-nowrap ${hideClass} ${location.pathname === item.link || (isHomePage && index === 0) ? "border-b-2 border-[#8b5cf6] text-[#8b5cf6]" : "border-transparent text-gray-500 hover:text-[#8b5cf6]"}`}
                   >
                     {item.title}
                   </Link>
@@ -497,7 +512,7 @@ const GlobalHeader: React.FC = () => {
                 <Link
                   key={index}
                   to={item.link}
-                  className={`text-white text-[12px] lg:text-[14px] font-bold transition-all hover:opacity-80 h-full flex items-center whitespace-nowrap px-4 lg:px-6 ${location.pathname === item.link ? "bg-[#4c15b8] border-b-2 border-white" : ""}`}
+                  className={`text-white text-[12px] lg:text-[13.5px] font-bold transition-all hover:opacity-80 h-full flex items-center whitespace-nowrap px-4 lg:px-6 ${location.pathname === item.link ? "bg-[#4c15b8] border-b-2 border-white" : ""}`}
                 >
                   {item.title}
                 </Link>

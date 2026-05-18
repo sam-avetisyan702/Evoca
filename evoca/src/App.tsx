@@ -59,6 +59,7 @@ import Utilities from "./pages/Utilities";
 import WiFi from "./pages/WiFi";
 import RoadPolice from "./pages/RoadPolice";
 import Organisations from "./pages/Organisations";
+import Structure from "./pages/Structure";
 
 const App: React.FC = () => {
   return (
@@ -121,6 +122,7 @@ const App: React.FC = () => {
         />
 
         <Route path="/about-us" element={<AboutUs />} />
+        <Route path="/about-us/structure" element={<Structure />} />
         <Route path="/news" element={<News />} />
         <Route path="/blog" element={<Blog />} />
 

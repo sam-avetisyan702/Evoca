@@ -58,6 +58,7 @@ import InternationalOperatorForm from "./pages/InternationalOperatorForm";
 import Utilities from "./pages/Utilities";
 import WiFi from "./pages/WiFi";
 import RoadPolice from "./pages/RoadPolice";
+import Organisations from "./pages/Organisations";
 
 const App: React.FC = () => {
   return (
@@ -108,6 +109,16 @@ const App: React.FC = () => {
 
         <Route path="/road-police" element={<RoadPolice />} />
         <Route path="/road-police/:ticketSlug" element={<RoadPolice />} />
+
+        <Route path="/loan-organizations" element={<Organisations />} />
+        <Route
+          path="/loan-organizations/:orgSlug"
+          element={<Organisations />}
+        />
+        <Route
+          path="/loan-organizations/:orgSlug/:typeSlug"
+          element={<Organisations />}
+        />
 
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/news" element={<News />} />

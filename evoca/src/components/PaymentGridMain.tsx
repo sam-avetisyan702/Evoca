@@ -34,7 +34,7 @@ const PaymentGrid: React.FC = () => {
       id: 6,
       title: "ՎԱՐԿԱՅԻՆ ԿԱԶՄԱԿԵՐՊՈՒԹՅՈՒՆՆԵՐ",
       image: "/loan.png",
-      link: "#",
+      link: "/loan-organizations",
     },
     { id: 7, title: "ՄԻՋՈՑԱՌՈՒՄՆԵՐ", image: "/event.png", link: "#" },
   ];

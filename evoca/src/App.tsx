@@ -57,6 +57,7 @@ import InternationalOperators from "./pages/InternationalOperators";
 import InternationalOperatorForm from "./pages/InternationalOperatorForm";
 import Utilities from "./pages/Utilities";
 import WiFi from "./pages/WiFi";
+import RoadPolice from "./pages/RoadPolice";
 
 const App: React.FC = () => {
   return (
@@ -102,9 +103,11 @@ const App: React.FC = () => {
         <Route path="/utilities" element={<Utilities />} />
         <Route path="/utilities/:utilitySlug" element={<Utilities />} />
 
-        {/* Առանձնացված Ինտերնետ և TV-ի Route-երը */}
         <Route path="/internet-tv" element={<WiFi />} />
         <Route path="/internet-tv/:providerSlug" element={<WiFi />} />
+
+        <Route path="/road-police" element={<RoadPolice />} />
+        <Route path="/road-police/:ticketSlug" element={<RoadPolice />} />
 
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/news" element={<News />} />

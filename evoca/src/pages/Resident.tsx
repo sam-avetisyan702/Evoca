@@ -2,10 +2,19 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { MobileBankingSection } from "../components/HomeMain";
 
-const Resident: React.FC = () => {
+interface AccordionItem {
+  title: string;
+  content: React.ReactNode;
+}
+
+interface CustomAccordionProps {
+  items?: AccordionItem[];
+}
+
+export const CustomAccordion: React.FC<CustomAccordionProps> = ({ items }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const accordionData = [
+  const defaultItems: AccordionItem[] = [
     {
       title: "Առավելություններ",
       content: (
@@ -21,8 +30,9 @@ const Resident: React.FC = () => {
       title: "Ֆիզիկական անձանց հաշվի բացման պայմաններ",
       content: (
         <p className="text-gray-700 text-[14px] lg:text-[15px] leading-relaxed">
-          Հաշիվները բացվում են ՀՀ դրամով, ԱՄՆ դոլարով, Եվրոյով, ՌԴ խորհրդային ռուբլով և այլ արտարժույթներով:
-          Հաշվի բացումն իրականացվում է անվճար, եթե այլ բան նախատեսված չէ տվյալ պահին գործող սակագներով:
+          Հաշիվները բացվում են ՀՀ դրամով, ԱՄՆ դոլարով, Եվրոյով, ՌԴ խորհրդային
+          ռուբլով և այլ արտարժույթներով: Հաշվի բացումն իրականացվում է անվճար,
+          եթե այլ բան նախատեսված չէ տվյալ պահին գործող սակագներով:
         </p>
       ),
     },
@@ -31,8 +41,14 @@ const Resident: React.FC = () => {
       content: (
         <ul className="list-disc ml-6 space-y-2 text-gray-700 text-[14px] lg:text-[15px]">
           <li>Անձը հաստատող փաստաթուղթ (Անձնագիր կամ Նույնականացման քարտ),</li>
-          <li>Հանրային ծառայությունների համարանիշ (Սոցիալական քարտ) կամ տեղեկանք ՀԾՀ չունենալու վերաբերյալ,</li>
-          <li>Ոչ ռեզիդենտների դեպքում՝ անձնագրի նոտարական թարգմանություն (ըստ անհրաժեշտության):</li>
+          <li>
+            Հանրային ծառայությունների համարանիշ (Սոցիալական քարտ) կամ տեղեկանք
+            ՀԾՀ չունենալու վերաբերյալ,
+          </li>
+          <li>
+            Ոչ ռեզիդենտների դեպքում՝ անձնագրի նոտարական թարգմանություն (ըստ
+            անհրաժեշտության):
+          </li>
         </ul>
       ),
     },
@@ -40,8 +56,9 @@ const Resident: React.FC = () => {
       title: "Իրավաբանական անձանց փաստաթղթերի ցանկ",
       content: (
         <p className="text-gray-700 text-[14px] lg:text-[15px]">
-          Իրավաբանական անձանց համար պահանջվում են կանոնադրությունը, պետական ռեգիստրի վկայականը, 
-          ՀՎՀՀ-ն, տնօրենի անձնագիրը և բաժնետերերի վերաբերյալ տեղեկատվություն:
+          Իրավաբանական անձանց համար պահանջվում են կանոնադրությունը, պետական
+          ռեգիստրի վկայականը, ՀՎՀՀ-ն, տնօրենի անձնագիրը և բաժնետերերի վերաբերյալ
+          տեղեկատվություն:
         </p>
       ),
     },
@@ -49,7 +66,8 @@ const Resident: React.FC = () => {
       title: "Սակագներ",
       content: (
         <p className="text-gray-700 text-[14px] lg:text-[15px]">
-          Բանկային հաշիվների սպասարկման սակագները կարող եք ներբեռնել ներքևի «Փաստաթղթեր» բաժնից:
+          Բանկային հաշիվների սպասարկման սակագները կարող եք ներբեռնել ներքևի
+          «Փաստաթղթեր» բաժնից:
         </p>
       ),
     },
@@ -66,15 +84,67 @@ const Resident: React.FC = () => {
     },
   ];
 
-  const documents = [
-    { title: "Տեղեկատվական ամփոփագիր (Բանկային հաշիվներ) 19.02.26" },
-    { title: "Համալիր բանկային ծառայությունների մատուցման պայմաններ 16.05.2025" },
-    { title: "Բանկային հաշիվների բացման սակագներ և դրույքներ 01.02.2026թ." },
-  ];
+  const currentItems = items || defaultItems;
 
   const toggleAccordion = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
   };
+
+  return (
+    <div className="space-y-4 mt-[50px]">
+      {currentItems.map((item, index) => (
+        <div
+          key={index}
+          className={`border rounded-2xl overflow-hidden transition-all duration-300 ${
+            openIndex === index
+              ? "border-[#6b21ff] shadow-md"
+              : "border-gray-200"
+          }`}
+        >
+          <button
+            onClick={() => toggleAccordion(index)}
+            className="w-full flex items-center justify-between p-5 lg:p-7 text-left group"
+          >
+            <span
+              className={`text-[15px] lg:text-[17px] font-bold transition-colors uppercase ${
+                openIndex === index
+                  ? "text-[#6b21ff]"
+                  : "text-gray-500 group-hover:text-[#6b21ff]"
+              }`}
+            >
+              {item.title}
+            </span>
+            <i
+              className={`fa-solid fa-chevron-down transition-transform duration-300 ${
+                openIndex === index
+                  ? "rotate-180 text-[#6b21ff]"
+                  : "text-gray-400 group-hover:text-[#6b21ff]"
+              }`}
+            ></i>
+          </button>
+          <div
+            className={`transition-all duration-300 ease-in-out ${
+              openIndex === index
+                ? "max-h-[1000px] opacity-100 pb-7 px-7"
+                : "max-h-0 opacity-0 pointer-events-none"
+            }`}
+          >
+            <div className="pt-2 border-t border-gray-100">{item.content}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const Resident: React.FC = () => {
+  const documents = [
+    { title: "Տեղեկատվական ամփոփագիր (Բանկային հաշիվներ) 19.02.26" },
+    {
+      title: "Համալիր բանկային ծառայությունների մատուցման պայմաններ 16.05.2025",
+    },
+    { title: "Բանկային հաշիվների բացման սակագներ և դրույքներ 01.02.2026թ." },
+  ];
 
   return (
     <div className="w-full bg-white">
@@ -84,8 +154,8 @@ const Resident: React.FC = () => {
             Հաշիվների բացում և <br /> սպասարկում
           </h1>
           <p className="text-[15px] lg:text-[17px] text-gray-700 leading-relaxed max-w-[500px]">
-            Առաջարկում ենք բացել դրամային և արտարժութային ընթացիկ բանկային հաշիվներ, որոնց սպասարկումն
-            իրականացնում ենք մեր սակագների համաձայն:
+            Առաջարկում ենք բացել դրամային և արտարժութային ընթացիկ բանկային
+            հաշիվներ, որոնց սպասարկումն իրականացնում ենք մեր սակագների համաձայն:
           </p>
         </div>
         <div className="w-full lg:w-1/2">
@@ -101,45 +171,13 @@ const Resident: React.FC = () => {
         <h3 className="text-[24px] lg:text-[28px] font-black text-[#1a1a1a] mb-10 uppercase tracking-wide">
           Անհրաժեշտ տեղեկատվություն
         </h3>
-        <div className="space-y-4">
-          {accordionData.map((item, index) => (
-            <div
-              key={index}
-              className={`border rounded-2xl overflow-hidden transition-all duration-300 ${
-                openIndex === index ? "border-[#6b21ff] shadow-md" : "border-gray-200"
-              }`}
-            >
-              <button
-                onClick={() => toggleAccordion(index)}
-                className="w-full flex items-center justify-between p-5 lg:p-7 text-left group"
-              >
-                <span
-                  className={`text-[15px] lg:text-[17px] font-bold transition-colors uppercase ${
-                    openIndex === index ? "text-[#6b21ff]" : "text-gray-500 group-hover:text-[#6b21ff]"
-                  }`}
-                >
-                  {item.title}
-                </span>
-                <i
-                  className={`fa-solid fa-chevron-down transition-transform duration-300 ${
-                    openIndex === index ? "rotate-180 text-[#6b21ff]" : "text-gray-400 group-hover:text-[#6b21ff]"
-                  }`}
-                ></i>
-              </button>
-              <div
-                className={`transition-all duration-300 ease-in-out ${
-                  openIndex === index ? "max-h-[1000px] opacity-100 pb-7 px-7" : "max-h-0 opacity-0 pointer-events-none"
-                }`}
-              >
-                <div className="pt-2 border-t border-gray-100">{item.content}</div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <CustomAccordion />
       </section>
 
       <section className="px-4 lg:px-[100px] py-16">
-        <h3 className="text-[28px] lg:text-[32px] font-black text-[#1a1a1a] mb-8 uppercase">Փաստաթղթեր</h3>
+        <h3 className="text-[28px] lg:text-[32px] font-black text-[#1a1a1a] mb-8 uppercase">
+          Փաստաթղթեր
+        </h3>
         <div className="grid grid-cols-1 gap-4">
           {documents.map((doc, idx) => (
             <Link
@@ -160,7 +198,7 @@ const Resident: React.FC = () => {
           ))}
         </div>
       </section>
-      <MobileBankingSection/>
+      <MobileBankingSection />
     </div>
   );
 };

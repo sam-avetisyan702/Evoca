@@ -61,6 +61,7 @@ import RoadPolice from "./pages/RoadPolice";
 import Organisations from "./pages/Organisations";
 import Structure from "./pages/Structure";
 import ShareHolders from "./pages/ShareHolders";
+import Management from "./pages/Management";
 const App: React.FC = () => {
   return (
     <Router>
@@ -124,6 +125,7 @@ const App: React.FC = () => {
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/about-us/structure" element={<Structure />} />
         <Route path="/about-us/shareholders" element={<ShareHolders />} />
+        <Route path="/about-us/management" element={<Management />} />
         <Route path="/news" element={<News />} />
         <Route path="/blog" element={<Blog />} />
 

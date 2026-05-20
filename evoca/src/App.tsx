@@ -65,6 +65,7 @@ import Management from "./pages/Management";
 import Partners from "./pages/Partners";
 import Awards from "./pages/Awards";
 import Reviews from "./pages/Reviews";
+import CSR from "./pages/CSR";
 const App: React.FC = () => {
   return (
     <Router>
@@ -132,6 +133,7 @@ const App: React.FC = () => {
         <Route path="/about-us/partners" element={<Partners />} />
         <Route path="/about-us/awards" element={<Awards />} />
         <Route path="/about-us/reviews" element={<Reviews />} />
+        <Route path="/about-us/csr" element={<CSR />} />
         <Route path="/news" element={<News />} />
         <Route path="/blog" element={<Blog />} />
 

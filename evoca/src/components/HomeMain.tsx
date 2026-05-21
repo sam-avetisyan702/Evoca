@@ -9,6 +9,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 
 import "swiper/css";
 import "swiper/css/pagination";
@@ -29,20 +30,31 @@ const CalculatorSection: React.FC = () => {
   const calculateLoan = () => {
     const r = loanPercent / 12 / 100;
     let monthlyPayment = 0;
-    
+
     if (r === 0) {
       monthlyPayment = loanAmount / loanMonths;
     } else {
-      monthlyPayment = (loanAmount * r * Math.pow(1 + r, loanMonths)) / (Math.pow(1 + r, loanMonths) - 1);
+      monthlyPayment =
+        (loanAmount * r * Math.pow(1 + r, loanMonths)) /
+        (Math.pow(1 + r, loanMonths) - 1);
     }
-    
+
     const totalPayment = monthlyPayment * loanMonths;
     const totalInterest = totalPayment - loanAmount;
 
     return {
-      monthly: isNaN(monthlyPayment) || !isFinite(monthlyPayment) ? "0" : monthlyPayment.toFixed(0),
-      interest: isNaN(totalInterest) || !isFinite(totalInterest) ? "0" : totalInterest.toFixed(0),
-      total: isNaN(totalPayment) || !isFinite(totalPayment) ? "0" : totalPayment.toFixed(0),
+      monthly:
+        isNaN(monthlyPayment) || !isFinite(monthlyPayment)
+          ? "0"
+          : monthlyPayment.toFixed(0),
+      interest:
+        isNaN(totalInterest) || !isFinite(totalInterest)
+          ? "0"
+          : totalInterest.toFixed(0),
+      total:
+        isNaN(totalPayment) || !isFinite(totalPayment)
+          ? "0"
+          : totalPayment.toFixed(0),
     };
   };
 
@@ -146,7 +158,7 @@ const CalculatorSection: React.FC = () => {
                   <p className="text-[12px] text-gray-400 mb-8 text-center lg:text-right">
                     Բոլոր հաշվարկները կրում են մոտավոր բնույթ:
                   </p>
-                  <button 
+                  <button
                     onClick={() => setShowLoanModal(true)}
                     className="w-full max-w-[280px] py-5 bg-[#5d16d1] text-white rounded-3xl font-black text-xl shadow-xl hover:bg-[#4c10b0] transition-colors"
                   >
@@ -222,17 +234,30 @@ const CalculatorSection: React.FC = () => {
       {showLoanModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
           <div className="w-full max-w-[500px] bg-white rounded-[32px] p-8 relative shadow-[0_30px_60px_rgba(0,0,0,0.1)]">
-            <button 
+            <button
               onClick={() => setShowLoanModal(false)}
               className="absolute top-6 right-6 text-gray-400 hover:text-gray-600 transition-colors"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-6 h-6">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={2.5}
+                stroke="currentColor"
+                className="w-6 h-6"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M6 18L18 6M6 6l12 12"
+                />
               </svg>
             </button>
-            
-            <h3 className="text-[24px] font-black text-gray-800 mb-8 text-left">Հաշվարկի արդյունք</h3>
-            
+
+            <h3 className="text-[24px] font-black text-gray-800 mb-8 text-left">
+              Հաշվարկի արդյունք
+            </h3>
+
             <div className="space-y-6">
               <div className="flex justify-between items-center border-b border-gray-100 pb-4">
                 <span className="text-gray-500 font-medium">Ամսական վճար</span>
@@ -240,23 +265,25 @@ const CalculatorSection: React.FC = () => {
                   {Number(loanResults.monthly).toLocaleString()} ֏
                 </span>
               </div>
-              
+
               <div className="flex justify-between items-center border-b border-gray-100 pb-4">
                 <span className="text-gray-500 font-medium">Տոկոսագումար</span>
                 <span className="text-[22px] font-black text-gray-800">
                   {Number(loanResults.interest).toLocaleString()} ֏
                 </span>
               </div>
-              
+
               <div className="flex justify-between items-center border-b border-gray-100 pb-4">
-                <span className="text-gray-500 font-medium">Ընդհանուր գումար</span>
+                <span className="text-gray-500 font-medium">
+                  Ընդհանուր գումար
+                </span>
                 <span className="text-[22px] font-black text-[#5d16d1]">
                   {Number(loanResults.total).toLocaleString()} ֏
                 </span>
               </div>
             </div>
-            
-            <button 
+
+            <button
               onClick={() => setShowLoanModal(false)}
               className="w-full mt-8 py-4 bg-[#5d16d1] text-white rounded-2xl font-bold text-lg shadow-lg hover:bg-[#4c10b0] transition-colors"
             >
@@ -857,6 +884,8 @@ interface NewsCard {
 }
 
 export const LatestNews: React.FC = () => {
+  const navigate = useNavigate();
+
   const news: NewsCard[] = [
     {
       id: 1,
@@ -915,7 +944,10 @@ export const LatestNews: React.FC = () => {
           <h2 className="text-4xl md:text-5xl font-black text-[#333]">
             Վերջին նորությունները
           </h2>
-          <button className="hidden md:flex bg-white text-[#333] px-8 py-4 rounded-2xl font-bold text-sm items-center gap-2 hover:bg-[#7d2ae8] hover:text-white transition-all group shadow-sm">
+          <button
+            onClick={() => navigate("/news")}
+            className="hidden md:flex bg-white text-[#333] px-8 py-4 rounded-2xl font-bold text-sm items-center gap-2 hover:bg-[#7d2ae8] hover:text-white transition-all group shadow-sm"
+          >
             Բոլոր նորությունները
             <span className="text-lg group-hover:translate-x-1 transition-transform">
               ›
@@ -950,7 +982,10 @@ export const LatestNews: React.FC = () => {
         </div>
 
         <div className="mt-8 md:hidden flex justify-center">
-          <button className="w-full bg-white text-[#333] py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm">
+          <button
+            onClick={() => navigate("/news")}
+            className="w-full bg-white text-[#333] py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm hover:bg-[#7d2ae8] hover:text-white transition-all"
+          >
             Բոլոր նորությունները
             <span className="text-lg">›</span>
           </button>

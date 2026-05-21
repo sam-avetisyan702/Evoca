@@ -19,6 +19,7 @@ interface CardItem {
 const Loans: React.FC = () => {
   const { data: cards, loading } = useGetDB<CardItem>("loanscards");
   const [filter, setFilter] = useState("Բոլորը");
+  const [selectedCard, setSelectedCard] = useState<CardItem | null>(null);
 
   const categories = [
     { label: "Բոլորը", value: "Բոլորը", icon: null },
@@ -31,7 +32,7 @@ const Loans: React.FC = () => {
     { label: "unionpay", value: "unionpay", icon: "unionpay-icon.png" },
   ];
 
-  const filteredCards = cards.filter((card) => {
+  const filteredCards = (cards || []).filter((card) => {
     if (filter === "Բոլորը") return true;
     if (["Premium", "Gift", "Digital"].includes(filter)) {
       return card.category === filter;
@@ -46,6 +47,75 @@ const Loans: React.FC = () => {
     return (
       <div className="pt-40 text-center font-bold text-[#6b21ff]">
         Բեռնվում է...
+      </div>
+    );
+  }
+
+  if (selectedCard) {
+    return (
+      <div className="max-w-[1000px] mx-auto px-4 md:px-10 py-14 font-sans text-black bg-white min-h-screen">
+        <button
+          onClick={() => setSelectedCard(null)}
+          className="flex items-center gap-2 text-[#6b21ff] font-bold mb-8 group"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth={2.5}
+            stroke="currentColor"
+            className="w-5 h-5 group-hover:-translate-x-1 transition-transform"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M15.75 19.5L8.25 12l7.5-7.5"
+            />
+          </svg>
+          Հետ վերադառնալ
+        </button>
+
+        <div className="w-full max-w-[500px] mx-auto mb-10">
+          <img
+            src={`/${selectedCard.image?.replace(/^\//, "")}`}
+            alt={selectedCard.title}
+            className="w-full h-auto drop-shadow-2xl object-contain"
+          />
+        </div>
+
+        <h1 className="text-[36px] md:text-[44px] font-black text-gray-900 mb-6 leading-tight text-center lg:text-left">
+          {selectedCard.title}
+        </h1>
+
+        <p className="text-gray-600 text-[17px] md:text-[19px] leading-relaxed mb-12 border-b border-gray-100 pb-10">
+          {selectedCard.description}
+        </p>
+
+        {selectedCard.features && selectedCard.features.length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 bg-[#fdfbff] border border-[#6b21ff]/10 rounded-[28px] p-8 md:p-10 shadow-sm">
+            {selectedCard.features.map((feat, idx) => (
+              <div
+                key={idx}
+                className={`flex flex-col ${
+                  idx !== selectedCard.features!.length - 1 &&
+                  "border-b sm:border-b-0 sm:border-r border-gray-100 pb-6 sm:pb-0 sm:pr-4"
+                }`}
+              >
+                <span className="text-[13px] text-gray-400 uppercase font-extrabold tracking-wider mb-2 block">
+                  {feat.label}
+                </span>
+                <span className="text-[32px] md:text-[38px] font-black text-[#6b21ff] leading-none block">
+                  {feat.value}
+                </span>
+                {feat.subtext && (
+                  <span className="text-[14px] mt-3 font-semibold text-gray-700 block leading-tight">
+                    {feat.subtext}
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     );
   }
@@ -128,7 +198,13 @@ const Loans: React.FC = () => {
                     </div>
                   )}
 
-                  <button className="bg-[#f0eaff] text-[#6b21ff] px-8 py-3 rounded-full font-bold text-[15px] flex items-center gap-2 hover:bg-[#6b21ff] hover:text-white transition-all">
+                  <button
+                    onClick={() => {
+                      setSelectedCard(card);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className="bg-[#f0eaff] text-[#6b21ff] px-8 py-3 rounded-full font-bold text-[15px] flex items-center gap-2 hover:bg-[#6b21ff] hover:text-white transition-all"
+                  >
                     Մանրամասն
                     <svg
                       className="w-4 h-4"

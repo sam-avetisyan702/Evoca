@@ -18,6 +18,7 @@ interface Loan {
 const LoanList: React.FC<{ loans: Loan[] }> = ({ loans = [] }) => {
   const [filter, setFilter] = useState<string>("Բոլորը");
   const [filteredLoans, setFilteredLoans] = useState<Loan[]>(loans);
+  const [selectedLoan, setSelectedLoan] = useState<Loan | null>(null);
 
   const categories = [
     "Բոլորը",
@@ -56,6 +57,87 @@ const LoanList: React.FC<{ loans: Loan[] }> = ({ loans = [] }) => {
       );
     }
   }, [filter, loans]);
+
+  if (selectedLoan) {
+    return (
+      <div className="max-w-[1000px] mx-auto px-4 md:px-10 py-14 font-sans">
+        <button
+          onClick={() => setSelectedLoan(null)}
+          className="flex items-center gap-2 text-[#6B21FF] font-bold mb-8 group"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth={2.5}
+            stroke="currentColor"
+            className="w-5 h-5 group-hover:-translate-x-1 transition-transform"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M15.75 19.5L8.25 12l7.5-7.5"
+            />
+          </svg>
+          Հետ վերադառնալ
+        </button>
+
+        <div className="w-full h-[400px] rounded-[32px] overflow-hidden mb-10 shadow-sm">
+          <img
+            src={`/${selectedLoan.image}`}
+            alt={selectedLoan.title}
+            className="w-full h-full object-cover"
+          />
+        </div>
+
+        <h1 className="text-[36px] md:text-[44px] font-black text-gray-900 mb-6 leading-tight">
+          {selectedLoan.title}
+        </h1>
+
+        <p className="text-gray-600 text-[17px] md:text-[19px] leading-relaxed mb-12 border-b border-gray-100 pb-10">
+          {selectedLoan.description}
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 bg-[#FDFBFF] border border-[#6B21FF]/10 rounded-[28px] p-8 md:p-10 shadow-sm">
+          <div className="flex flex-col border-b md:border-b-0 md:border-r border-gray-100 pb-6 md:pb-0 md:pr-4">
+            <span className="text-[13px] text-gray-400 uppercase font-extrabold tracking-wider mb-2">
+              Մինչև
+            </span>
+            <span className="text-[32px] md:text-[38px] font-black text-[#6B21FF] leading-none">
+              {selectedLoan.details?.amount}
+            </span>
+            <span className="text-[15px] mt-3 font-semibold text-gray-700">
+              Գումար
+            </span>
+          </div>
+
+          <div className="flex flex-col border-b md:border-b-0 md:border-r border-gray-100 pb-6 md:pb-0 md:px-4">
+            <span className="text-[13px] text-gray-400 uppercase font-extrabold tracking-wider mb-2">
+              Մինչև
+            </span>
+            <span className="text-[32px] md:text-[38px] font-black text-[#6B21FF] leading-none">
+              {selectedLoan.details?.term}
+            </span>
+            <span className="text-[15px] mt-3 font-semibold text-gray-700">
+              Ժամկետ
+            </span>
+          </div>
+
+          <div className="flex flex-col md:pl-4">
+            <span className="text-[13px] text-gray-400 uppercase font-extrabold tracking-wider mb-2">
+              {selectedLoan.details?.label}
+            </span>
+            <span className="text-[32px] md:text-[38px] font-black text-[#6B21FF] leading-none">
+              {selectedLoan.details?.rate}
+            </span>
+            <span className="text-[15px] mt-3 font-semibold text-gray-700">
+              Տոկոսադրույք
+            </span>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-[1440px] mx-auto px-4 md:px-10 py-10">
@@ -126,7 +208,13 @@ const LoanList: React.FC<{ loans: Loan[] }> = ({ loans = [] }) => {
                   </span>
                 </div>
               </div>
-              <button className="bg-[#F2EBFF] text-[#6B21FF] px-10 py-[14px] rounded-[18px] font-bold transition-all hover:bg-[#6B21FF] hover:text-white">
+              <button
+                onClick={() => {
+                  setSelectedLoan(loan);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                className="bg-[#F2EBFF] text-[#6B21FF] px-10 py-[14px] rounded-[18px] font-bold transition-all hover:bg-[#6B21FF] hover:text-white"
+              >
                 Մանրամասն
               </button>
             </div>

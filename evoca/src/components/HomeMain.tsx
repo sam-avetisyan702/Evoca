@@ -24,6 +24,27 @@ const CalculatorSection: React.FC = () => {
   const [depAmount, setDepAmount] = useState<number>(0);
   const [depPercent, setDepPercent] = useState<number>(1);
   const [depDays] = useState<number>(91);
+  const [showLoanModal, setShowLoanModal] = useState<boolean>(false);
+
+  const calculateLoan = () => {
+    const r = loanPercent / 12 / 100;
+    let monthlyPayment = 0;
+    
+    if (r === 0) {
+      monthlyPayment = loanAmount / loanMonths;
+    } else {
+      monthlyPayment = (loanAmount * r * Math.pow(1 + r, loanMonths)) / (Math.pow(1 + r, loanMonths) - 1);
+    }
+    
+    const totalPayment = monthlyPayment * loanMonths;
+    const totalInterest = totalPayment - loanAmount;
+
+    return {
+      monthly: isNaN(monthlyPayment) || !isFinite(monthlyPayment) ? "0" : monthlyPayment.toFixed(0),
+      interest: isNaN(totalInterest) || !isFinite(totalInterest) ? "0" : totalInterest.toFixed(0),
+      total: isNaN(totalPayment) || !isFinite(totalPayment) ? "0" : totalPayment.toFixed(0),
+    };
+  };
 
   const calculateDeposit = () => {
     const dailyRate = depPercent / 100 / 365;
@@ -37,8 +58,10 @@ const CalculatorSection: React.FC = () => {
     };
   };
 
+  const loanResults = calculateLoan();
+
   return (
-    <section className="w-full py-20 px-6 bg-[#fcfcfc]">
+    <section className="w-full py-20 px-6 bg-[#fcfcfc] relative">
       <div className="max-w-[1100px] mx-auto">
         <h2 className="text-[48px] font-black mb-12 text-[#333]">Հաշվիչներ</h2>
         <div className="bg-white rounded-[40px] shadow-[0_20px_50px_rgba(0,0,0,0.05)] overflow-hidden">
@@ -69,7 +92,7 @@ const CalculatorSection: React.FC = () => {
                         type="text"
                         value={loanAmount.toLocaleString()}
                         readOnly
-                        className="text-right text-2xl font-black outline-none w-full text-[#333]"
+                        className="text-right text-2xl font-black outline-none w-full text-[#333] bg-transparent"
                       />
                     </div>
                     <input
@@ -93,7 +116,7 @@ const CalculatorSection: React.FC = () => {
                       <input
                         type="range"
                         min="1"
-                        max="1200"
+                        max="120"
                         value={loanMonths}
                         onChange={(e) => setLoanMonths(Number(e.target.value))}
                         className="w-full h-1 accent-[#5d16d1] appearance-none bg-gray-100 rounded-full cursor-pointer"
@@ -123,7 +146,10 @@ const CalculatorSection: React.FC = () => {
                   <p className="text-[12px] text-gray-400 mb-8 text-center lg:text-right">
                     Բոլոր հաշվարկները կրում են մոտավոր բնույթ:
                   </p>
-                  <button className="w-full max-w-[280px] py-5 bg-[#5d16d1] text-white rounded-3xl font-black text-xl shadow-xl">
+                  <button 
+                    onClick={() => setShowLoanModal(true)}
+                    className="w-full max-w-[280px] py-5 bg-[#5d16d1] text-white rounded-3xl font-black text-xl shadow-xl hover:bg-[#4c10b0] transition-colors"
+                  >
                     Հաշվել
                   </button>
                 </div>
@@ -192,6 +218,53 @@ const CalculatorSection: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {showLoanModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+          <div className="w-full max-w-[500px] bg-white rounded-[32px] p-8 relative shadow-[0_30px_60px_rgba(0,0,0,0.1)]">
+            <button 
+              onClick={() => setShowLoanModal(false)}
+              className="absolute top-6 right-6 text-gray-400 hover:text-gray-600 transition-colors"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-6 h-6">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+            
+            <h3 className="text-[24px] font-black text-gray-800 mb-8 text-left">Հաշվարկի արդյունք</h3>
+            
+            <div className="space-y-6">
+              <div className="flex justify-between items-center border-b border-gray-100 pb-4">
+                <span className="text-gray-500 font-medium">Ամսական վճար</span>
+                <span className="text-[22px] font-black text-gray-800">
+                  {Number(loanResults.monthly).toLocaleString()} ֏
+                </span>
+              </div>
+              
+              <div className="flex justify-between items-center border-b border-gray-100 pb-4">
+                <span className="text-gray-500 font-medium">Տոկոսագումար</span>
+                <span className="text-[22px] font-black text-gray-800">
+                  {Number(loanResults.interest).toLocaleString()} ֏
+                </span>
+              </div>
+              
+              <div className="flex justify-between items-center border-b border-gray-100 pb-4">
+                <span className="text-gray-500 font-medium">Ընդհանուր գումար</span>
+                <span className="text-[22px] font-black text-[#5d16d1]">
+                  {Number(loanResults.total).toLocaleString()} ֏
+                </span>
+              </div>
+            </div>
+            
+            <button 
+              onClick={() => setShowLoanModal(false)}
+              className="w-full mt-8 py-4 bg-[#5d16d1] text-white rounded-2xl font-bold text-lg shadow-lg hover:bg-[#4c10b0] transition-colors"
+            >
+              Փակել
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

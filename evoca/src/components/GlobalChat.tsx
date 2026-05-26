@@ -11,6 +11,7 @@ import {
   where,
   setDoc,
   updateDoc,
+  deleteDoc,
 } from "firebase/firestore";
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 
@@ -25,6 +26,10 @@ const GlobalChat: React.FC = () => {
   const [contacts, setContacts] = useState<any[]>([]);
   const [callId, setCallId] = useState<string | null>(null);
   const [incomingCall, setIncomingCall] = useState<any>(null);
+
+  const [isRecording, setIsRecording] = useState(false);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const audioChunksRef = useRef<Blob[]>([]);
 
   const localVideoRef = useRef<HTMLVideoElement>(null);
   const remoteVideoRef = useRef<HTMLVideoElement>(null);
@@ -292,8 +297,64 @@ const GlobalChat: React.FC = () => {
       text: newMessage,
       createdAt: serverTimestamp(),
       uid: user.uid,
+      type: "text",
     });
     setNewMessage("");
+  };
+
+  const startRecording = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mediaRecorder = new MediaRecorder(stream);
+      mediaRecorderRef.current = mediaRecorder;
+      audioChunksRef.current = [];
+
+      mediaRecorder.ondataavailable = (event) => {
+        if (event.data.size > 0) {
+          audioChunksRef.current.push(event.data);
+        }
+      };
+
+      mediaRecorder.onstop = async () => {
+        const audioBlob = new Blob(audioChunksRef.current, { type: "audio/webm" });
+        const reader = new FileReader();
+        reader.readAsDataURL(audioBlob);
+        reader.onloadend = async () => {
+          const base64Audio = reader.result as string;
+          if (!user || !selectedContact) return;
+          const chatId = [user.uid, selectedContact.uid].sort().join("_");
+          await addDoc(collection(db, "chats", chatId, "messages"), {
+            audioUrl: base64Audio,
+            createdAt: serverTimestamp(),
+            uid: user.uid,
+            type: "audio",
+          });
+        };
+        stream.getTracks().forEach((track) => track.stop());
+      };
+
+      mediaRecorder.start();
+      setIsRecording(true);
+    } catch (err) {
+      console.error("Error accessing microphone:", err);
+    }
+  };
+
+  const stopRecording = () => {
+    if (mediaRecorderRef.current && isRecording) {
+      mediaRecorderRef.current.stop();
+      setIsRecording(false);
+    }
+  };
+
+  const deleteMessage = async (messageId: string) => {
+    if (!user || !selectedContact) return;
+    const chatId = [user.uid, selectedContact.uid].sort().join("_");
+    try {
+      await deleteDoc(doc(db, "chats", chatId, "messages", messageId));
+    } catch (error) {
+      console.error("Error deleting message:", error);
+    }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -391,12 +452,25 @@ const GlobalChat: React.FC = () => {
                 {messages.map((msg) => (
                   <div
                     key={msg.id}
-                    className={`flex ${msg.uid === user.uid ? "justify-end" : "justify-start"}`}
+                    className={`flex items-center gap-2 ${msg.uid === user.uid ? "justify-end" : "justify-start"}`}
                   >
+                    {msg.uid === user.uid && (
+                      <button
+                        onClick={() => deleteMessage(msg.id)}
+                        className="text-red-500 hover:text-red-700 text-xs p-1"
+                        title="Ջնջել"
+                      >
+                        🗑️
+                      </button>
+                    )}
                     <div
-                      className={`max-w-[80%] p-2 rounded-xl text-sm ${msg.uid === user.uid ? "bg-[#6b21ff] text-white" : "bg-white border"}`}
+                      className={`max-w-[80%] p-2 rounded-xl text-sm ${msg.uid === user.uid ? "bg-[#6b21ff] text-white" : "bg-white border text-gray-800"}`}
                     >
-                      {msg.text}
+                      {msg.type === "audio" ? (
+                        <audio src={msg.audioUrl} controls className="max-w-[180px] h-8" />
+                      ) : (
+                        msg.text
+                      )}
                     </div>
                   </div>
                 ))}
@@ -407,17 +481,30 @@ const GlobalChat: React.FC = () => {
 
           {user && view === "chat" && (
             <div className="p-3 border-t flex gap-2 items-center">
-              <button onClick={startVideoCall} className="text-purple-600">
+              <button onClick={startVideoCall} className="text-purple-600 text-lg">
                 📹
               </button>
+              {isRecording ? (
+                <button
+                  onClick={stopRecording}
+                  className="bg-red-500 text-white w-8 h-8 rounded-full flex items-center justify-center animate-pulse"
+                >
+                  ⏹️
+                </button>
+              ) : (
+                <button onClick={startRecording} className="text-purple-600 text-lg">
+                  🎙️
+                </button>
+              )}
               <input
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Գրել..."
                 className="flex-1 bg-gray-100 p-2 rounded-lg outline-none text-sm"
+                disabled={isRecording}
               />
-              <button onClick={sendMessage}>📩</button>
+              <button onClick={sendMessage} disabled={isRecording}>📩</button>
             </div>
           )}
 
